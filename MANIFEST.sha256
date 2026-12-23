@@ -1,6 +1,6 @@
 # costas32 manifest
 # version: costas32-2.0  (proceedings 101pp, ten papers; report 54pp; symmetric report rev 16; order-32 transpose-symmetric direct search complete)
-# generated: 2026-12-23T10:25:40Z
+# generated: 2026-12-23T10:37:22Z
 # compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 # python:   Python 3.13.18
 # platform: Linux 6.18.44-fc-v5705 x86_64
@@ -159,10 +159,10 @@ c6f8d2a481996e9e7d7cf4400184a5e5d908bb2e6e926c43d96af2da2b2a3c57  ./proceedings/
 0d96a1bdbec499c921f6d8fd7f3a2c9809e5933ee77eb84a6f30bf09e68ae8d5  ./proceedings/assemble.py
 0a2a29222ff746271af0209f1d33339a997974fc3e57aacfb20a129fde304c33  ./proceedings/build.py
 8485edf71d99e65b24f4d29442c5a71b8e2ec35ff214fee4ca9e1a2b95c959fb  ./proceedings/conclusions.tex
-a1b1f4a11c8334c4536c449a7c164d13a98be3683eb173bebb04c3d4faa841df  ./proceedings/costas32_proceedings.pdf
-3097acccb18f8143aadbd74789ff6c391ad0c00a0f389337d89ddd1873308f97  ./proceedings/costas32_proceedings.tex
+ae5a32006cdaa4882b7b4b51d7ede318aa1cc3d26761a64534894adaa66b11d7  ./proceedings/costas32_proceedings.pdf
+32470f0e5f8ff730e8620909796e785167ca305ab14372e259922f634171ddad  ./proceedings/costas32_proceedings.tex
 9852d70b3acddfb3088e7e966afe162f46403f7c8faaf983b5d9075b7a3e3e27  ./proceedings/fixrefs.py
-fbb95d76e36aef30cc8b3e19369bbb15fa3a8706962d27ed90f738b6b0e316b9  ./proceedings/front.json
+949083fd4b6caadddf1a546ff903a35b69fa7182d19dcec302637aac11f4ba5c  ./proceedings/front.json
 6ca43251f69fa4bac0d8588089efd66139ca6e216652e062c5712677a7df6577  ./proceedings/frontmatter.tex
 8c33a24f23473403827e261e4150a91781b40e45f6c7eaa9d050b61e289e3ea8  ./proceedings/inserts.py
 739c9f4765c8d9ac565ae18551f36dfedd56ec6f013dcab00fe10bebdf7d03c4  ./proceedings/p10body.tex
