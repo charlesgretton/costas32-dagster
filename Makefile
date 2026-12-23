@@ -33,16 +33,14 @@ clean:
 
 # reproducibility manifest: checksums of every tracked artefact plus toolchain.
 # The file list comes from tools/manifest_files.py: the tracked files in a git checkout, every
-# file in the tree in an unpacked archive (run `make clean` first).
+# file in the tree in an unpacked archive (run `make clean` first). tools/make_manifest.sh builds
+# the manifest in a temporary file and renames it into place only if every step succeeded.
 manifest:
-	@echo "# costas32 manifest"                       >  MANIFEST.sha256
-	@echo "# version: $$(cat VERSION)"                >> MANIFEST.sha256
-	@echo "# generated: $$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> MANIFEST.sha256
-	@echo "# compiler: $$($(CXX) --version | head -1)"   >> MANIFEST.sha256
-	@echo "# python:   $$(python3 --version)"            >> MANIFEST.sha256
-	@echo "# platform: $$(uname -srm)"                   >> MANIFEST.sha256
-	@python3 tools/manifest_files.py | xargs -0 sha256sum >> MANIFEST.sha256
-	@echo "wrote MANIFEST.sha256 ($$(grep -c '^[0-9a-f]' MANIFEST.sha256) files)"
+	@CXX="$(CXX)" tools/make_manifest.sh
+
+# the gates' own regression tests: each gate is made to fail and must fail closed
+test-gates:
+	@tools/test_gates.sh
 
 # refuse to proceed if any expected artefact is missing
 check-files:
@@ -54,7 +52,7 @@ check-files:
 	    test -f $$f || { echo "MISSING: $$f"; exit 1; }; done
 	@echo "all expected artefacts present"
 
-.PHONY: manifest check-files
+.PHONY: manifest check-files test-gates
 
 # proof-certification tracker
 proof-status:
