@@ -20,7 +20,7 @@ Notes on the archives:
 - Scripts inside them refer to `/mnt/data/costas_independent/`, the working directory of the environment in
   which this implementation ran. Change that path to rerun them.
 - The later archives repeat the files of the earlier ones; each is a snapshot.
-- Compiled Python caches were removed and the archives renamed to end in `.tar.gz` in release 2.0; their
+- Compiled Python caches were removed and the archives renamed to end in ".tar.gz" in release 2.0; their
   contents are otherwise as produced. `midpoint_programme.tar.gz` unpacks to a directory named `TTTHING`.
 - That claim is checkable. `REPACK_PROVENANCE.json` records, for each archive, the name and SHA-256 of the
   original and of the repacked file, the SHA-256 of every member, and the 24 cache files dropped (all under

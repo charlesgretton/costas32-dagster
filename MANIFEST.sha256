@@ -1,6 +1,6 @@
 # costas32 manifest
 # version: costas32-2.0  (proceedings 101pp, ten papers; report 54pp; symmetric report rev 16; order-32 transpose-symmetric direct search complete)
-# generated: 2026-12-23T02:29:35Z
+# generated: 2026-12-23T02:29:49Z
 # compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 # python:   Python 3.13.18
 # platform: Linux 6.18.44-fc-v5705 x86_64
@@ -97,7 +97,7 @@ cc994ce2893dd26da62b3f14cfdf75d6fc44eab3a549d1117db9b80a41c1e8a7  ./mining/exact
 06dd4f9133dbf800447f512abfc76af981b03178fef114b442d558a8ed1d2333  ./mining/exact_pilot_n14.json
 7822ca9f148d74d0d30103c7e01fc2d0ee97eb706141e98ef9627033bd4723c3  ./mining/frontier.py
 e68460987882c67ce2f7a753c8e725339499547be787d4abfc3012cb0f2f0ab4  ./mining/hall_test.py
-1d5d5c840b9c20d228a87adcfed4a84f18fea038986cb791665c210b253c91d3  ./mining/independent/README.md
+716170b775f4ccc8828a143a51e23333ad5a30a625c6bfa10557b3682e71cdd8  ./mining/independent/README.md
 9f74de02b5e3813cb6585a2057370a4a43db16aa676daa50437c38a9f709b3e4  ./mining/independent/REPACK_PROVENANCE.json
 f6fa1e771f28dc55d1693d7d771c1571c808aeeedec998901510a4576ba8657d  ./mining/independent/independent_costas_dyadic_labelled.md
 c6bb213518786b02e3c78c68ac3b5a1f1618ac0775fdae51a67910d7fd49de8a  ./mining/independent/independent_costas_dyadic_labelled.tar.gz
