@@ -3,7 +3,9 @@
 proofs/STATUS.json, the files it cites, and the human-readable registries."""
 import json,sys,os,re,hashlib,collections
 R=os.path.join(os.path.dirname(__file__),'..')
-d=json.load(open(os.path.join(R,'proofs','STATUS.json')))
+# COSTAS_STATUS_JSON substitutes another registry file (used by tools/test_gates.sh to test this gate)
+STATUS=os.environ.get('COSTAS_STATUS_JSON') or os.path.join(R,'proofs','STATUS.json')
+d=json.load(open(STATUS))
 bad=[]
 rep,sym=d['report_claims'],d['symmetric_claims']
 # derived summary
@@ -77,32 +79,42 @@ for md in DOCS:
         if os.path.exists(os.path.join(R,ref)) or os.path.exists(os.path.join(base,ref)): checked+=1
         else: bad.append(f"{md}: directory reference does not resolve: {ref}")
 
-# proceedings claims (Papers 2, 8-10): basis must resolve and hash-match; summary derived; markdown current
-pc=d.get('proceedings_claims',[])
-if pc:
-    sp=s.get('proceedings_claims',{})
-    if sp.get('total')!=len(pc) or sp.get('by_evidence')!=dict(collections.Counter(c['evidence'] for c in pc)) \
-       or sp.get('by_recorded')!=dict(collections.Counter(c['recorded'] for c in pc)):
-        bad.append("proceedings_claims summary not derived from list")
-    pid=[c['id'] for c in pc]
-    if len(set(pid))!=len(pid) or set(pid)&set(ids): bad.append("duplicate ids in proceedings_claims")
-    for c in pc:
-        if c['evidence'] not in ('D','F','F+','M','S'): bad.append(f"{c['id']}: unknown evidence class")
-        if c['recorded'] not in ('yes','rerun','summary','ledger','partial','no'): bad.append(f"{c['id']}: unknown recorded state")
-        if c['recorded']=='no' and 'GAP' not in c.get('note',''): bad.append(f"{c['id']}: unrecorded output must be flagged as a GAP in its note")
-        if c['evidence']=='F+' and len(c.get('implementations',[]))<2: bad.append(f"{c['id']}: labelled F+ with fewer than two implementation records")
-        if not c.get('basis'): bad.append(f"{c['id']}: no basis")
-        for e in c.get('basis',[]):
-            p=os.path.join(R,e['path'])
-            if not os.path.exists(p): bad.append(f"{c['id']}: missing basis {e['path']}"); continue
-            if 'sha256_16' in e and hashlib.sha256(open(p,'rb').read()).hexdigest()[:16]!=e['sha256_16']:
-                bad.append(f"{c['id']}: {e['path']} hash drift")
-    gaps={i for g in d['known_gaps'] for i in g.get('applies_to',[])}
-    for c in pc:
-        if 'GAP' in c.get('note','') and c['id'] not in gaps: bad.append(f"{c['id']}: GAP in note but not listed in known_gaps")
-    import subprocess
-    if subprocess.run([sys.executable,os.path.join(R,'tools','gen_proceedings_claims.py'),'--check'],capture_output=True).returncode:
-        bad.append("proofs/PROCEEDINGS_CLAIMS.md is stale: run tools/gen_proceedings_claims.py")
+# proceedings claims (Papers 2, 8-10). This gate is unconditional: a missing or empty list is a failure,
+# not a reason to skip, and every check below runs whatever the list contains.
+MIN_PROCEEDINGS_CLAIMS=29   # claims registered at release 2.0; the list may grow, never silently shrink
+pc=d.get('proceedings_claims')
+if not isinstance(pc,list) or not pc:
+    bad.append("proceedings_claims is missing or empty"); pc=[]
+elif len(pc)<MIN_PROCEEDINGS_CLAIMS:
+    bad.append(f"proceedings_claims has {len(pc)} entries, fewer than the {MIN_PROCEEDINGS_CLAIMS} registered at release 2.0")
+sp=s.get('proceedings_claims')
+if not isinstance(sp,dict) or sp.get('total')!=len(pc) \
+   or sp.get('by_evidence')!=dict(collections.Counter(c.get('evidence') for c in pc)) \
+   or sp.get('by_recorded')!=dict(collections.Counter(c.get('recorded') for c in pc)):
+    bad.append("proceedings_claims summary not derived from list")
+pid=[c.get('id') for c in pc]
+if len(set(pid))!=len(pid) or set(pid)&set(ids): bad.append("duplicate ids in proceedings_claims")
+for c in pc:
+    cid=c.get('id','?')
+    if c.get('evidence') not in ('D','F','F+','M','S'): bad.append(f"{cid}: unknown evidence class")
+    if c.get('recorded') not in ('yes','rerun','summary','ledger','partial','no'): bad.append(f"{cid}: unknown recorded state")
+    if c.get('recorded')=='no' and 'GAP' not in c.get('note',''): bad.append(f"{cid}: unrecorded output must be flagged as a GAP in its note")
+    if c.get('evidence')=='F+' and len(c.get('implementations',[]))<2: bad.append(f"{cid}: labelled F+ with fewer than two implementation records")
+    if not c.get('statement'): bad.append(f"{cid}: no statement")
+    if not c.get('basis'): bad.append(f"{cid}: no basis")
+    for e in c.get('basis',[]):
+        p=os.path.join(R,e['path'])
+        if not os.path.exists(p): bad.append(f"{cid}: missing basis {e['path']}"); continue
+        if 'sha256_16' in e and hashlib.sha256(open(p,'rb').read()).hexdigest()[:16]!=e['sha256_16']:
+            bad.append(f"{cid}: {e['path']} hash drift")
+gaps={i for g in d.get('known_gaps',[]) for i in g.get('applies_to',[])}
+for c in pc:
+    if 'GAP' in c.get('note','') and c.get('id') not in gaps: bad.append(f"{c.get('id')}: GAP in note but not listed in known_gaps")
+# the readable table must be exactly what the registry generates, and must exist
+import subprocess
+g=subprocess.run([sys.executable,os.path.join(R,'tools','gen_proceedings_claims.py'),'--check'],capture_output=True,text=True,
+                 env=dict(os.environ,COSTAS_STATUS_JSON=STATUS))
+if g.returncode: bad.append("proofs/PROCEEDINGS_CLAIMS.md does not match the registry: "+(g.stderr.strip() or g.stdout.strip())[:160])
 if bad:
     print("STATUS CHECK FAIL"); [print("  -",b) for b in bad]; sys.exit(1)
 print(f"STATUS CHECK PASS: {len(rep)} report claims {dict(t1)}, "

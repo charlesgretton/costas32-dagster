@@ -908,10 +908,10 @@
     "M": 7
    },
    "by_recorded": {
-    "rerun": 3,
+    "yes": 19,
     "summary": 1,
+    "rerun": 2,
     "partial": 2,
-    "yes": 18,
     "no": 5
    }
   }
@@ -954,7 +954,7 @@
    "id": "P2-1",
    "paper": 2,
    "evidence": "F",
-   "statement": "N32 has exactly two repeated displacements, forming one parallelogram on columns 0, 1, 17, 18; every single swap, pair of swaps, three-cycle and block relocation of it has defect at least 6.",
+   "statement": "N32 has exactly two repeated displacements, forming one parallelogram on columns 0, 1, 17, 18. The minimum defect is 6 over each of: all 496 transpositions of two columns; all 122,760 products of two distinct transpositions (disjoint or sharing a column; the same transposition twice, which is the identity, is not among them); all 9,920 three-cycles; and all 10,912 relocations of a contiguous block of columns to a different position. Of the 496 reversals of a contiguous block, only the reversal of the whole array, a symmetry image, has defect 2. Of the 24 rearrangements of the four kernel dots and the 3,360 of the kernel plus one further dot, only the identity has defect 2.",
    "basis": [
     {
      "type": "source",
@@ -962,13 +962,18 @@
      "sha256_16": "1db4222c8d7d5ed6"
     },
     {
+     "type": "data",
+     "path": "discovery/landscape_N32.txt",
+     "sha256_16": "62f296383a8c99f0"
+    },
+    {
      "type": "doc",
      "path": "discovery/README.md"
     }
    ],
-   "recorded": "rerun",
+   "recorded": "yes",
    "rerun": "make selftest-papers9-10",
-   "note": "Deterministic, under a second. Rosi\u0107's DRAT-checked exclusion of the Hamming-12 neighbourhood is reported in Paper 2 and not rechecked."
+   "note": "Deterministic, under a second. The self-test compares the program's whole output with the recorded file and asserts each bound separately, so every neighbourhood named in the claim is checked. The identity statements for reversals and kernel rearrangements were verified by a separate script on 2026-12-23. Rosi\u0107's DRAT-checked exclusion of the Hamming-12 neighbourhood is reported in Paper 2 and not rechecked."
   },
   {
    "id": "P8-1",
@@ -1263,7 +1268,7 @@
     {
      "type": "source",
      "path": "mining/threshold.py",
-     "sha256_16": "fd89f8211b75cd6c"
+     "sha256_16": "bb4bf2f19455deb9"
     },
     {
      "type": "data",

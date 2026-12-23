@@ -45,7 +45,7 @@ The common pattern: every mechanism that prunes strongly does so in the same nar
 
 | idea | what was measured | verdict | where |
 |---|---|---|---|
-| Local repair of the near miss N32 | Every swap, pair of swaps, three-cycle and block relocation gives defect at least 6. True Costas arrays are more isolated still. | A golf-course landscape: defect gives no gradient. | Paper 2; P2-1; `discovery/`; `tools/verify_near_miss.py` |
+| Local repair of the near miss N32 | Minimum defect 6 over all 496 transpositions of two columns, all 122,760 products of two *distinct* transpositions (disjoint or sharing a column; applying the same one twice returns N32 and is not counted), all 9,920 three-cycles, and all 10,912 relocations of a contiguous block to a different position. Among block reversals and rearrangements of the collision kernel, defect 2 recurs only at the reversal of the whole array (a symmetry image) and at the identity. The known Costas arrays tested as controls are more isolated still (one swap at least 10). | A golf-course landscape: defect gives no gradient. | Paper 2; P2-1; `discovery/`; `tools/verify_near_miss.py` |
 | Modular index transformations of N32 | All 20 units, all 8 images: only the trivial ones keep defect 2; the rest give 19-42. | Nothing nearby. | `discovery/README.md` |
 | Two-point augmentation of algebraic order-30 cores | Complete over the 664 generated cores; best result is N32. | Closed, relative to the generated catalogue. | Paper 2; `rung/` |
 

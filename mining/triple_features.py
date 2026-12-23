@@ -2,7 +2,7 @@
 import subprocess
 from itertools import combinations
 from collections import defaultdict
-exec(open('triples.py').read().split("IX={n:index")[0])
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'triples.py')).read().split("IX={n:index")[0])
 n=12; ix=index(arrays(n))
 stats=defaultdict(lambda:[0,0])
 def add(key,inf): stats[key][0]+=inf; stats[key][1]+=1

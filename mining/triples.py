@@ -1,11 +1,11 @@
 """The Costas-specific excess: 3-dot obstructions. Collect them, group by shape, and test every placement of
 each shape at orders 12 and 13 exactly, against the complete lists of Costas arrays."""
+from costas_bins import costas_arrays, subtree_nodes
 import random, subprocess
 from collections import Counter
 from itertools import combinations
 def arrays(n):
-    out=subprocess.run([__import__('os').environ.get('COSTAS_LISTALL', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'build','ordering','listall')),'exact',str(n)],capture_output=True,text=True).stdout.splitlines()
-    return [tuple(map(int,l.split(','))) for l in out if ',' in l]
+    return costas_arrays(n)
 def index(A):
     ix={}
     for k,a in enumerate(A):

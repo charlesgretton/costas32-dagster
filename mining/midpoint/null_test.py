@@ -2,11 +2,13 @@
 Scheme B signature: for lags d=1..4, (#positive differences, #differences with |e| <= n/4) within the prefix.
 A family is 'zero-live' if none of its states extends to a Costas array. Coverage = share of midpoint states in
 zero-live families with support >= S. Null: shuffle the live labels across states (same live count)."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from costas_bins import costas_arrays
 import sys, subprocess, random
 from collections import defaultdict
 n=int(sys.argv[1]); K=int(sys.argv[2]); S=int(sys.argv[3]) if len(sys.argv)>3 else 100
 P=[tuple(map(int,l.split())) for l in open(sys.argv[4])]
-arrays=[tuple(map(int,l.split(','))) for l in subprocess.run([__import__('os').environ.get('COSTAS_LISTALL', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))),'build','ordering','listall')),'exact',str(n)],capture_output=True,text=True).stdout.splitlines() if ',' in l]
+arrays=costas_arrays(n)
 livepref={a[:K] for a in arrays}
 live=[p in livepref for p in P]
 def sigB(p):
