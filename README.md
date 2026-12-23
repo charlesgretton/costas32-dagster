@@ -11,13 +11,14 @@ the consolidated report (`report/costas32_report.pdf`, 54 pages) and the
 symmetric-campaign report (`symmetric/costas32_symmetric_report.pdf`, 37 pages),
 which are kept as the sources Papers 1–8 were assembled from.
 
-> The investigation does not resolve existence at order 32. It closes a series of
-> structured routes by which an order-32 array could arise, and measures or
-> explains why others fail. What remains open are order-32 arrays that are not
-> algebraic, not periodic, not geometrically symmetric, contain no Costas
-> deletion minor of order 28 or 29, and are not augmentations of the generated
-> algebraic order-30 cores. Nothing here controls that class, and exhaustive
-> enumeration of all order-32 permutations remains far out of reach.
+> The investigation does not resolve existence at order 32. It excludes circular
+> arrays, transpose-symmetric arrays, arrays with an order-28 or order-29 Costas
+> deletion minor, and two-point augmentations of the generated order-30 cores.
+> Single periodicity remains open. The exclusion of two-point augmentations is
+> relative to the generated catalogue, because order 30 has never been
+> enumerated; the transpose-symmetric exclusion re-determines a result known
+> since 1993. Nothing here controls the arrays outside these classes, and
+> exhaustive enumeration of all order-32 permutations remains far out of reach.
 
 **About the name.** *Dagster* is the distributed SAT solver used for the hard
 regions of the transpose-symmetric SAT campaign (Paper 8; `sat/`,
