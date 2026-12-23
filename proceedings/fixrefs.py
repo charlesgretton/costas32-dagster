@@ -1,5 +1,9 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__))
+ROOT=_os.path.dirname(HERE)
+BUILD=_os.path.join(HERE,'_build'); _os.makedirs(BUILD,exist_ok=True)
 import re
-p='costas32_proceedings.tex'; s=open(p).read()
+p=_os.path.join(HERE,'costas32_proceedings.tex'); s=open(p).read()
 W=lambda t: re.escape(t).replace('\\ ','\\s+')   # tolerate line breaks between words
 fixes=[
  (r"Section~\\ref\{p1-sec:coords\} records the computation\.", "The computation is recorded in the project's consolidated report."),

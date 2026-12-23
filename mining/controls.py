@@ -20,7 +20,7 @@ def feasible(ix,dots):
         t=ix.get(d,set()); s=t if s is None else s&t
         if not s: return False
     return True
-src=open('/home/claude/costas32/mining/mine_cores.py').read(); ns={'random':random,'n':n,'DEPTH':DEPTH}
+src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'mine_cores.py')).read(); ns={'random':random,'n':n,'DEPTH':DEPTH}
 exec("from itertools import combinations\n"+src[src.index("def legal(p,c,r):"):src.index("def feasible(dots)")],ns)
 exec(src[src.index("def shape(dots):"):src.index("t0=time.time()")],ns); shape=ns['shape']
 prefixes=[sorted(ns['random_prefix']().items()) for _ in range(SAMPLES)]

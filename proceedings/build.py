@@ -1,6 +1,10 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__))
+ROOT=_os.path.dirname(HERE)
+BUILD=_os.path.join(HERE,'_build'); _os.makedirs(BUILD,exist_ok=True)
 import re
-MAIN='/home/claude/costas32/report/costas32_report.tex'
-SYM='/tmp/texbuild/costas32_symmetric_report.tex'
+MAIN=_os.path.join(ROOT,'report','costas32_report.tex')
+SYM=_os.path.join(ROOT,'symmetric','costas32_symmetric_report.tex')
 M=open(MAIN).read().split('\n'); S=open(SYM).read().split('\n')
 def L(src,a,b): return '\n'.join(src[a-1:b])
 def between(text,start,end=None):
@@ -63,10 +67,9 @@ minor. The statement quantifies over all 712 order-28 Costas arrays.
 \end{theorem}
 """
 formulation=L(M,482,500); catalogue=L(M,501,561)
-open('/tmp/proc/parts.py','w').write('')
 import json
-prelim=open('/tmp/proc/prelim_short.tex').read()
+prelim=open(_os.path.join(HERE,'prelim_short.tex')).read()
 json.dump(dict(prelim=prelim,intro=intro,table=table,k1=k1,k2=k2,k4=k4,colconv=colconv,k3_recon=k3_recon,
   k3_run=k3_run,thm3=thm3,indep=indep,gap=gap,canon=canon,thm2=thm2,thm4=thm4,formulation=formulation,
-  catalogue=catalogue,rows12=rows(table,'12'),rows34=rows(table,'34')),open('/tmp/proc/parts.json','w'))
-print("parts extracted:", ", ".join(f"{k}={len(v)}" for k,v in json.load(open('/tmp/proc/parts.json')).items()))
+  catalogue=catalogue,rows12=rows(table,'12'),rows34=rows(table,'34')),open(_os.path.join(BUILD,'parts.json'),'w'))
+print("parts extracted:", ", ".join(f"{k}={len(v)}" for k,v in json.load(open(_os.path.join(BUILD,'parts.json'))).items()))

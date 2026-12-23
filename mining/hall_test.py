@@ -2,7 +2,7 @@
 matching condition detect?  Domains: legal rows of each unplaced column given the placed dots (pairwise checks
 against placed dots only). Hall-dead = no perfect matching of unplaced columns to unused rows within domains."""
 import sys, random, time
-src=open('/home/claude/costas32/mining/mine_cores.py').read()
+src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'mine_cores.py')).read()
 n=int(sys.argv[1]); DEPTH=int(sys.argv[2]); SAMPLES=int(sys.argv[3]); random.seed(int(sys.argv[4]))
 ns={}; exec(src.split("cnf,X=encode(n)")[0].replace("n=int(sys.argv[1]); DEPTH=int(sys.argv[2]); SAMPLES=int(sys.argv[3]); SEED=int(sys.argv[4]); random.seed(SEED)","n=%d; DEPTH=%d"%(n,DEPTH)),ns)
 exec(src[src.index("def legal(p,c,r):"):src.index("def feasible(dots)")],ns)

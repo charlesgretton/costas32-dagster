@@ -88,3 +88,28 @@ check: registry-check
 	@echo "CHECK PASS"
 
 .PHONY: check registry-check release-check
+
+# --- proceedings -------------------------------------------------------------
+# The proceedings' LaTeX is generated from report/, symmetric/ and the sources in proceedings/.
+PROC = proceedings/costas32_proceedings.tex
+proceedings-tex:
+	cd proceedings && python3 build.py && python3 assemble.py && python3 fixrefs.py && python3 revise.py
+
+# regenerate the LaTeX and require it to equal the committed file (no LaTeX installation needed)
+proceedings-check:
+	@mkdir -p proceedings/_build && cp $(PROC) proceedings/_build/committed.tex
+	@$(MAKE) --no-print-directory proceedings-tex >/dev/null
+	@cmp -s $(PROC) proceedings/_build/committed.tex \
+	  && echo "PROCEEDINGS CHECK PASS: generated LaTeX equals the committed file" \
+	  || { echo "PROCEEDINGS CHECK FAIL: generated LaTeX differs from the committed file"; \
+	       diff proceedings/_build/committed.tex $(PROC) | head -20; exit 1; }
+
+# full rebuild of the PDF (needs pdflatex)
+proceedings: proceedings-tex
+	cd proceedings && for i in 1 2 3; do \
+	  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=_build costas32_proceedings.tex >/dev/null \
+	    || { tail -30 _build/costas32_proceedings.log; exit 1; }; done
+	cp proceedings/_build/costas32_proceedings.pdf proceedings/costas32_proceedings.pdf
+	@grep -c -E "undefined|multiply defined" proceedings/_build/costas32_proceedings.log | sed 's/^/undefined-or-duplicate warnings: /'
+
+.PHONY: proceedings proceedings-tex proceedings-check
