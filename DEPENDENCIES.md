@@ -19,5 +19,8 @@ Nothing here is needed to read the results. What you need depends on what you wa
   machine; timings do.
 - The mining scripts call two helper binaries, `listall` and `subtree`. `make tools-c` builds them into
   `build/`, where the scripts look by default; `COSTAS_LISTALL` and `COSTAS_SUBTREE` override the paths.
+  They are called only through `mining/costas_bins.py`, which refuses an enumeration unless the process
+  exits cleanly, its summary line matches the rows read, and the count equals the census where one is
+  recorded here: the listing is ground truth, and a truncated one would turn live prefixes into dead ones.
 - The toolchain that produced the released manifest is recorded at the top of `MANIFEST.sha256`.
 - The original cluster runs used GCC 8.5; the recorded build of each run is in its results directory.

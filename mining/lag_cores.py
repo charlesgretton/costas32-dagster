@@ -7,7 +7,7 @@ from scipy.optimize import linprog
 from scipy.sparse import coo_matrix, vstack
 def setup(n,seed):
     sys.argv=['lp_relax.py',str(n),'5','1',str(seed)]
-    g={'__name__':'lp'}; exec(open('lp_relax.py').read().split("t=time.time()")[0],g); return g
+    g={'__name__':'lp','__file__':__file__}; exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'lp_relax.py')).read().split("t=time.time()")[0],g); return g
 for n,D,samples,seed in [(12,7,20,7),(14,8,12,8)]:
     g=setup(n,seed); NV=g['NV']; yid=g['yid']; xid=g['xid']
     (Aeq,beq),_=g['build'](True)            # equalities only (columns, rows, pair marginals)

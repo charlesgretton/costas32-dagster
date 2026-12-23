@@ -5,7 +5,7 @@ If some lag has no matching saturating its pairs, the prefix is dead (Hall's the
 import sys, random, time
 def setup(n,seed):
     sys.argv=['lp_relax.py',str(n),'5','1',str(seed)]
-    g={'__name__':'lp'}; exec(open('lp_relax.py').read().split("t=time.time()")[0],g); return g
+    g={'__name__':'lp','__file__':__file__}; exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'lp_relax.py')).read().split("t=time.time()")[0],g); return g
 def domains(g,n,p):
     return {c:([p[c]] if c in p else [r for r in range(n) if g['ns']['legal'](p,c,r)]) for c in range(n)}
 def matching_ok(cands):
