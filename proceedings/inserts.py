@@ -68,16 +68,27 @@ When the searches of this paper were run, order 30 had not been enumerated, and 
 only as the arrays the generator reaches. In December 2026 Qin and Li reported an exhaustive enumeration
 of order 30 that finds exactly 664 arrays in 85 dihedral classes, none sporadic~\cite{qinli2026order30}.
 Their published list and the generated catalogue are the same set: the two files are identical byte for
-byte, and the sweep of Theorem~\ref{thm:rungs} was rerun on their file with the same outcome ($664\times
-496^2=163{,}354{,}624$ placements before the two matchings, none Costas, minimum defect 2). The released
-archive records the comparison and repeats it in its self-test.
+byte. The sweep of Theorem~\ref{thm:rungs} was rerun on their file without core-first pruning, so that
+every one of the $326{,}709{,}248$ configurations is scored: none has defect 0 or 1, and exactly 8 have
+defect 2. (With pruning, a configuration whose core dots already collide is skipped; that leaves the
+count of Costas arrays exact but not the minimum defect or its multiplicity.) The released archive records
+the comparison and repeats it in its self-test.
 
-Their enumeration was not rerun here and its search is not proof-certified, so the strengthened statement
-is conditional on it: \emph{if} the order-30 census is complete, no order-32 Costas array has a Costas
-deletion minor of order 30. With Paper~3 this covers orders 28, 29 and 30. One consequence is immediate.
-A Costas deletion minor of order 31 of an order-32 Costas array would be an order-31 Costas array with no
-Costas deletion minor of order 30; it therefore cannot be any of the eight order-31 arrays of rung $k=1$,
-which are the only order-31 arrays that have one.
+Two statements follow, and they differ in what they assume.
+
+\emph{Independent of the census.} No order-32 Costas array is a two-point augmentation of any of the 664
+arrays; this is Theorem~\ref{thm:rungs} and assumes nothing about arrays outside the catalogue. In
+particular, none of the eight order-31 Costas arrays of rung $k=1$ is a Costas deletion minor of an
+order-32 Costas array: each of the eight has a parent among the 664, so an order-32 array containing it
+would be a two-point augmentation of that parent. A direct sweep confirms it: among all $8\times32^2=
+8{,}192$ one-dot augmentations of the eight, scored without pruning, none is a Costas array.
+
+\emph{Conditional on the census.} Qin and Li's enumeration was not rerun here and its search is not
+proof-certified. \emph{If} it is complete, the 664 arrays are every Costas array of order 30, and then no
+order-32 Costas array has any Costas deletion minor of order 30; with Paper~3 this covers orders 28, 29
+and 30. It follows, under the same condition, that an order-31 Costas deletion minor of an order-32
+Costas array has no Costas deletion minor of order 30 at all. Without the census this last statement is
+not available: an order-31 array might have an order-30 minor outside the catalogue.
 \end{remark}
 
 """),
@@ -97,7 +108,7 @@ remains conditional on its functional form, and the result does not establish ex
 """),
 ]
 BIB = {
- 'qinli2026order30': r"\bibitem{qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.",
+ 'qinli2026order30': r"\bibitem{qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513} (all versions; the data compared in Paper~2 are those of version~2, \url{https://doi.org/10.5281/zenodo.24750834}); sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.",
  'rosic2026gist': r"\bibitem{rosic2026gist} V.~Rosi\'c, \emph{Order-32 Costas array: reproducible bounded partial result}, GitHub gist, created 19 August 2026, \url{https://gist.github.com/vukrosic/afa4096cd8b16fe17dbf413f63422b72}. Unpublished; the DRAT proof package is held outside the gist.",
  'dumitru2026localpatterns': r"\bibitem{dumitru2026localpatterns} B.~Dumitru and C.~Budala, \emph{Local patterns and the cost of Costas array search}, preprint hal-05731061v1, 2026, \url{https://hal.science/hal-05731061}. Not peer-reviewed.",
  'dumitru2026symmetriccensus': r"\bibitem{dumitru2026symmetriccensus} B.~Dumitru and C.~Budala, \emph{An exhaustive census of main-diagonal symmetric Costas arrays of orders 37--42}, preprint arXiv:2608.28690, 2026. Not peer-reviewed.",

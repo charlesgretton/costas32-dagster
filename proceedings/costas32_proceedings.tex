@@ -637,7 +637,7 @@ arrays of order 27}, IEEE Trans.\ Inform.\ Theory \textbf{54} (2008).
 Inform.\ Theory \textbf{57} (2011).
 \bibitem{p1-oeis} OEIS A008404 (number of Costas arrays of order $n$) and A001441
 (inequivalent Costas arrays under the dihedral group).
-\bibitem{p1-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
+\bibitem{p1-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513} (all versions; the data compared in Paper~2 are those of version~2, \url{https://doi.org/10.5281/zenodo.24750834}); sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \bibitem{p1-gulec2026ucm} F.~Gulec and V.~Abolghasemi, \emph{Universal Costas matrices: towards a general framework for Costas array construction}, IEEE International Conference on Communications (ICC), Glasgow, 2026; arXiv:2602.03407.
 \bibitem{p1-warnke2023density} L.~Warnke, B.~Correll~Jr. and C.~N.~Swanson, \emph{The density of Costas arrays decays exponentially}, IEEE Transactions on Information Theory 69(1) (2023), 575--581.
 \bibitem{p1-correll2023difference} B.~Correll~Jr. and C.~N.~Swanson, \emph{Difference-based structural properties of Costas arrays}, Designs, Codes and Cryptography 91(3) (2023), 779--794.
@@ -817,16 +817,27 @@ When the searches of this paper were run, order 30 had not been enumerated, and 
 only as the arrays the generator reaches. In December 2026 Qin and Li reported an exhaustive enumeration
 of order 30 that finds exactly 664 arrays in 85 dihedral classes, none sporadic~\cite{p2-qinli2026order30}.
 Their published list and the generated catalogue are the same set: the two files are identical byte for
-byte, and the sweep of Theorem~\ref{p2-thm:rungs} was rerun on their file with the same outcome ($664\times
-496^2=163{,}354{,}624$ placements before the two matchings, none Costas, minimum defect 2). The released
-archive records the comparison and repeats it in its self-test.
+byte. The sweep of Theorem~\ref{p2-thm:rungs} was rerun on their file without core-first pruning, so that
+every one of the $326{,}709{,}248$ configurations is scored: none has defect 0 or 1, and exactly 8 have
+defect 2. (With pruning, a configuration whose core dots already collide is skipped; that leaves the
+count of Costas arrays exact but not the minimum defect or its multiplicity.) The released archive records
+the comparison and repeats it in its self-test.
 
-Their enumeration was not rerun here and its search is not proof-certified, so the strengthened statement
-is conditional on it: \emph{if} the order-30 census is complete, no order-32 Costas array has a Costas
-deletion minor of order 30. With Paper~3 this covers orders 28, 29 and 30. One consequence is immediate.
-A Costas deletion minor of order 31 of an order-32 Costas array would be an order-31 Costas array with no
-Costas deletion minor of order 30; it therefore cannot be any of the eight order-31 arrays of rung $k=1$,
-which are the only order-31 arrays that have one.
+Two statements follow, and they differ in what they assume.
+
+\emph{Independent of the census.} No order-32 Costas array is a two-point augmentation of any of the 664
+arrays; this is Theorem~\ref{p2-thm:rungs} and assumes nothing about arrays outside the catalogue. In
+particular, none of the eight order-31 Costas arrays of rung $k=1$ is a Costas deletion minor of an
+order-32 Costas array: each of the eight has a parent among the 664, so an order-32 array containing it
+would be a two-point augmentation of that parent. A direct sweep confirms it: among all $8\times32^2=
+8{,}192$ one-dot augmentations of the eight, scored without pruning, none is a Costas array.
+
+\emph{Conditional on the census.} Qin and Li's enumeration was not rerun here and its search is not
+proof-certified. \emph{If} it is complete, the 664 arrays are every Costas array of order 30, and then no
+order-32 Costas array has any Costas deletion minor of order 30; with Paper~3 this covers orders 28, 29
+and 30. It follows, under the same condition, that an order-31 Costas deletion minor of an order-32
+Costas array has no Costas deletion minor of order 30 at all. Without the census this last statement is
+not available: an order-31 array might have an order-30 minor outside the catalogue.
 \end{remark}
 
 
@@ -923,7 +934,7 @@ not been completed.
 \begin{paperrefs}
 \bibitem{p2-golombtaylor} S.~W.~Golomb and H.~Taylor, \emph{Constructions and
 properties of Costas arrays}, Proc.\ IEEE \textbf{72} (1984).
-\bibitem{p2-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
+\bibitem{p2-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513} (all versions; the data compared in Paper~2 are those of version~2, \url{https://doi.org/10.5281/zenodo.24750834}); sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \bibitem{p2-rosic2026gist} V.~Rosi\'c, \emph{Order-32 Costas array: reproducible bounded partial result}, GitHub gist, created 19 August 2026, \url{https://gist.github.com/vukrosic/afa4096cd8b16fe17dbf413f63422b72}. Unpublished; the DRAT proof package is held outside the gist.
 \bibitem{p2-vulakh2022mdraco} D.~Vulakh and R.~Finkel, \emph{Parallel $m$-dimensional relative ant colony optimization (mDRACO) for the Costas-array problem}, Soft Computing 26(12) (2022), 5765--5772.
 \bibitem{p2-drakakis28} K.~Drakakis, F.~Iorio and S.~Rickard, \emph{The enumeration of Costas arrays of order 28 and its consequences}, Advances in Mathematics of Communications, 2011.
@@ -1238,7 +1249,7 @@ literature, but a systematic search has not been completed.
 \bibitem{p3-drakakis29} K.~Drakakis, F.~Iorio, S.~Rickard and J.~Walsh,
 \emph{Results of the enumeration of Costas arrays of order 29}, IEEE Trans.\
 Inform.\ Theory \textbf{57} (2011).
-\bibitem{p3-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
+\bibitem{p3-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513} (all versions; the data compared in Paper~2 are those of version~2, \url{https://doi.org/10.5281/zenodo.24750834}); sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \end{paperrefs}
 
 \clearpage
@@ -2095,7 +2106,7 @@ Inform.\ Theory \textbf{57} (2011).
 \bibitem{p6-warnke} L.~Warnke, B.~Correll and C.~Swanson, \emph{The density of
 Costas arrays decays exponentially}, IEEE Trans.\ Inform.\ Theory \textbf{69}
 (2023), 575--581.
-\bibitem{p6-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
+\bibitem{p6-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513} (all versions; the data compared in Paper~2 are those of version~2, \url{https://doi.org/10.5281/zenodo.24750834}); sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \end{paperrefs}
 
 \clearpage
@@ -5184,7 +5195,7 @@ this project's. The engineering measurements are reproduced by the programs in \
 \emph{Results of the enumeration of Costas arrays of order 29}, IEEE Trans.\
 Inform.\ Theory \textbf{57} (2011).
 \bibitem{p9-dumitru2026localpatterns} B.~Dumitru and C.~Budala, \emph{Local patterns and the cost of Costas array search}, preprint hal-05731061v1, 2026, \url{https://hal.science/hal-05731061}. Not peer-reviewed.
-\bibitem{p9-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
+\bibitem{p9-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513} (all versions; the data compared in Paper~2 are those of version~2, \url{https://doi.org/10.5281/zenodo.24750834}); sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \end{paperrefs}
 
 \clearpage

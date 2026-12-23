@@ -97,10 +97,18 @@ the time). They close different extension channels.
 The k=2 rung runs over the 664 generated order-30 cores. When it was run, order 30
 had not been enumerated. Qin and Li have since reported an exhaustive enumeration
 (Zenodo, doi:10.5281/zenodo.24386513; OEIS A008404 and A001441): 664 arrays in 85
-classes, none sporadic. Their published list is byte-identical to
-`catalogues/cat30_generated664.txt`, and the sweep gives the same result on it
-(`python3 tools/check_order30.py`). Their enumeration was not rerun here, so the
-census-complete reading of k=2 is conditional on it.
+classes, none sporadic. Their published list (version 2 of the deposit,
+doi:10.5281/zenodo.24750834) is byte-identical to
+`catalogues/cat30_generated664.txt`. `python3 tools/check_order30.py` reruns the
+sweep on it without core-first pruning, scoring all 326,709,248 configurations:
+defects 0, 1 and 2 occur 0, 0 and 8 times.
+
+What does not depend on their census: no order-32 Costas array is a two-point
+augmentation of any of the 664, and none has any of the eight order-31 arrays of
+rung k=1 as a deletion minor (each has a parent among the 664; a direct sweep of
+their 8,192 one-dot augmentations confirms it). What does depend on it: that no
+order-32 array has *any* Costas deletion minor of order 30. Their enumeration was
+not rerun here.
 
 ### F3: telescoping-sum propagation — passed a prospectively frozen gate
 

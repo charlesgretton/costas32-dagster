@@ -15,3 +15,11 @@ The 664 order-30 cores (`costas_rung cat 30`, recorded as `../catalogues/cat30_g
 byte-identical to the census reported by Qin and Li in December 2026. `python3 ../tools/check_order30.py`
 verifies that and reruns the two-point sweep. The engine refuses a catalogue that is empty or has a line
 it cannot parse, since a sweep over a shrunken catalogue would still end with `STATUS EXHAUSTED`.
+
+Catalogue syntax: one array per line as integers separated by spaces or tabs; blank lines and lines
+starting with `#` are ignored; a `#` comment may follow an array. Anything else after the integers is an
+error.
+
+To certify a minimum defect and how often it is attained, run with `--full --no-prune`. Core-first pruning
+skips configurations whose core dots already collide: that keeps the count of Costas arrays exact, but a
+skipped configuration could still attain the minimum positive defect.
