@@ -2,8 +2,10 @@ import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__))
 ROOT=_os.path.dirname(HERE)
 BUILD=_os.path.join(HERE,'_build'); _os.makedirs(BUILD,exist_ok=True)
+# COSTAS_PROC_OUT redirects the generated LaTeX, so that a check never writes to the tracked file
+OUT=_os.environ.get('COSTAS_PROC_OUT') or _os.path.join(HERE,'costas32_proceedings.tex')
 import re
-p=_os.path.join(HERE,'costas32_proceedings.tex'); s=open(p).read()
+p=OUT; s=open(p).read()
 heads={'p1':'\\chapter{The Landscape at Order 32','p2':'\\chapter{Two-Point Augmentations','p3':'\\chapter{Deletion-Minor Exclusions',
        'p4':'\\chapter{Reconstructing and Verifying','p5':'\\chapter{Telescoping-Sum Propagation','p6':'\\chapter{A Conditional First-Moment',
        'p7':'\\chapter{The Dyadic Defect','p8':'\\chapter{An Independent SAT Verification','p9':'\\chapter{The Cost of an Unrestricted','p10':'\\chapter{Searching for Short Obstructions'}
