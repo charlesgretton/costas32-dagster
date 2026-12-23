@@ -5,7 +5,8 @@ unknown. This repository is the record of a systematic investigation of
 order 32: a volume of ten self-contained papers, the tools that produced its
 results, the catalogues those tools consume, and the recorded outputs that are
 available. The record is not complete: `ASSUMPTIONS.md` and the registry in
-`proofs/` list the outputs that are missing.
+`proofs/` list the outputs that are missing. For anything missing, contact the
+corresponding author (see "Missing material" below).
 
 **Start with `proceedings/costas32_proceedings.pdf` (101 pages).** It supersedes
 the consolidated report (`report/costas32_report.pdf`, 54 pages) and the
@@ -468,6 +469,14 @@ Source code is licensed under the Apache License, Version 2.0 (`LICENSE`). The r
 documentation and project-generated data are licensed under Creative Commons Attribution 4.0
 International (CC BY 4.0, `LICENSE-CC-BY-4.0.md`). `LICENSING.md` gives the mapping of files to licences;
 material by others keeps its original terms.
+
+## Missing material
+
+It was not feasible to release everything behind the proceedings here: some raw logs, per-task result
+files and complete ledgers of the long runs are not included.
+`proofs/PROCEEDINGS_CLAIMS.md` says, claim by claim, whether the output is in the repository. For anything
+referred to in the proceedings and missing from GitHub, contact the corresponding author, Charles Gretton,
+at <charles.gretton@anu.edu.au>.
 
 ## Errata
 

@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: >-
   If you use this work, please cite the virtual proceedings. Errata are welcome:
-  see the Errata section of the README.
+  see the Errata section of the README. For material referred to in the proceedings
+  and missing from the repository, contact the author.
 title: "Costas Arrays of Order 32: Virtual Proceedings of an Investigation, with code and data"
 type: software
 version: "2.0"
