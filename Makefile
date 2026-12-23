@@ -39,7 +39,7 @@ manifest:
 	@CXX="$(CXX)" tools/make_manifest.sh
 
 # the gates' own regression tests: each gate is made to fail and must fail closed
-test-gates:
+test-gates: tools-c
 	@tools/test_gates.sh
 
 # refuse to proceed if any expected artefact is missing
@@ -142,7 +142,7 @@ selftest-campaign: build/symmetric/campaign32/inv32
 	BIN=build/symmetric/campaign32/inv32 bash symmetric/campaign32/selftest.sh
 
 # everything that can be checked on a laptop
-selftest-all: selftest selftest-papers9-10 proceedings-check release-check
+selftest-all: selftest selftest-papers9-10 test-gates proceedings-check release-check
 	@echo "ALL SELF-TESTS PASS"
 
 distclean: clean

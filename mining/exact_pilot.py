@@ -2,10 +2,11 @@
 Native strong model: binary x[i,r], y[i,j,r,s]; column/row equalities; pair marginals; displacement capacities <= 1.
 Prefix placements are given as assumptions to a fresh solver. Compared with the native subtree size of each prefix.
 usage: exact_pilot.py N DEPTHS DEAD_PER_DEPTH ALIVE SEED"""
+from costas_bins import costas_arrays, subtree_nodes
 import sys, random, time, subprocess, statistics, exact, os, json
 n=int(sys.argv[1]); DEPTHS=[int(x) for x in sys.argv[2].split(',')]; NDEAD=int(sys.argv[3]); NALIVE=int(sys.argv[4]); SEED=int(sys.argv[5])
 sys.argv=['lp_relax.py',str(n),'5','1',str(SEED)]
-g={'__name__':'lp'}; exec(open('lp_relax.py').read().split("t=time.time()")[0],g); random.seed(SEED)
+g={'__name__':'lp','__file__':__file__}; exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'lp_relax.py')).read().split("t=time.time()")[0],g); random.seed(SEED)
 pairs=[(i,j) for i in range(n) for j in range(i+1,n)]
 def build(opts):
     s=exact.Exact([("verbosity","0")]+opts)
@@ -44,7 +45,7 @@ for D in DEPTHS:
     for dots in alive:
         r,_,_=solve(dots,[]); assert r=="SAT", ("live control not SAT", r, dots)
     for dots in dead:
-        nodes=int(subprocess.run([__import__('os').environ.get('COSTAS_SUBTREE', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'build','learnt','subtree')),str(n)]+[str(r) for _,r in dots],capture_output=True,text=True).stdout)
+        nodes=subtree_nodes(n,[r for _,r in dots])
         ra,ta,sa=solve(dots,[]); rb,tb,sb=ra,ta,sa   # this Exact build has no LP integration
         rows.append({'n':n,'k':D,'nodes':nodes,'with_lp':(ra,ta,sa),'no_lp':(rb,tb,sb)})
     sub=[r for r in rows if r['k']==D]
