@@ -23,6 +23,14 @@ The first release organised around the virtual proceedings.
 - After review: the gates fail closed and are tested by making them fail (`make test-gates`); the mining
   scripts reject an incomplete enumeration; repacked archives are verified member by member.
 
+## Unreleased
+
+- Order 30: the enumeration reported by Qin and Li (December 2026) is cited throughout. The generated
+  664-array catalogue is byte-identical to their published list (`tools/check_order30.py`), so Paper 2's
+  exclusion extends to every order-30 array if their census is complete. Papers 1, 2, 3, 6, 8, 9, the
+  front matter and the conclusions are revised; the next enumeration target is order 31.
+- `costas_rung` refuses an empty or unparsable catalogue; `rung/wp_p5.cpp` is marked superseded.
+
 ## costas32-1.3
 
 Consolidated report (54 pages); M_LL = 0 closed and all seven Z = 1 labels closed in the transpose-symmetric

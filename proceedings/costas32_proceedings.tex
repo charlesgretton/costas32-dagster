@@ -126,8 +126,9 @@ The table summarises the ten papers and the standing of their results.
 1 & No known construction reaches order 32; no circular Costas array of order 32 exists. &
 Mostly from the literature; single periodicity remains open pending the Golomb--Taylor conjecture. \\
 2 & No order-32 array is a two-point augmentation of the 664 generated algebraic order-30 cores;
-the closest miss has a complete genealogy. & Computational; relative to the generated order-30
-catalogue. \\
+the closest miss has a complete genealogy. & Computational. The generated catalogue equals the order-30
+census reported by Qin and Li in December 2026; if that census is complete, no order-32 array has an
+order-30 Costas deletion minor. \\
 3 & No order-32 array contains an order-29 or an order-28 Costas deletion minor. &
 Computational; quantifies over complete published censuses; neither result is known to imply the other. \\
 4 & The order-29 census, reconstructed and independently verified. & Verification, partly
@@ -176,7 +177,7 @@ depends on, and what it takes from outside the project.
 & result type & depends on & external premise & standing \\
 \midrule
 1 & background and analysis & shared notation & published theorems on constructions and periodicity & cited or derived \\
-2 & catalogue-relative exclusion & catalogue generator & none; order 30 is unenumerated & computational, uncertified \\
+2 & exclusion over the order-30 census & catalogue generator & completeness of the order-30 enumeration reported in 2026 & computational, uncertified \\
 3 & census-complete exclusions & rung engine; Paper~4 & completeness of the order-28 and order-29 censuses & computational, uncertified \\
 4 & census verification & published representatives & completeness of the order-29 census & partly kernel-checked \\
 5 & inference rule and evaluation & none & none & proved rule; measured performance \\
@@ -191,7 +192,8 @@ depends on, and what it takes from outside the project.
 
 What remains open is the residual problem, stated more fully in the closing chapter: order-32 arrays that are not algebraic, not circular,
 not geometrically symmetric, contain no Costas deletion minor of order 28 or 29, and are not
-augmentations of the generated algebraic order-30 cores; singly periodic arrays are not excluded. No structural classification in this volume controls
+two-point augmentations of the 664 known order-30 arrays, which an enumeration reported in December 2026
+finds to be all of them; singly periodic arrays are not excluded. No structural classification in this volume controls
 that class, and exhaustive enumeration of all order-32 permutations remains far out of reach.
 
 
@@ -248,7 +250,7 @@ other papers in this volume.}
 
 \section{Introduction}\label{p1-sec:paperintro}
 Costas arrays are known at every order up to 31, mostly through two algebraic constructions
-due to Welch and to Golomb~\cite{p1-golombtaylor}, together with arrays found by exhaustive enumeration, which is complete through order 29~\cite{p1-drakakis27,p1-drakakis28,p1-drakakis29}; the counts are tabulated in~\cite{p1-oeis}. At orders 32 and 33 neither route has produced an array. This paper explains why,
+due to Welch and to Golomb~\cite{p1-golombtaylor}, together with arrays found by exhaustive enumeration, which is complete through order 29~\cite{p1-drakakis27,p1-drakakis28,p1-drakakis29} and was reported complete at order 30 in December 2026 (Section~\ref{p1-sec:recent}); the counts are tabulated in~\cite{p1-oeis}. At orders 32 and 33 neither route has produced an array. This paper explains why,
 in terms of what each route can reach, and fixes the vocabulary and decomposition used in the rest
 of this volume. Most of its content is drawn from the literature; the contribution is its
 organisation, the measurements of enumeration cost, and the analysis of which construction
@@ -276,14 +278,22 @@ enumerated, although arrays are known at both.
 
 Reported enumeration costs (cited) are: order 26, $29.52$ single-processor
 years; order 27, approximately 30 CPU-years across 120 machines over three
-months; order 28, about 70 CPU-years; order 29, $366.55$ CPU-years. The observed
+months; order 28, about 70 CPU-years; order 29, $366.55$ CPU-years; and, reported in 2026, order 30, about 1{,}450 core-years (Section~\ref{p1-sec:recent}). The observed
 growth of the search is slightly worse than a factor of 5 per increment of $n$.
 
 \subsection{Recent work, 2022--2026}
 \label{p1-sec:recent}
-The enumeration frontier has not moved: Gulec and Abolghasemi, proposing a framework of ``universal
-Costas matrices'' for reconstruction-based search, note that all Costas arrays are known only up to
-order 29~\cite{p1-gulec2026ucm}. Two structural results bear on searches at higher orders. Warnke, Correll
+The enumeration frontier moved in December 2026, for the first time since 2011. Qin and Li report an
+exhaustive enumeration of order 30: exactly 664 Costas arrays in 85 dihedral classes, all given by known
+algebraic constructions (480 Welch arrays, 180 Golomb arrays and 4 obtained by adding a corner dot to a
+Lempel array of order 29), and no sporadic array~\cite{p1-qinli2026order30}. Their search visited
+$1.81\times10^{18}$ nodes in $4.59\times10^{10}$ core-seconds, about 1{,}450 core-years; a 2\% sample of
+its subdivisions was recomputed without a mismatch, and the 85 class representatives are checked in Lean,
+which certifies the lower bound; the exhaustive search itself is not proof-certified. The enumeration is
+taken here as reported: it was not rerun. Its published list of 664 arrays is identical, array for array,
+to the set generated in Paper~2. Earlier in 2026 Gulec and Abolghasemi, proposing a framework of
+``universal Costas matrices'' for reconstruction-based search, still noted that all Costas arrays were
+known only up to order 29~\cite{p1-gulec2026ucm}. Two structural results bear on searches at higher orders. Warnke, Correll
 and Swanson proved that the proportion of permutations of order $n$ that are Costas arrays decays
 exponentially, $C(n)/n!\le e^{-cn}$~\cite{p1-warnke2023density}. Correll and Swanson showed that, unless
 undiscovered sporadic arrays exist at high orders, the number of positive first differences of an
@@ -627,6 +637,7 @@ arrays of order 27}, IEEE Trans.\ Inform.\ Theory \textbf{54} (2008).
 Inform.\ Theory \textbf{57} (2011).
 \bibitem{p1-oeis} OEIS A008404 (number of Costas arrays of order $n$) and A001441
 (inequivalent Costas arrays under the dihedral group).
+\bibitem{p1-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \bibitem{p1-gulec2026ucm} F.~Gulec and V.~Abolghasemi, \emph{Universal Costas matrices: towards a general framework for Costas array construction}, IEEE International Conference on Communications (ICC), Glasgow, 2026; arXiv:2602.03407.
 \bibitem{p1-warnke2023density} L.~Warnke, B.~Correll~Jr. and C.~N.~Swanson, \emph{The density of Costas arrays decays exponentially}, IEEE Transactions on Information Theory 69(1) (2023), 575--581.
 \bibitem{p1-correll2023difference} B.~Correll~Jr. and C.~N.~Swanson, \emph{Difference-based structural properties of Costas arrays}, Designs, Codes and Cryptography 91(3) (2023), 779--794.
@@ -645,12 +656,9 @@ locating one or multiple targets}, and the shifting-property characterisation
 \clearpage
 \chapter{Two-Point Augmentations of Algebraic Order-30 Cores}\label{p2-paper}
 \paperauthor
-\paperabstract{An order-32 Costas array might arise by adding two dots to an order-30 Costas array. Order 30
-has never been enumerated, but its algebraically derived arrays can be generated: closing the Welch
+\paperabstract{An order-32 Costas array might arise by adding two dots to an order-30 Costas array. When this work was done order 30 had not been enumerated, but its algebraically derived arrays can be generated: closing the Welch
 and Golomb constructions under corner deletion and corner addition yields 664 order-30 arrays in 85
-dihedral orbits, and, as a check, reproduces the complete published order-28 census exactly. An
-exhaustive search of all $326{,}709{,}248$ two-point augmentations of these cores finds no Costas
-array. The minimum defect is 2, attained by a single dihedral orbit, that of the known near-solution
+dihedral orbits, and, as a check, reproduces the complete published order-28 census exactly. An exhaustive search of all $326{,}709{,}248$ two-point augmentations of these cores finds no Costas array. The generated set has since been found to equal the order-30 census reported in December 2026; if that census is complete, no order-32 Costas array has a Costas deletion minor of order 30. The minimum defect is 2, attained by a single dihedral orbit, that of the known near-solution
 $N_{32}$. One-dot augmentation of the same cores yields exactly one orbit of order-31 Costas arrays,
 and $N_{32}$ is its corner extension, which gives the near-solution a complete genealogy.}
 
@@ -729,7 +737,7 @@ order & generated & published census & status \\
 27 & 192 / 27 orbits & 204 / 29 & 2 orbits short \\
 \textbf{28} & \textbf{712 / 89 orbits} & \textbf{712 / 89} & \textbf{complete} \\
 29 & 148 / 21 orbits & 164 / 23 & 16 arrays short \\
-30 & 664 / 85 orbits & never enumerated & --- \\
+30 & 664 / 85 orbits & 664 / 85 (reported 2026) & complete \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -797,9 +805,30 @@ No order-32 Costas array arises as a two-point augmentation of any of the 664 ge
 Costas cores. Among all $326{,}709{,}248$ two-point augmentations the minimum defect is 2, attained
 uniquely up to the dihedral group.
 
-The conclusion is catalogue-relative: order 30 has never been enumerated, so its 664 cores are the
-generated set.
+The 664 cores are the generated set. If the order-30 enumeration reported by Qin and
+Li~\cite{p2-qinli2026order30} is complete, they are every Costas array of order 30
+(Remark~\ref{p2-rem:order30census}), and the conclusion is then that no order-32 Costas array has a Costas
+deletion minor of order 30.
 \end{theorem}
+
+\begin{remark}[The generated catalogue and the order-30 census]
+\label{p2-rem:order30census}
+When the searches of this paper were run, order 30 had not been enumerated, and the 664 cores were known
+only as the arrays the generator reaches. In December 2026 Qin and Li reported an exhaustive enumeration
+of order 30 that finds exactly 664 arrays in 85 dihedral classes, none sporadic~\cite{p2-qinli2026order30}.
+Their published list and the generated catalogue are the same set: the two files are identical byte for
+byte, and the sweep of Theorem~\ref{p2-thm:rungs} was rerun on their file with the same outcome ($664\times
+496^2=163{,}354{,}624$ placements before the two matchings, none Costas, minimum defect 2). The released
+archive records the comparison and repeats it in its self-test.
+
+Their enumeration was not rerun here and its search is not proof-certified, so the strengthened statement
+is conditional on it: \emph{if} the order-30 census is complete, no order-32 Costas array has a Costas
+deletion minor of order 30. With Paper~3 this covers orders 28, 29 and 30. One consequence is immediate.
+A Costas deletion minor of order 31 of an order-32 Costas array would be an order-31 Costas array with no
+Costas deletion minor of order 30; it therefore cannot be any of the eight order-31 arrays of rung $k=1$,
+which are the only order-31 arrays that have one.
+\end{remark}
+
 
 \begin{remark}[Canonical mode is exact]
 Restricting cores to one representative per dihedral orbit is exact for
@@ -885,9 +914,7 @@ adjunction costs exactly 2.
 %=====================================================================
 
 \section{Status of the claims}\label{p2-sec:status}
-The order-28 census used as a check is that of~\cite{p2-drakakis28}. The results are computational and uncertified. They are relative to the generated order-30
-catalogue, since order 30 has never been enumerated: an order-30 Costas array outside the catalogue
-would not be covered. The rung computations were re-run from a single binary, which reproduced the
+The order-28 census used as a check is that of~\cite{p2-drakakis28}. The results are computational and uncertified. They are relative to the generated order-30 catalogue. That catalogue equals the list published with the order-30 enumeration reported in 2026 (Remark~\ref{p2-rem:order30census}), so they hold for every order-30 core if that enumeration, which was not rerun here, is complete; an order-30 Costas array outside the catalogue would not be covered. The rung computations were re-run from a single binary, which reproduced the
 recorded outcomes exactly, and every reported low-defect configuration was re-scored by an
 independent scorer. We have not found these results in the literature, but a systematic search has
 not been completed.
@@ -896,6 +923,7 @@ not been completed.
 \begin{paperrefs}
 \bibitem{p2-golombtaylor} S.~W.~Golomb and H.~Taylor, \emph{Constructions and
 properties of Costas arrays}, Proc.\ IEEE \textbf{72} (1984).
+\bibitem{p2-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \bibitem{p2-rosic2026gist} V.~Rosi\'c, \emph{Order-32 Costas array: reproducible bounded partial result}, GitHub gist, created 19 August 2026, \url{https://gist.github.com/vukrosic/afa4096cd8b16fe17dbf413f63422b72}. Unpublished; the DRAT proof package is held outside the gist.
 \bibitem{p2-vulakh2022mdraco} D.~Vulakh and R.~Finkel, \emph{Parallel $m$-dimensional relative ant colony optimization (mDRACO) for the Costas-array problem}, Soft Computing 26(12) (2022), 5765--5772.
 \bibitem{p2-drakakis28} K.~Drakakis, F.~Iorio and S.~Rickard, \emph{The enumeration of Costas arrays of order 28 and its consequences}, Advances in Mathematics of Communications, 2011.
@@ -1003,7 +1031,7 @@ order & generated & published census & status \\
 27 & 192 / 27 orbits & 204 / 29 & 2 orbits short \\
 \textbf{28} & \textbf{712 / 89 orbits} & \textbf{712 / 89} & \textbf{complete} \\
 29 & 148 / 21 orbits & 164 / 23 & 16 arrays short \\
-30 & 664 / 85 orbits & never enumerated & --- \\
+30 & 664 / 85 orbits & 664 / 85 (reported 2026) & complete \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1180,6 +1208,12 @@ prioritising small $k$. The $k=1$ and $k=2$ searches are exhaustive relative to
 the generated order-30 catalogue; $k=3$ and $k=4$ are census-complete at their
 respective core orders. The measurement lowers the expected value of $k\ge5$ but
 does not prove those channels empty.
+
+Since this was written an exhaustive enumeration of order 30 has been reported~\cite{p3-qinli2026order30},
+and its 664 arrays are exactly the generated order-30 catalogue (Paper~2, remark on the order-30
+census). If that enumeration is complete, the $k=2$ search is census-complete
+as well, and an order-32 Costas array has no Costas deletion minor of order 28, 29 or 30. Only $k=1$,
+from order 31, then remains relative to a generated catalogue: order 31 has not been enumerated.
 \end{heuristic}
 
 This is the single most consequential measurement in this investigation. It caps the
@@ -1204,6 +1238,7 @@ literature, but a systematic search has not been completed.
 \bibitem{p3-drakakis29} K.~Drakakis, F.~Iorio, S.~Rickard and J.~Walsh,
 \emph{Results of the enumeration of Costas arrays of order 29}, IEEE Trans.\
 Inform.\ Theory \textbf{57} (2011).
+\bibitem{p3-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \end{paperrefs}
 
 \clearpage
@@ -1856,8 +1891,7 @@ $n=31,32$ none of $32,33,34,35,36$ supplies one in the required position
 construction --- $W_1$ would require $p=32$ prime --- yet it has arrays, and rung
 $k=1$ identifies their origin exactly --- augmentation of order-30 cores, 8
 arrays in one orbit. For order 32, several corresponding extension routes have
-been exhausted: rung $k=2$ over all 664 \emph{generated} order-30 cores --- order
-30 has never been enumerated, so this clause is catalogue-relative --- together
+been exhausted: rung $k=2$ over all 664 \emph{generated} order-30 cores --- which are exactly the arrays of the order-30 enumeration reported in December 2026, so this clause is census-complete if that enumeration is --- together
 with the census-complete rungs $k=3$ and $k=4$ over every order-29 and every
 order-28 Costas array respectively, the latter at $115{,}087{,}822{,}400$
 placements. These close the specified augmentation and deletion-minor channels
@@ -1876,6 +1910,12 @@ and emergent arrays --- $W_1(31)$ and $G_2(32)$ derivatives --- and zero
 sporadic equivalence classes. A single sporadic array at order 30 would refute
 the extinction model and reopen order 32. This raises the value of F4 from data
 collection to hypothesis test.
+
+
+\emph{Outcome (December 2026).} The test has been run by others. Qin and Li report an exhaustive
+enumeration of order 30 that finds 664 arrays, all given by known algebraic constructions, and no sporadic
+class~\cite{p6-qinli2026order30}. The prediction survived. This is one confirmation at one order: the model
+remains conditional on its functional form, and the result does not establish extinction.
 \end{remark}
 
 \begin{remark}[Honest error bar on the extrapolation]
@@ -2055,6 +2095,7 @@ Inform.\ Theory \textbf{57} (2011).
 \bibitem{p6-warnke} L.~Warnke, B.~Correll and C.~Swanson, \emph{The density of
 Costas arrays decays exponentially}, IEEE Trans.\ Inform.\ Theory \textbf{69}
 (2023), 575--581.
+\bibitem{p6-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \end{paperrefs}
 
 \clearpage
@@ -2623,7 +2664,7 @@ $p=7$ and $g=3$ this gives exactly Figure~\ref{p8-fig:primer}(a).
 array of order $q-2$; variants give $q-3$ and a few others.
 \end{itemize}
 Every order up to 31 is reached by a construction or by search, and all Costas arrays have
-been enumerated exhaustively up to order 29~\cite{p8-drakakis2011}. Orders 32 and 33 are the
+been enumerated exhaustively up to order 29~\cite{p8-drakakis2011}; an enumeration of order 30 was reported in December 2026 (Paper~1). Orders 32 and 33 are the
 smallest with no known example~\cite{p8-drakakis2006}. Neither construction reaches them, and
 exhaustive search is far beyond reach: there are $32!\approx2.6\times10^{35}$ permutations,
 and the cost of exhaustive enumeration grows rapidly with the order.
@@ -5073,7 +5114,21 @@ order 29 it would need about 1{,}650 core-years against the 2011 enumeration's 3
 of four to five remains, more if 2010 hardware was slower per core. Whether that factor lies in node rate or
 in a smaller tree is not known. For comparison, a 2026 preprint estimates by sampling that an
 unrestricted order-28 search with its software would take 43.7 CPU-years, and projects 7.97 GPU-years
-at order 30~\cite{p9-dumitru2026localpatterns}. Reductions in the growth per order compound: the fewest-legal-rows order
+at order 30~\cite{p9-dumitru2026localpatterns}.
+
+In December 2026 Qin and Li reported a complete enumeration of order 30~\cite{p9-qinli2026order30}:
+$1.81\times10^{18}$ search nodes in $4.59\times10^{10}$ core-seconds, about 1{,}450 core-years, on
+processors with the ARM SVE vector extension. That is about $3.9\times10^{7}$ nodes per core-second,
+2.3 times the rate of the bit-parallel search measured here, on a tree 3.9 times smaller than the
+$7.1\times10^{18}$ nodes that the estimator of this paper gives for order 30 with a single symmetry;
+pruning by all eight symmetries gained a factor of 2.1 here. Their search is therefore about five times
+cheaper than the engineered search of this paper would be at order 30. Scaled by the growth of the tree
+from order 30 to order 32 estimated here, a factor of about 22, their method would need about
+$3\times10^{4}$ core-years at order 32. The scaling assumes that their tree grows as ours does, which
+has not been measured, and their search was not rerun here. The figure lies between the engineered search
+and the projection from the 2011 enumeration, and does not change the conclusion of this paper.
+
+Reductions in the growth per order compound: the fewest-legal-rows order
 lowers it from $4.84$ to about $4.65$, which over the orders up to 32 is worth about three times, if its
 per-node cost could be brought down to the baseline's. Paper~10 measures a related attempt: binary
 displacement consistency, which maintains the domains that order needs, reduced the forward-checking tree
@@ -5129,6 +5184,7 @@ this project's. The engineering measurements are reproduced by the programs in \
 \emph{Results of the enumeration of Costas arrays of order 29}, IEEE Trans.\
 Inform.\ Theory \textbf{57} (2011).
 \bibitem{p9-dumitru2026localpatterns} B.~Dumitru and C.~Budala, \emph{Local patterns and the cost of Costas array search}, preprint hal-05731061v1, 2026, \url{https://hal.science/hal-05731061}. Not peer-reviewed.
+\bibitem{p9-qinli2026order30} Z.~Qin and Y.~Li, \emph{The enumeration of Costas arrays of order 30}, technical report with data, code and Lean formalisation, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24386513}; sequences A008404 and A001441 of the OEIS, entries of 2 December 2026. Not peer-reviewed.
 \end{paperrefs}
 
 \clearpage
@@ -5509,7 +5565,9 @@ search); must not arise from the unmodified Welch
 or Golomb constructions, and none of the construction families examined in Paper~1 reaches order
 32; must not be circular; must have no Costas deletion minor of order 28 or 29 (Paper~3, relative to
 the published censuses); and must not be a two-point augmentation of any of the 664 generated
-order-30 cores (Paper~2). These conditions are necessary, not sufficient, and together they do not
+order-30 cores (Paper~2). Those 664 are exactly the arrays of the order-30 enumeration reported by Qin
+and Li in December 2026; if that enumeration is complete, the last condition says that there is no
+Costas deletion minor of order 30 either. These conditions are necessary, not sufficient, and together they do not
 define a tractable residual enumeration.
 
 \paragraph{What remains possible.} An order-32 Costas array with none of these structures. Nothing in
@@ -5537,8 +5595,10 @@ where the order-32 tree is widest.
 \begin{enumerate}[nosep]
 \item a systematic literature search for every strand, before publication, given that Paper~8's
 result had been published in 1993;
-\item reproducing the 2011 enumeration method and measuring its tree and rate at orders 20 to 24, which
-would turn Paper~9's estimate for the general search, about $10^5$ KSU, into a calibrated figure;
+\item studying the search released with the order-30 enumeration of December 2026, which completed
+order 30 in about 1{,}450 core-years, and measuring its tree and rate at orders 20 to 24; this would turn
+Paper~9's estimates for the general search into a calibrated figure, and would show whether order 31,
+the one remaining order below 32 without a census, is within reach;
 \item complete bibliographic data, a persistent identifier for the archive, full hashes and a
 volume-wide claim manifest;
 \item an aggregate build of Paper~4's Lean development, a compact certificate for Paper~7's

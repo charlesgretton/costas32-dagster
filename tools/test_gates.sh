@@ -146,6 +146,20 @@ newrepo; expect_rc 2 "a scan whose git grep fails" env PATH="$T/bin:$PATH" "$SCA
 newrepo; printf 'see %s\n' "$HOMEPATH" > "$T/repo/b.txt"; git -C "$T/repo" add -A
 expect_rc 2 "a failing scan over a dirty tree (never reported clean)" env PATH="$T/bin:$PATH" "$SCAN" "$T/repo"
 
+echo "== rung engine refuses a catalogue it cannot use"
+RUNGBIN="$R/rung/costas_rung"; [ -x "$RUNGBIN" ] || die "rung/costas_rung missing: run make"
+: > "$T/cat_empty.txt"
+tr ' ' ',' < "$R/catalogues/cat30_generated664.txt" > "$T/cat_commas.txt"
+{ head -5 "$R/catalogues/cat30_generated664.txt"; echo "1 2 3"; } > "$T/cat_shortline.txt"
+head -c 300 "$R/catalogues/cat30_generated664.txt" > "$T/cat_cut.txt"
+for c in cat_empty cat_commas cat_shortline cat_cut; do
+  must_fail "sweep over $c" "$RUNGBIN" run 30 "$T/$c.txt" 0 1 --full
+  grep -q "STATUS EXHAUSTED" "$T/out" && die "sweep over $c printed STATUS EXHAUSTED"
+  ok "sweep over $c: refused, no EXHAUSTED verdict"
+done
+must_fail "sweep over a missing file" "$RUNGBIN" run 30 "$T/no_such_file.txt" 0 1 --full
+ok "sweep over a missing catalogue file: refused"
+
 # -- further gate tests are appended below by later changes --
 
 echo "GATE TESTS PASS ($pass checks)"

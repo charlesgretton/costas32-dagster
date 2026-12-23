@@ -39,7 +39,7 @@ manifest:
 	@CXX="$(CXX)" tools/make_manifest.sh
 
 # the gates' own regression tests: each gate is made to fail and must fail closed
-test-gates: tools-c
+test-gates: tools-c rung/costas_rung
 	@tools/test_gates.sh
 
 # refuse to proceed if any expected artefact is missing
@@ -135,7 +135,7 @@ build/symmetric/campaign32/inv32: symmetric/campaign32/inv32.cpp
 tools-c: $(C_BINS)
 
 # exact-integer cross-checks of those tools (about a minute)
-selftest-papers9-10: tools-c
+selftest-papers9-10: tools-c rung/costas_rung
 	@tools/selftest_papers9_10.sh build
 
 # the campaign's own self-test at all five orders, as the cluster job runs it (a few minutes)

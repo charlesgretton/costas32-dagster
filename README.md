@@ -15,12 +15,13 @@ which are kept as the sources Papers 1–8 were assembled from.
 
 > The investigation does not resolve existence at order 32. It excludes circular
 > arrays, transpose-symmetric arrays, arrays with an order-28 or order-29 Costas
-> deletion minor, and two-point augmentations of the generated order-30 cores.
-> Single periodicity remains open. The exclusion of two-point augmentations is
-> relative to the generated catalogue, because order 30 has never been
-> enumerated; the transpose-symmetric exclusion re-determines a result known
-> since 1993. Nothing here controls the arrays outside these classes, and
-> exhaustive enumeration of all order-32 permutations remains far out of reach.
+> deletion minor, and two-point augmentations of the 664 known order-30 arrays.
+> Single periodicity remains open. An enumeration of order 30 reported by Qin and
+> Li in December 2026 finds that those 664 are all the Costas arrays of order 30;
+> if it is complete, no order-32 array has a Costas deletion minor of order 28,
+> 29 or 30. The transpose-symmetric exclusion re-determines a result known since
+> 1993. Nothing here controls the arrays outside these classes, and exhaustive
+> enumeration of all order-32 permutations remains far out of reach.
 
 **About the name.** *Dagster* is the distributed SAT solver used for the hard
 regions of the transpose-symmetric SAT campaign (Paper 8; `sat/`,
@@ -32,7 +33,7 @@ the repository.
 | | result | standing | code and data |
 |---|---|---|---|
 | 1 | No known construction reaches order 32; no circular Costas array of order 32 exists. | Mostly from the literature; single periodicity open pending the Golomb–Taylor conjecture. | `algebraic/`, `literature/` |
-| 2 | No order-32 array is a two-point augmentation of the 664 generated algebraic order-30 cores; the closest miss, N32, has a complete genealogy. | Computational; relative to the generated order-30 catalogue. N32 was publicly documented by Rosić (19 Aug 2026); no priority is claimed. His DRAT-checked exclusion of Costas arrays within Hamming distance 12 of it is reported, not rechecked here. | `rung/`, `discovery/` |
+| 2 | No order-32 array is a two-point augmentation of the 664 generated algebraic order-30 cores; the closest miss, N32, has a complete genealogy. | Computational. The generated set is byte-identical to the order-30 census reported by Qin and Li (Dec 2026), so if that census is complete no order-32 array has an order-30 Costas deletion minor. N32 was publicly documented by Rosić (19 Aug 2026); no priority is claimed. His DRAT-checked exclusion of Costas arrays within Hamming distance 12 of it is reported, not rechecked here. | `rung/`, `discovery/`, `catalogues/cat30_generated664.txt` |
 | 3 | No order-32 array contains an order-29 or an order-28 Costas deletion minor. | Computational; quantifies over complete published censuses. | `rung/`, `catalogues/` |
 | 4 | The order-29 census, reconstructed and independently verified. | Partly kernel-checked in Lean; completeness rests on the published enumeration. | `catalogues/`, `proofs/` |
 | 5 | A telescoping-sum propagation rule, proved sound. | Passes a frozen benchmark; slows exact search in practice. | `propagation/` |
@@ -93,8 +94,13 @@ hereditary-minor property that the order-28 heredity measurement shows is far
 from automatic (a single corner deletion preserves the Costas property 14.6% of
 the time). They close different extension channels.
 
-The k=2 rung is catalogue-relative — order 30 has never been enumerated, so its
-664 cores are the generated set, not a census.
+The k=2 rung runs over the 664 generated order-30 cores. When it was run, order 30
+had not been enumerated. Qin and Li have since reported an exhaustive enumeration
+(Zenodo, doi:10.5281/zenodo.24386513; OEIS A008404 and A001441): 664 arrays in 85
+classes, none sporadic. Their published list is byte-identical to
+`catalogues/cat30_generated664.txt`, and the sweep gives the same result on it
+(`python3 tools/check_order30.py`). Their enumeration was not rerun here, so the
+census-complete reading of k=2 is conditional on it.
 
 ### F3: telescoping-sum propagation — passed a prospectively frozen gate
 
@@ -282,7 +288,7 @@ withdrawal are listed there too, not deleted.
 `proofs/STATUS.json` carries the same in machine-readable form, including a
 `withdrawn` block.
 
-`proofs/PROCEEDINGS_CLAIMS.md` does the same for the direct-search campaign and for Papers 9 and 10: 29
+`proofs/PROCEEDINGS_CLAIMS.md` does the same for the direct-search campaign and for Papers 9 and 10: 30
 claims, each with its evidence class, the files it rests on, and whether the output behind the number is
 recorded in the repository. Where it is not, the entry says so; those gaps are also listed under
 `known_gaps` in `STATUS.json`.
@@ -417,17 +423,19 @@ configuration re-scores from scratch.
 
 **What would move the question, in order.**
 
-1. *Order-30 enumeration.* The one feasible advance of the enumeration frontier,
-   and a hypothesis test rather than data collection: the extinction model
-   (Paper 6) predicts only W1(31) and G2(32) derivatives and zero sporadic
-   classes. One sporadic array there refutes the model and reopens 32. The cost
-   depends on the method, and the two figures should not be confused. Scaled from
-   the 2011 order-29 enumeration at the measured 5.24x growth ratio it is roughly
-   550 modern core-years. With the straightforward search in this repository
-   (`estimate/`: order-30 tree 7.10e18 nodes) it is several thousand core-years
-   even after the engineering of Paper 9, because the 2011 method was at least 36
-   times more efficient than that search. The acceptance test is non-negotiable
-   and cheap: reproduce orders 27, 28 and 29 exactly first.
+1. *Order-31 enumeration.* Order 30 was the frontier when this list was first
+   written. It has since been enumerated by Qin and Li (reported December 2026):
+   664 arrays, none sporadic, in about 1,450 core-years and 1.81e18 search nodes.
+   That confirmed the extinction model's prediction (Paper 6) and, because their
+   list equals the generated catalogue, extended the deletion-minor exclusions to
+   order 30. Two corrections to what stood here before: the cost was put at
+   roughly 550 modern core-years by scaling the 2011 enumeration, which was too
+   low by a factor of about 2.6; and their search is about five times cheaper than
+   the engineered search of Paper 9 would be at order 30. Order 31 is now the one
+   order below 32 without a census. By the tree growth measured in Paper 9 it
+   would cost roughly 7,000 core-years with their method, and order 32 roughly
+   30,000; both figures are scalings, not measurements. An order-31 census would
+   make every rung of the augmentation ladder census-complete.
 2. *The asymptotic theorem.* A proof that f(n) = log n! - log C(n) satisfies
    f(n) - log(n!/8) -> +infinity, with f(n) >= c n^2 or f(n) >= (1+eps) n log n
    as sufficient forms. Monotonicity and convexity are informative intermediates

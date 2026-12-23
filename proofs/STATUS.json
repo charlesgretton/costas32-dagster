@@ -900,17 +900,17 @@
   "registry_objects_total": 51,
   "derived_from_lists": true,
   "proceedings_claims": {
-   "total": 29,
+   "total": 30,
    "by_evidence": {
-    "F": 8,
+    "F": 9,
     "F+": 1,
     "S": 13,
     "M": 7
    },
    "by_recorded": {
     "yes": 19,
+    "rerun": 3,
     "summary": 1,
-    "rerun": 2,
     "partial": 2,
     "no": 5
    }
@@ -974,6 +974,36 @@
    "recorded": "yes",
    "rerun": "make selftest-papers9-10",
    "note": "Deterministic, under a second. The self-test compares the program's whole output with the recorded file and asserts each bound separately, so every neighbourhood named in the claim is checked. The identity statements for reversals and kernel rearrangements were verified by a separate script on 2026-12-23. Rosi\u0107's DRAT-checked exclusion of the Hamming-12 neighbourhood is reported in Paper 2 and not rechecked."
+  },
+  {
+   "id": "P2-2",
+   "paper": 2,
+   "evidence": "F",
+   "statement": "The 664 generated order-30 cores are byte-identical to the list of Costas arrays of order 30 published with the enumeration reported by Qin and Li (2026). The two-point augmentation sweep over them is exhaustive (163,354,624 placements, two matchings each) and finds no Costas array of order 32; minimum defect 2, attained 8 times. Hence, if that enumeration is complete, no order-32 Costas array has a Costas deletion minor of order 30.",
+   "basis": [
+    {
+     "type": "source",
+     "path": "rung/costas_rung.cpp",
+     "sha256_16": "11acfae5ee10b8ad"
+    },
+    {
+     "type": "data",
+     "path": "catalogues/cat30_generated664.txt",
+     "sha256_16": "53f8e5e066db4235"
+    },
+    {
+     "type": "source",
+     "path": "tools/check_order30.py",
+     "sha256_16": "d8296fee3227b323"
+    },
+    {
+     "type": "doc",
+     "path": "literature/literature_search_2022_2026.md"
+    }
+   ],
+   "recorded": "rerun",
+   "rerun": "python3 tools/check_order30.py",
+   "note": "Deterministic, a few seconds; run by the self-test. The comparison with the published file was made on 2026-12-23 and is recorded as that file's SHA-256. EXTERNAL PREMISE: completeness of the Qin-Li enumeration, which was not rerun here and whose search is not proof-certified."
   },
   {
    "id": "P8-1",

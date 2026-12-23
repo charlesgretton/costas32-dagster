@@ -327,8 +327,16 @@ static vector<Perm> load_catalogue(const string& path, int order, uint64_t& hash
     string ln = all.substr(pos, e - pos); pos = e + 1;
     Perm p; const char* s = ln.c_str(); char* q;
     for (long v = strtol(s, &q, 10); q != s; s = q, v = strtol(s, &q, 10)) p.push_back((int)v);
-    if ((int)p.size() == order) out.push_back(p);
+    if ((int)p.size() == order) { out.push_back(p); continue; }
+    // Fail closed: a line that holds text but does not parse as `order` integers is an error, not a
+    // line to skip. Skipping it silently would shrink the catalogue, and a sweep over a shrunken or
+    // empty catalogue still ends with STATUS EXHAUSTED.
+    if (ln.find_first_not_of(" \t\r") != string::npos && ln[ln.find_first_not_of(" \t\r")] != '#') {
+      fprintf(stderr, "catalogue %s: line with %zu integers, expected %d (integers must be separated by spaces): %.60s\n",
+              path.c_str(), p.size(), order, ln.c_str()); exit(3); }
   }
+  if (out.empty()) { fprintf(stderr, "catalogue %s: no arrays of order %d; refusing to run on an empty catalogue\n",
+                             path.c_str(), order); exit(3); }
   return out;
 }
 
