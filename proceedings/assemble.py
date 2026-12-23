@@ -1,13 +1,19 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__))
+ROOT=_os.path.dirname(HERE)
+BUILD=_os.path.join(HERE,'_build'); _os.makedirs(BUILD,exist_ok=True)
+# COSTAS_PROC_OUT redirects the generated LaTeX, so that a check never writes to the tracked file
+OUT=_os.environ.get('COSTAS_PROC_OUT') or _os.path.join(HERE,'costas32_proceedings.tex')
 import re, json
-MAIN='/home/claude/costas32/report/costas32_report.tex'
-SYM='/tmp/texbuild/costas32_symmetric_report.tex'
+MAIN=_os.path.join(ROOT,'report','costas32_report.tex')
+SYM=_os.path.join(ROOT,'symmetric','costas32_symmetric_report.tex')
 M=open(MAIN).read().split('\n'); S=open(SYM).read().split('\n')
-P=json.load(open('/tmp/proc/parts.json'))
+P=json.load(open(_os.path.join(BUILD,'parts.json')))
 def L(src,a,b): return '\n'.join(src[a-1:b])
 def shift(t): return t.replace('\\subsubsection','\\SUBSUBX').replace('\\subsection','\\section').replace('\\SUBSUBX','\\subsection')
 def body_of_section(src,a,b):   # a \section block: drop its heading, promote its subsections
     t=L(src,a,b); t=re.sub(r'^\\section\*?\{[^\n]*\n(\\label\{[^}]*\}\n)?','',t,count=1); return shift(t)
-F=json.load(open('/tmp/proc/front.json'))
+F=json.load(open(_os.path.join(HERE,'front.json')))
 papers=[]
 # 1 landscape
 papers.append(dict(id='p1', body= body_of_section(M,242,388)+'\n'+L(M,389,478)+'\n'+shift(L(M,1462,1525))))
@@ -36,10 +42,10 @@ for _p in _inc:
     assert len(_a)==1, ("Paper 8 section not found uniquely", _p, _a)
     _a=_a[0]; _b=min(k for k in _heads if k>_a)-1; symranges.append((_a,_b))
 papers.append(dict(id='p8', body='\n'.join(L(S,a,b) for a,b in symranges)))
-papers.append(dict(id='p9', body=open('/tmp/proc/p9body.tex').read()))
-papers.append(dict(id='p10', body=open('/tmp/proc/p10body.tex').read()))
+papers.append(dict(id='p9', body=open(_os.path.join(HERE,'p9body.tex')).read()))
+papers.append(dict(id='p10', body=open(_os.path.join(HERE,'p10body.tex')).read()))
 # ---- anchored insertions (inserts.py), applied before citations are resolved
-import sys as _sys; _sys.path.insert(0,'/tmp/proc')
+import sys as _sys; _sys.path.insert(0,HERE)
 from inserts import INSERTS, BIB as _NEWBIB
 for _pid,_anchor,_mode,_text in INSERTS:
     _p=[q for q in papers if q['id']==_pid][0]; _n=_p['body'].count(_anchor)
@@ -89,6 +95,6 @@ for p in papers:
     bib="\n\\begin{paperrefs}\n"+'\n'.join(re.sub(r'\\bibitem(\[[^\]]*\])?\{([^}]*)\}',lambda m:'\\bibitem%s{%s-%s}'%(m.group(1) or '',p['id'],m.group(2)),B[k]) for k in cited if k in B)+"\n\\end{paperrefs}\n" if cited else ''
     out.append(txt+bib)
     print(p['id'],"chars",len(txt),"refs",len(cited))
-pre=open('/tmp/proc/preamble.tex').read()
-doc=pre+"\n\\begin{document}\n"+open('/tmp/proc/frontmatter.tex').read()+'\n'+'\n\\clearpage\n'.join(out)+"\n\\end{document}\n"
-open('/tmp/proc/costas32_proceedings.tex','w').write(doc); print("assembled")
+pre=open(_os.path.join(HERE,'preamble.tex')).read()
+doc=pre+"\n\\begin{document}\n"+open(_os.path.join(HERE,'frontmatter.tex')).read()+'\n'+'\n\\clearpage\n'.join(out)+"\n\\end{document}\n"
+open(OUT,'w').write(doc); print("assembled")

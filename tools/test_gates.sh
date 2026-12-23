@@ -40,6 +40,26 @@ ok "a listed file is missing: target fails, old manifest intact"
 ls MANIFEST.sha256.list.* MANIFEST.sha256.new.* >/dev/null 2>&1 && die "temporary files left behind"
 ok "no temporary files left behind"
 
+echo "== proceedings-check never writes to the tracked LaTeX"
+P=proceedings/costas32_proceedings.tex
+make --no-print-directory proceedings-check >"$T/out" 2>&1 || { cat "$T/out"; die "proceedings-check fails on the unmodified tree"; }
+ok "unmodified tree passes"
+keep proceedings/conclusions.tex; keep "$P"
+printf '\n%% deliberate source change made by tools/test_gates.sh\nDELIBERATE DRIFT.\n' >> proceedings/conclusions.tex
+tex_before=$(sha "$P")
+for attempt in first second; do
+  must_fail "$attempt check after a source change" make --no-print-directory proceedings-check
+  [ "$(sha "$P")" = "$tex_before" ] || die "$attempt check modified the tracked LaTeX"
+done
+ok "a source change fails two successive checks; tracked LaTeX identical byte for byte"
+printf 'local edit\n' >> "$P"; edited=$(sha "$P")
+must_fail "check with a locally edited LaTeX file" make --no-print-directory proceedings-check
+[ "$(sha "$P")" = "$edited" ] || die "check overwrote a local edit of the tracked LaTeX"
+ok "a local edit of the tracked LaTeX is reported and preserved"
+cp -p "$T/proceedings_conclusions.tex.orig" proceedings/conclusions.tex; cp -p "$T/$(echo "$P" | tr / _).orig" "$P"
+make --no-print-directory proceedings-check >"$T/out" 2>&1 || { cat "$T/out"; die "proceedings-check fails after restoring the sources"; }
+ok "restored tree passes again"
+
 # -- further gate tests are appended below by later changes --
 
 echo "GATE TESTS PASS ($pass checks)"

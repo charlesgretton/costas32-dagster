@@ -3,7 +3,7 @@ and check whether any Costas array of order n' contains it. A structural obstruc
 import sys, json, random, time
 from collections import Counter
 sys.argv=[sys.argv[0]]+sys.argv[1:]
-src=open('/home/claude/costas32/mining/mine_cores.py').read()
+src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'mine_cores.py')).read()
 ns={}; exec(src.split("cnf,X=encode(n)")[0].replace("n=int(sys.argv[1]); DEPTH=int(sys.argv[2]); SAMPLES=int(sys.argv[3]); SEED=int(sys.argv[4]); random.seed(SEED)","n=0"),ns)
 exec(src[src.index("def shape(dots):"):src.index("t0=time.time()")],ns)
 encode=ns['encode']; shape=ns['shape']; Solver=ns['Solver']
