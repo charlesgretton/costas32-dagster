@@ -1,6 +1,6 @@
 # costas32 manifest
 # version: costas32-2.0  (proceedings 101pp, ten papers; report 54pp; symmetric report rev 16; order-32 transpose-symmetric direct search complete)
-# generated: 2026-12-23T07:16:37Z
+# generated: 2026-12-23T07:28:23Z
 # compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 # python:   Python 3.13.18
 # platform: Linux 6.18.44-fc-v5705 x86_64
@@ -87,7 +87,7 @@ af4003ed06795d6ee4f41ab8e0dd6e9062cf503e1c8979f43067e7fe7dffddcf  ./learnt/pilot
 74633fd80453eb5469438638b77678a08d6d4f447ab5c660f058fc5f35588d95  ./learnt/subtree.c
 687d09da8cb8a09a262171a77c12cd9c18e0b38907b681012b1d72e644f20277  ./literature/README.md
 3cc34620e416ffee88dfc2c60d9ee07655e179c87802b6f8cb83407db2e9898a  ./literature/costas_references_2022_2026.bib
-acf9c0edab98c20bcc9b734fd647bb568f0bf808d0cb7d2d397fa887e03352b7  ./literature/literature_search_2022_2026.md
+5ff66c377df88947a401aeff8c2e15cbba0ae963eb1aebfb8c956224f09d58ac  ./literature/literature_search_2022_2026.md
 66f429a37cbde631ce38304d71298fb35f8682a1c9eb7976949b83d82046a2ab  ./mining/README.md
 5e66abc5c1d0a022347294c40b67bde5255b0a5a8e7d412073c528948426c1a2  ./mining/boundary_lift.py
 d0c9985d8d32a55a49f232bdfbaeafe0aa8b8fdf8525dd589cf0f49755acea18  ./mining/boundary_lift_13_15.txt

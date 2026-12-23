@@ -50,9 +50,13 @@
 
 - Z. Qin and Y. Li, *The enumeration of Costas arrays of order 30*, technical report with data, code and
   Lean formalisation, Zenodo, 2026, doi:10.5281/zenodo.24386513 (all versions). Not peer-reviewed.
-- Version compared: the files came with the deposit README of version 2 (doi:10.5281/zenodo.24750834, as
-  given by the author in review; the Zenodo record could not be retrieved from the environment where the
-  comparison was run). That README states that the data and search code are unchanged from version 1.
+- Version compared: version 2 of the dataset (2 December 2026). General deposit doi:10.5281/zenodo.24386513;
+  recommended dataset citation doi:10.5281/zenodo.24750834.
+  The version-specific DOI is taken from the MathBases entry for version 2 of the dataset. The catalogue
+  comparison was performed against the supplied version-2 files, whose SHA-256 digest is recorded here.
+  Neither Zenodo nor DataCite returned the primary metadata when this was written, so the association of
+  that DOI with version 2 is corroborated by MathBases but not confirmed at source. The deposit README
+  states that the data and search code are unchanged from version 1.
 - OEIS A008404: a(30) = 664, and A001441: a(30) = 85, both added by Z. Qin on 2 December 2026.
 - Reported: 664 arrays in 85 classes (81 of size 8, 4 of size 4); 480 Welch, 180 Golomb, 4 from a corner
   dot on a Lempel array of order 29; no sporadic array. 152,652,849 search subdivisions, 1.81e18 nodes,
