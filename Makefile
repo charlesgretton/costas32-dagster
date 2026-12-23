@@ -33,16 +33,14 @@ clean:
 
 # reproducibility manifest: checksums of every tracked artefact plus toolchain.
 # The file list comes from tools/manifest_files.py: the tracked files in a git checkout, every
-# file in the tree in an unpacked archive (run `make clean` first).
+# file in the tree in an unpacked archive (run `make clean` first). tools/make_manifest.sh builds
+# the manifest in a temporary file and renames it into place only if every step succeeded.
 manifest:
-	@echo "# costas32 manifest"                       >  MANIFEST.sha256
-	@echo "# version: $$(cat VERSION)"                >> MANIFEST.sha256
-	@echo "# generated: $$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> MANIFEST.sha256
-	@echo "# compiler: $$($(CXX) --version | head -1)"   >> MANIFEST.sha256
-	@echo "# python:   $$(python3 --version)"            >> MANIFEST.sha256
-	@echo "# platform: $$(uname -srm)"                   >> MANIFEST.sha256
-	@python3 tools/manifest_files.py | xargs -0 sha256sum >> MANIFEST.sha256
-	@echo "wrote MANIFEST.sha256 ($$(grep -c '^[0-9a-f]' MANIFEST.sha256) files)"
+	@CXX="$(CXX)" tools/make_manifest.sh
+
+# the gates' own regression tests: each gate is made to fail and must fail closed
+test-gates:
+	@tools/test_gates.sh
 
 # refuse to proceed if any expected artefact is missing
 check-files:
@@ -54,7 +52,7 @@ check-files:
 	    test -f $$f || { echo "MISSING: $$f"; exit 1; }; done
 	@echo "all expected artefacts present"
 
-.PHONY: manifest check-files
+.PHONY: manifest check-files test-gates
 
 # proof-certification tracker
 proof-status:
@@ -95,14 +93,18 @@ PROC = proceedings/costas32_proceedings.tex
 proceedings-tex:
 	cd proceedings && python3 build.py && python3 assemble.py && python3 fixrefs.py && python3 revise.py
 
-# regenerate the LaTeX and require it to equal the committed file (no LaTeX installation needed)
+# Regenerate the LaTeX into proceedings/_build and require it to equal the tracked file (no LaTeX
+# installation needed). The check never writes to the tracked file: only proceedings-tex does.
 proceedings-check:
-	@mkdir -p proceedings/_build && cp $(PROC) proceedings/_build/committed.tex
-	@$(MAKE) --no-print-directory proceedings-tex >/dev/null
-	@cmp -s $(PROC) proceedings/_build/committed.tex \
-	  && echo "PROCEEDINGS CHECK PASS: generated LaTeX equals the committed file" \
-	  || { echo "PROCEEDINGS CHECK FAIL: generated LaTeX differs from the committed file"; \
-	       diff proceedings/_build/committed.tex $(PROC) | head -20; exit 1; }
+	@mkdir -p proceedings/_build && rm -f proceedings/_build/check.tex
+	@cd proceedings && export COSTAS_PROC_OUT="$$PWD/_build/check.tex" \
+	  && python3 build.py >/dev/null && python3 assemble.py >/dev/null \
+	  && python3 fixrefs.py >/dev/null && python3 revise.py >/dev/null
+	@test -s proceedings/_build/check.tex || { echo "PROCEEDINGS CHECK FAIL: nothing was generated"; exit 1; }
+	@cmp -s proceedings/_build/check.tex $(PROC) \
+	  && echo "PROCEEDINGS CHECK PASS: generated LaTeX equals the tracked file" \
+	  || { echo "PROCEEDINGS CHECK FAIL: generated LaTeX differs from the tracked file (which was not modified)"; \
+	       diff $(PROC) proceedings/_build/check.tex | head -20; exit 1; }
 
 # full rebuild of the PDF (needs pdflatex)
 proceedings: proceedings-tex
