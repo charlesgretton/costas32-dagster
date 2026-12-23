@@ -8,7 +8,7 @@ next build — change the sources listed below instead).
 
 From the repository root:
 
-    make proceedings-check   # regenerate the LaTeX and require it to equal the committed file
+    make proceedings-check   # regenerate into _build/ and compare; never writes to the tracked .tex
     make proceedings         # regenerate the LaTeX and the PDF (needs pdflatex)
 
 The scripts locate their inputs relative to their own directory, so the build runs from any checkout.

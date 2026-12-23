@@ -2,6 +2,8 @@ import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__))
 ROOT=_os.path.dirname(HERE)
 BUILD=_os.path.join(HERE,'_build'); _os.makedirs(BUILD,exist_ok=True)
+# COSTAS_PROC_OUT redirects the generated LaTeX, so that a check never writes to the tracked file
+OUT=_os.environ.get('COSTAS_PROC_OUT') or _os.path.join(HERE,'costas32_proceedings.tex')
 import re, json
 MAIN=_os.path.join(ROOT,'report','costas32_report.tex')
 SYM=_os.path.join(ROOT,'symmetric','costas32_symmetric_report.tex')
@@ -95,4 +97,4 @@ for p in papers:
     print(p['id'],"chars",len(txt),"refs",len(cited))
 pre=open(_os.path.join(HERE,'preamble.tex')).read()
 doc=pre+"\n\\begin{document}\n"+open(_os.path.join(HERE,'frontmatter.tex')).read()+'\n'+'\n\\clearpage\n'.join(out)+"\n\\end{document}\n"
-open(_os.path.join(HERE,'costas32_proceedings.tex'),'w').write(doc); print("assembled")
+open(OUT,'w').write(doc); print("assembled")

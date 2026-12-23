@@ -8,7 +8,7 @@ REC = {"yes": "output recorded", "rerun": "deterministic; rerun by the self-test
        "partial": "partly recorded", "no": "**not recorded**"}
 
 def render():
-    C = json.load(open(os.path.join(R, 'proofs', 'STATUS.json')))['proceedings_claims']
+    C = json.load(open(os.environ.get('COSTAS_STATUS_JSON') or os.path.join(R, 'proofs', 'STATUS.json'))).get('proceedings_claims') or []
     L = ["# Claims of Papers 2 and 8-10 and their evidential basis", "",
          "The registries in `INVENTORY.md` (consolidated report, Papers 1-7) and `../symmetric/CLAIMS.md` (the early",
          "transpose-symmetric programme) stop before the direct-search campaign and Papers 9 and 10. This file covers",
