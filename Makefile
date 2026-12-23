@@ -150,3 +150,9 @@ distclean: clean
 	rm -rf build proceedings/_build
 
 .PHONY: tools-c selftest-papers9-10 selftest-campaign selftest-all distclean
+
+# the repacked archives of mining/independent/ hold exactly the originals' members, less Python caches
+# (reads the originals from git history, so it needs a full clone)
+verify-repack:
+	@python3 tools/verify_repack.py
+.PHONY: verify-repack
