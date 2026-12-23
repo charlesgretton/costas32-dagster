@@ -707,7 +707,7 @@
      "type": "manifest",
      "path": "symmetric/z1/closed_cells/z1T_f4_results_manifest.sha256",
      "pinned_by": "sha256",
-     "sha256_16": "32071b9fcadd4340"
+     "sha256_16": "76e2b797192504cd"
     },
     {
      "type": "report",
@@ -1313,8 +1313,8 @@
     },
     {
      "type": "release",
-     "path": "mining/independent/independent_costas_lp_assessment_v2_tar.gz",
-     "sha256_16": "105b4edb6488847d"
+     "path": "mining/independent/independent_costas_lp_assessment_v2.tar.gz",
+     "sha256_16": "42f83db90d287fb1"
     }
    ],
    "recorded": "yes"
@@ -1352,8 +1352,8 @@
     },
     {
      "type": "release",
-     "path": "mining/independent/independent_costas_triple_assessment_tar.gz",
-     "sha256_16": "4e32c195667cf7c0"
+     "path": "mining/independent/independent_costas_triple_assessment.tar.gz",
+     "sha256_16": "20fba65aed65774b"
     }
    ],
    "recorded": "yes"
@@ -1545,7 +1545,7 @@
     },
     {
      "type": "release",
-     "path": "mining/independent/midpoint_programme_TTTHING.tar.gz"
+     "path": "mining/independent/midpoint_programme.tar.gz"
     }
    ],
    "recorded": "no",
