@@ -4,7 +4,7 @@ import random, subprocess
 from collections import Counter
 from itertools import combinations
 def arrays(n):
-    out=subprocess.run(['/tmp/listall','exact',str(n)],capture_output=True,text=True).stdout.splitlines()
+    out=subprocess.run([__import__('os').environ.get('COSTAS_LISTALL', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'build','ordering','listall')),'exact',str(n)],capture_output=True,text=True).stdout.splitlines()
     return [tuple(map(int,l.split(','))) for l in out if ',' in l]
 def index(A):
     ix={}

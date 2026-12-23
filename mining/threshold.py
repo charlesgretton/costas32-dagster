@@ -19,7 +19,7 @@ def lp0_feasible(dots):
     return linprog(np.zeros(NV),A_eq=A,b_eq=b,bounds=np.column_stack([lb,ub]),method='highs').status==0
 catalogue=None
 if n<=13:
-    A=[tuple(map(int,l.split(','))) for l in subprocess.run(['/tmp/listall','exact',str(n)],capture_output=True,text=True).stdout.splitlines() if ',' in l]
+    A=[tuple(map(int,l.split(','))) for l in subprocess.run([__import__('os').environ.get('COSTAS_LISTALL', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'build','ordering','listall')),'exact',str(n)],capture_output=True,text=True).stdout.splitlines() if ',' in l]
     ix={}
     for k,a in enumerate(A):
         for c,r in enumerate(a): ix.setdefault((c,r),set()).add(k)
@@ -49,7 +49,7 @@ for D in DEPTHS:
         if (not comp) and nd>=NDEAD: continue
         rec={'n':n,'k':D,'logw':logw,'dead':not comp,'LP0':not lp0_feasible(dots),
              'LP1':not g['lp_feasible'](models['LP1'],dots),'LP2':not g['lp_feasible'](models['LP2'],dots)}
-        if not comp: rec['subtree']=int(subprocess.run(['/tmp/subtree',str(n)]+[str(r) for _,r in dots],capture_output=True,text=True).stdout)
+        if not comp: rec['subtree']=int(subprocess.run([__import__('os').environ.get('COSTAS_SUBTREE', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'build','learnt','subtree')),str(n)]+[str(r) for _,r in dots],capture_output=True,text=True).stdout)
         if comp and rec['LP2']: print("HALT: a completable prefix was cut by LP-2", dots, flush=True); sys.exit(2)
         OUT.write(json.dumps(rec)+"\n"); OUT.flush()
         nd+= not comp; na+= comp

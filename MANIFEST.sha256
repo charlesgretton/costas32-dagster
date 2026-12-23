@@ -1,19 +1,20 @@
 # costas32 manifest
 # version: costas32-2.0  (proceedings 101pp, ten papers; report 54pp; symmetric report rev 16; order-32 transpose-symmetric direct search complete)
-# generated: 2026-12-23T00:59:18Z
+# generated: 2026-12-23T01:03:13Z
 # compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 # python:   Python 3.13.18
 # platform: Linux 6.18.44-fc-v4990 x86_64
 bb137264a80dd60b1b6745cc2fa12419715457e4dd86e18ee9d8a9d797b70f10  ./.gitignore
 4ee938eeb4802d32d48f23d3e4d966fc08c9909bfd8834f7b5d20e76aa10b2fd  ./CHANGELOG.md
+bfd0751dd5db71e5b3230d1bbd180235647a5719eb4c47635a9355f97b430279  ./DEPENDENCIES.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 1a8b323592a05399634aaa00da51cef8e0b46e172bd5282e37cd3f8bbf48c713  ./LICENSE-CC-BY-4.0.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSES/Apache-2.0.txt
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSES/CC-BY-4.0.txt
 b89714e6ec3d12d19b13b9fb391b66c265941a8bc723870a6fe49ccbbc51a29f  ./LICENSING.md
-ada973474466b2ddd8345502d591b5cef2d2ef62a0e0ff717aea52642b00e14a  ./Makefile
+da65b350719cf911517f8281cf737390f75f72c945affec824ad7dbff3b90757  ./Makefile
 63fd04ea5b13932a2df980633953cb2e2bf326baea9d1f1fe9ba9d8fe89b13ca  ./NOTICE
-ffbecfd58789c3e759e2755e060ecf1d926d21d8189e12e9d9aa8ec459d6abb1  ./README.md
+48cf5cb883a07ca5e0917d58520f0c4feb34b84f038beb617a6c69f56d5178d1  ./README.md
 4c1727be6cf3da316cbf43dfbdd407a2a1402e1f7f27838e41e61c2e265ee80d  ./REUSE.toml
 4c01b03f677ff73ffe8cd02a650fe2b75b8126cda3395a4ebfd3b6442c4af8f6  ./VERSION
 66a783c101ce120343dabf5b28523070c8b6a539692fd885b2dc1c3a2383576a  ./abc/README.md
@@ -73,14 +74,14 @@ af4003ed06795d6ee4f41ab8e0dd6e9062cf503e1c8979f43067e7fe7dffddcf  ./learnt/pilot
 687d09da8cb8a09a262171a77c12cd9c18e0b38907b681012b1d72e644f20277  ./literature/README.md
 3cc34620e416ffee88dfc2c60d9ee07655e179c87802b6f8cb83407db2e9898a  ./literature/costas_references_2022_2026.bib
 1e83a048cd85b27addb25013cd1c3f9bae5a730dbcfbc976d34fb6b296fb4148  ./literature/literature_search_2022_2026.md
-da2755c42b1c0c8579458ae5a1e317230684926fdbb85de4ecb6a95309eaa3a3  ./mining/boundary_lift.py
-3864f9897daaf5a19e42ef749bdfa3968be31b927d3ae012ac78589ed8db499f  ./mining/controls.py
+8f2283e790c05101b60f2410db5a5eab335d839e70ef98d85d6d40ebdfc1c713  ./mining/boundary_lift.py
+a91bc6ea0bdb156be6813015a4ed816089c7e6adb68eaba914900723ea833f02  ./mining/controls.py
 adad621dc8a87b6624ceb8534b1d206748f51e6e2acef203d26effc0f0447088  ./mining/cores_n12_d5_s1.json
-b89bd29dbcef6ce9486b2ca172435ec96cf9da0cbc81bef8d6176e69a3290e57  ./mining/exact_pilot.py
+70574f41ecfc103d507bc0c2b70cb8ebd2dd6d84d0ae50df7e68211f5d58a402  ./mining/exact_pilot.py
 cc994ce2893dd26da62b3f14cfdf75d6fc44eab3a549d1117db9b80a41c1e8a7  ./mining/exact_pilot_n12.json
 1dbefb1f8fdbde61603a918ae3762113c7c488c98649135be33330d4aa3bd565  ./mining/exact_pilot_n13.json
 06dd4f9133dbf800447f512abfc76af981b03178fef114b442d558a8ed1d2333  ./mining/exact_pilot_n14.json
-7d2618bb2d80277a3ed5b366bc9b6de950de694336ec8b3c80e952c1e991221b  ./mining/frontier.py
+0460778e6b0300696e21686b82d790d84c3f86b28bbdeb7f849923c31a64abd8  ./mining/frontier.py
 e68460987882c67ce2f7a753c8e725339499547be787d4abfc3012cb0f2f0ab4  ./mining/hall_test.py
 f6fa1e771f28dc55d1693d7d771c1571c808aeeedec998901510a4576ba8657d  ./mining/independent/independent_costas_dyadic_labelled.md
 8c36deaa179b70db5b70bb3cbf761a2753ad5457c7a3831ee085a973cd44b141  ./mining/independent/independent_costas_dyadic_labelled_tar.gz
@@ -101,16 +102,16 @@ f092b4ad3879d2d52e6ab713674674c1d921ff528802f7cc4674ccbf93158add  ./mining/indep
 b96a6be9a611ff3915336442d2fea071e1bb8539b57091871ff528519a181f8a  ./mining/lag_matching.py
 884305e6add70456c7a8b2c8af22ecb3e2f2f63b46601bbb5d7cdf267cc070fb  ./mining/lp_profile.py
 158bee8e081a38f70ad72b7b430284bc3edcf6992507c52520fd5b8ea4cd6a68  ./mining/lp_relax.py
-932de1ffb8eea66b0105bc64f877ad1dcac014826697c3f0b4089d22d339e4a7  ./mining/midpoint/null_test.py
+77183dea0131ddbeee17529e4381bea471e0bd997160f735b5145c6afbac1827  ./mining/midpoint/null_test.py
 067eac853ea1209b166a48d69815853f33e6e0f16a11fc7aba97d81aee1a8db0  ./mining/midpoint/prefixes.c
 bb0a7e5f50e0b2c50ff11fc15813637f7842183975c4a39b11de341be715330f  ./mining/mine_cores.py
 84f098193285fddbe9b9edf0055f8fd8ca02f79f22756c967ccf7ca1961ac6d7  ./mining/persist.py
 de7d6604d21bfd4f6c7ecb2212fd6ac0fb14d8fc0b3f8d20ad0ea744b81fff10  ./mining/thr.jsonl
 947d3925ec92286695ce40bc4cf8c0ad6882a7579d956c614ad56bc6dc359cf2  ./mining/thr_bg.log
-c26a9cc5f4bd709f4f5c2f6e8f66d53fc5413c9831cb5b102f531fd4c7fd0129  ./mining/threshold.py
+fd89f8211b75cd6c8dd6459897339b4abb364fd6d2b5545b11161e2111735f6b  ./mining/threshold.py
 3ec3ca9f16506da87ee6276e64cbddeab52b24d17bcf2b3b7266efa8aa0467d1  ./mining/threshold_analysis.py
 b87e2d3759e0c26d823f6e565f00af784e6084d2c4a96e85c7d73a987aea7d0e  ./mining/triple_features.py
-3202f81c5bca41879c07ac127de5d48fd9833e275f43b8fd06c44be466871e46  ./mining/triples.py
+b2ab78c6965d7f68130f352564dea70762b0ca082d629c94befa253a53c70105  ./mining/triples.py
 2ebbd8e8358969d0ba65b7b30043d545b62e09269d5762ebd7760f45c7b69a36  ./ordering/README.md
 7986957913c378ad20587a6cf538a39158def3f9b2a6ca3e045091c368698871  ./ordering/binac.c
 05ade9f68784f4cb0a92d4915349c48848a3075d96c150072fa4d4b98c2d3ae0  ./ordering/binac_depth.c
@@ -183,6 +184,7 @@ c9350751c3a24cb7a72909f0fd968845dfd75fe6dc26a8ea9c59fb5a92dd66bf  ./propagation/
 35632d076b20cd5dde7a55bab20a5a7c8d37d66b4754578bd5e84e995ea40be6  ./propagation/verify_split.cpp
 1dfb21fc2e430f50d97fcb82cbca2b768aa99f2da8200b7c2c16f88f697dad58  ./report/costas32_report.pdf
 d9b70358021b3dd66a825baca8a0291707af0e97c61731f21725b2d1bc1580e2  ./report/costas32_report.tex
+c6b35ef4af4c36c6cd2be4567fb5ed134b97f116067f8f695573ea7f902c99e1  ./requirements.txt
 3ae07344b4283f59cb164e6f6dd17519bfc4ea127ac474ce496c6bf98112b743  ./rung/costas_rung.cpp
 e75fd2531ae8c2fc5c96206d45bea7e1dd3449504ef07cfca0d0828a7373c0ad  ./rung/merge_rung.py
 141c1208252f23452ed5c529ca11c49a5e85374a64180bfad4310d63d7c29574  ./rung/one_dot.cpp
@@ -386,3 +388,4 @@ d1f2748f5c9f59324053bacefa13fdbca57d89274b963ffb1e6ad361a726dd62  ./symmetric/z2
 2954815a43c2ef32f66869279055cfc07543e73487899b91ed98c39bc9394ffd  ./tools/check_manifest_coverage.py
 cc9adbcb136d4ec395d89184c76ca99ccf1512401fa9ae55754d5030f64d52d0  ./tools/check_status.py
 e7c37687a873d2fce232c8e175b281cad6197e5cdc5a09bd82995920e5b03f2e  ./tools/manifest_files.py
+ef597371d9df43af78c7c34db21744935320e00ddd7c0bad31f3592073ac60f0  ./tools/selftest_papers9_10.sh

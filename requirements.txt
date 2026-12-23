@@ -1,0 +1,5 @@
+# Python packages used by the analysis scripts (Python 3.8 or later).
+# The core tools and `make selftest` need only the standard library.
+numpy>=1.24        # dyadic/, mining/, learnt/, symmetric/z1/results/
+scipy>=1.10        # LP relaxations and MILP in mining/ and dyadic/ (uses the bundled HiGHS solver)
+python-sat>=0.1.8  # learnt/pilot_incremental.py and mining/mine_cores.py (imported as `pysat`)

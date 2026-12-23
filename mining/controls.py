@@ -5,7 +5,7 @@ are analysed against both sets: dead or not, minimal infeasible subset by deleti
 import sys, random, subprocess
 from collections import Counter
 n=int(sys.argv[1]); DEPTH=int(sys.argv[2]); SAMPLES=int(sys.argv[3]); random.seed(int(sys.argv[4]))
-out=subprocess.run(['/tmp/listall','exact',str(n)],capture_output=True,text=True).stdout.splitlines()
+out=subprocess.run([__import__('os').environ.get('COSTAS_LISTALL', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'build','ordering','listall')),'exact',str(n)],capture_output=True,text=True).stdout.splitlines()
 costas=[tuple(map(int,l.split(','))) for l in out if ',' in l]
 rnd=[tuple(random.sample(range(n),n)) for _ in range(len(costas))]
 def index(A):

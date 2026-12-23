@@ -12,7 +12,7 @@ while len(rows)<SAMPLES:
     p=ns['random_prefix'](); dots=sorted(p.items())
     s=Solver(name='cadical195',bootstrap_with=cnf); sat=s.solve(assumptions=[X(c,r) for c,r in dots]); conf=s.accum_stats()['conflicts']; s.delete()
     if sat: continue
-    nodes=int(subprocess.run(['/tmp/subtree',str(n)]+[str(r) for _,r in dots],capture_output=True,text=True).stdout)
+    nodes=int(subprocess.run([__import__('os').environ.get('COSTAS_SUBTREE', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'build','learnt','subtree')),str(n)]+[str(r) for _,r in dots],capture_output=True,text=True).stdout)
     rows.append((nodes/max(1,conf),nodes,conf))
 r=sorted(x[0] for x in rows)
 print(f"n={n} depth={DEPTH}: {len(rows)} dead prefixes (each surviving native and forward checks)")

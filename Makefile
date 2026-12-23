@@ -113,3 +113,37 @@ proceedings: proceedings-tex
 	@grep -c -E "undefined|multiply defined" proceedings/_build/costas32_proceedings.log | sed 's/^/undefined-or-duplicate warnings: /'
 
 .PHONY: proceedings proceedings-tex proceedings-check
+
+# --- tools for Papers 2, 8, 9, 10 (plain C, and the campaign search) ---------
+# Built out of tree into build/, so the source directories stay clean.
+CC      ?= gcc
+CFLAGS  ?= -O3 -march=native
+C_SRCS   = $(wildcard estimate/*.c ordering/*.c abc/*.c learnt/*.c discovery/*.c)
+C_BINS   = $(patsubst %.c,build/%,$(C_SRCS)) build/symmetric/campaign32/inv32
+
+build/%: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $< -o $@ -lm
+
+build/symmetric/campaign32/inv32: symmetric/campaign32/inv32.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+tools-c: $(C_BINS)
+
+# exact-integer cross-checks of those tools (about a minute)
+selftest-papers9-10: tools-c
+	@tools/selftest_papers9_10.sh build
+
+# the campaign's own self-test at all five orders, as the cluster job runs it (a few minutes)
+selftest-campaign: build/symmetric/campaign32/inv32
+	BIN=build/symmetric/campaign32/inv32 bash symmetric/campaign32/selftest.sh
+
+# everything that can be checked on a laptop
+selftest-all: selftest selftest-papers9-10 proceedings-check release-check
+	@echo "ALL SELF-TESTS PASS"
+
+distclean: clean
+	rm -rf build proceedings/_build
+
+.PHONY: tools-c selftest-papers9-10 selftest-campaign selftest-all distclean

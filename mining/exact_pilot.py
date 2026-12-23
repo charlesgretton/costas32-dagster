@@ -44,7 +44,7 @@ for D in DEPTHS:
     for dots in alive:
         r,_,_=solve(dots,[]); assert r=="SAT", ("live control not SAT", r, dots)
     for dots in dead:
-        nodes=int(subprocess.run(['/tmp/subtree',str(n)]+[str(r) for _,r in dots],capture_output=True,text=True).stdout)
+        nodes=int(subprocess.run([__import__('os').environ.get('COSTAS_SUBTREE', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'build','learnt','subtree')),str(n)]+[str(r) for _,r in dots],capture_output=True,text=True).stdout)
         ra,ta,sa=solve(dots,[]); rb,tb,sb=ra,ta,sa   # this Exact build has no LP integration
         rows.append({'n':n,'k':D,'nodes':nodes,'with_lp':(ra,ta,sa),'no_lp':(rb,tb,sb)})
     sub=[r for r in rows if r['k']==D]

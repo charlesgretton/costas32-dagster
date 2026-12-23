@@ -6,7 +6,7 @@ import sys, subprocess, random
 from collections import defaultdict
 n=int(sys.argv[1]); K=int(sys.argv[2]); S=int(sys.argv[3]) if len(sys.argv)>3 else 100
 P=[tuple(map(int,l.split())) for l in open(sys.argv[4])]
-arrays=[tuple(map(int,l.split(','))) for l in subprocess.run(['/tmp/listall','exact',str(n)],capture_output=True,text=True).stdout.splitlines() if ',' in l]
+arrays=[tuple(map(int,l.split(','))) for l in subprocess.run([__import__('os').environ.get('COSTAS_LISTALL', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))),'build','ordering','listall')),'exact',str(n)],capture_output=True,text=True).stdout.splitlines() if ',' in l]
 livepref={a[:K] for a in arrays}
 live=[p in livepref for p in P]
 def sigB(p):
