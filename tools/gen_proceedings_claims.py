@@ -9,7 +9,7 @@ REC = {"yes": "output recorded", "rerun": "deterministic; rerun by the self-test
 
 def render():
     C = json.load(open(os.environ.get('COSTAS_STATUS_JSON') or os.path.join(R, 'proofs', 'STATUS.json'))).get('proceedings_claims') or []
-    L = ["# Claims of Papers 2 and 8-10 and their evidential basis", "",
+    L = ["# Claims of Papers 2 and 8-10, and of the later sections of Paper 7, and their evidential basis", "",
          "The registries in `INVENTORY.md` (consolidated report, Papers 1-7) and `../symmetric/CLAIMS.md` (the early",
          "transpose-symmetric programme) stop before the direct-search campaign and Papers 9 and 10. This file covers",
          "what they omit. It is generated from the `proceedings_claims` list of `STATUS.json` by",

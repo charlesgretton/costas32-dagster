@@ -1,0 +1,9 @@
+# weak_costas_search N SEED RESTARTS STEPS : residue condition in both orientations, simulated annealing
+DONE n=16 seed=1 restarts=20 steps=200000 found=20 bestV=0
+#   wall seconds: .0277
+DONE n=20 seed=1 restarts=20 steps=1000000 found=20 bestV=0
+#   wall seconds: .2039
+DONE n=24 seed=1 restarts=20 steps=2000000 found=20 bestV=0
+#   wall seconds: 4.968
+# order 32 (two processes, seeds 1 and 2, 40 restarts of 20,000,000 steps each; stopped after the first solution, about 8 minutes):
+SOLUTION seed=2 restart=4 steps=3962510 defect=61 : 17 19 30 14 31 29 23 13 27 4 2 25 28 21 22 3 10 16 20 0 26 5 24 8 11 7 15 6 12 1 9 18

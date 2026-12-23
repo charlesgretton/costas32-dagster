@@ -296,7 +296,7 @@ withdrawal are listed there too, not deleted.
 `proofs/STATUS.json` carries the same in machine-readable form, including a
 `withdrawn` block.
 
-`proofs/PROCEEDINGS_CLAIMS.md` does the same for the direct-search campaign and for Papers 9 and 10: 30
+`proofs/PROCEEDINGS_CLAIMS.md` does the same for the direct-search campaign and for Papers 9 and 10 (and the later sections of Paper 7): 33
 claims, each with its evidence class, the files it rests on, and whether the output behind the number is
 recorded in the repository. Where it is not, the entry says so; those gaps are also listed under
 `known_gaps` in `STATUS.json`.
