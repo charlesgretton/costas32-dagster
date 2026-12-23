@@ -8,8 +8,8 @@ from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
 from itertools import combinations
 n=int(sys.argv[1]); DEPTHS=[int(x) for x in sys.argv[2].split(',')]; SAMPLES=int(sys.argv[3]); random.seed(int(sys.argv[4]))
-src=open('mine_cores.py').read()
-ns={'random':random,'n':n,'DEPTH':0}
+src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'mine_cores.py')).read()
+ns={'__file__':__file__,'random':random,'n':n,'DEPTH':0}
 exec(src.split("cnf,X=encode(n)")[0].replace("n=int(sys.argv[1]); DEPTH=int(sys.argv[2]); SAMPLES=int(sys.argv[3]); SEED=int(sys.argv[4]); random.seed(SEED)","n=%d; DEPTH=0"%n),ns)
 exec("from itertools import combinations\n"+src[src.index("def legal(p,c,r):"):src.index("def feasible(dots)")],ns)
 cnf,X=ns['encode'](n); S=ns['Solver'](name='cadical195',bootstrap_with=cnf)

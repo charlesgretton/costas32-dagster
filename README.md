@@ -54,9 +54,14 @@ released archive should carry.
 ## Quick start
 
 ```bash
-make            # builds all C++ tools
-make selftest   # seven independent checks; all must pass before trusting anything
+make                      # builds the C++ tools of the consolidated report
+make selftest             # seven independent checks; all must pass before trusting anything
+make selftest-papers9-10  # exact-integer cross-checks of the tools behind Papers 2, 8, 9 and 10
+make selftest-all         # both, plus the proceedings and release checks
 ```
+
+`DEPENDENCIES.md` lists what each part needs; the two self-tests need only a compiler and Python.
+`make selftest-campaign` runs the order-32 campaign's own self-test at all five orders (a few minutes).
 
 The sections from here to "Catalogues" document the consolidated report
 (Papers 1–7) in detail. Papers 8–10 are documented in `symmetric/README.md`,

@@ -3,11 +3,11 @@ Bijection: order-n Costas arrays with a dot at (0,0)  <->  order-(n-1) Costas ar
 (add (0,0), shift every other dot by (+1,+1)). Prediction for a corner triple A = {(0,0), a, b} at order n:
 feasible  iff  some corner-admissible order-(n-1) array contains A' = {a-(1,1), b-(1,1)}.
 Compared with the exact order-n catalogue for every Costas-valid corner triple, at orders 13, 14, 15."""
+from costas_bins import costas_arrays, subtree_nodes
 import subprocess, time
 from itertools import combinations
 def arrays(n):
-    out=subprocess.run(['/tmp/listall','exact',str(n)],capture_output=True,text=True).stdout.splitlines()
-    return [tuple(map(int,l.split(','))) for l in out if ',' in l]
+    return costas_arrays(n)
 def is_costas(p):
     D=set()
     for i in range(len(p)):
