@@ -81,12 +81,12 @@ for md in DOCS:
 
 # proceedings claims (Papers 2, 8-10). This gate is unconditional: a missing or empty list is a failure,
 # not a reason to skip, and every check below runs whatever the list contains.
-MIN_PROCEEDINGS_CLAIMS=29   # claims registered at release 2.0; the list may grow, never silently shrink
+MIN_PROCEEDINGS_CLAIMS=30   # claims registered so far; the list may grow, never silently shrink
 pc=d.get('proceedings_claims')
 if not isinstance(pc,list) or not pc:
     bad.append("proceedings_claims is missing or empty"); pc=[]
 elif len(pc)<MIN_PROCEEDINGS_CLAIMS:
-    bad.append(f"proceedings_claims has {len(pc)} entries, fewer than the {MIN_PROCEEDINGS_CLAIMS} registered at release 2.0")
+    bad.append(f"proceedings_claims has {len(pc)} entries, fewer than the {MIN_PROCEEDINGS_CLAIMS} registered")
 sp=s.get('proceedings_claims')
 if not isinstance(sp,dict) or sp.get('total')!=len(pc) \
    or sp.get('by_evidence')!=dict(collections.Counter(c.get('evidence') for c in pc)) \

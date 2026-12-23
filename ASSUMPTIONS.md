@@ -8,8 +8,11 @@ record rather than in the mathematics, it is also listed under `known_gaps` in `
 
 1. **The published censuses of orders 28 and 29 are complete.** Paper 3's exclusions quantify over them, and
    Paper 4 verifies the order-29 arrays but cannot verify that none is missing.
-2. **Order 30 has never been enumerated.** Paper 2's exclusion is relative to the 664 generated algebraic
-   cores, not to a census.
+2. **The order-30 census is taken as reported.** Paper 2's exclusion runs over the 664 generated algebraic
+   cores. Qin and Li (December 2026) report that these are all the Costas arrays of order 30, and their
+   published list is byte-identical to the generated catalogue. Their enumeration was not rerun here and
+   its search is not proof-certified, so "no order-30 deletion minor" is conditional on it. Order 31 has
+   not been enumerated.
 3. **The cost reported for the 2011 order-29 enumeration** (366.55 CPU-years) is taken as given. The estimate
    that the 2011 method would need about 1e4 core-years at order 32, and that it was at least 36 times more
    efficient than the search measured here, both rest on it.

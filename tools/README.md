@@ -9,6 +9,7 @@
 | `check_manifest_coverage.py` | `make release-check` | no file missing from, or absent in, the manifest |
 | `selftest_papers9_10.sh` | `make selftest-papers9-10` | exact-integer cross-checks of the tools behind Papers 2, 8, 9, 10 |
 | `verify_near_miss.py` | the self-test above | checks `catalogues/near_miss_order32.json` from first principles |
+| `check_order30.py` | the self-test above | the generated order-30 catalogue, its identity with the reported census, and the two-point sweep over it |
 | `verify_repack.py` | `make verify-repack` | the repacked archives of `mining/independent/` equal the originals member by member, less Python caches |
 | `make_manifest.sh` | `make manifest` | builds the manifest in a temporary file and renames it into place only if every step succeeded |
 | `test_gates.sh` | `make test-gates` | makes each gate fail and requires it to fail closed |

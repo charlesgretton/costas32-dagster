@@ -327,8 +327,24 @@ static vector<Perm> load_catalogue(const string& path, int order, uint64_t& hash
     string ln = all.substr(pos, e - pos); pos = e + 1;
     Perm p; const char* s = ln.c_str(); char* q;
     for (long v = strtol(s, &q, 10); q != s; s = q, v = strtol(s, &q, 10)) p.push_back((int)v);
-    if ((int)p.size() == order) out.push_back(p);
+    // Fail closed. A catalogue line is: blank; a comment starting with '#'; or exactly `order` integers
+    // separated by spaces or tabs, optionally followed by a '#' comment. Anything else is an error, not
+    // a line to skip or truncate: dropping an array silently would shrink the catalogue, and a sweep
+    // over a shrunken or empty catalogue still ends with STATUS EXHAUSTED.
+    // `s` now points at the first character strtol could not consume.
+    while (*s == ' ' || *s == '\t' || *s == '\r') s++;
+    const bool rest_ok = (*s == '\0' || *s == '#');
+    if (p.empty() && rest_ok) continue;                         // blank line or comment line
+    if (!rest_ok) {
+      fprintf(stderr, "catalogue %s: unexpected text after %zu integers (only spaces, tabs or a '#' comment may follow): %.40s\n",
+              path.c_str(), p.size(), s); exit(3); }
+    if ((int)p.size() != order) {
+      fprintf(stderr, "catalogue %s: line with %zu integers, expected %d: %.60s\n",
+              path.c_str(), p.size(), order, ln.c_str()); exit(3); }
+    out.push_back(p);
   }
+  if (out.empty()) { fprintf(stderr, "catalogue %s: no arrays of order %d; refusing to run on an empty catalogue\n",
+                             path.c_str(), order); exit(3); }
   return out;
 }
 

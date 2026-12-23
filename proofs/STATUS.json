@@ -900,17 +900,17 @@
   "registry_objects_total": 51,
   "derived_from_lists": true,
   "proceedings_claims": {
-   "total": 29,
+   "total": 30,
    "by_evidence": {
-    "F": 8,
+    "F": 9,
     "F+": 1,
     "S": 13,
     "M": 7
    },
    "by_recorded": {
     "yes": 19,
+    "rerun": 3,
     "summary": 1,
-    "rerun": 2,
     "partial": 2,
     "no": 5
    }
@@ -974,6 +974,41 @@
    "recorded": "yes",
    "rerun": "make selftest-papers9-10",
    "note": "Deterministic, under a second. The self-test compares the program's whole output with the recorded file and asserts each bound separately, so every neighbourhood named in the claim is checked. The identity statements for reversals and kernel rearrangements were verified by a separate script on 2026-12-23. Rosi\u0107's DRAT-checked exclusion of the Hamming-12 neighbourhood is reported in Paper 2 and not rechecked."
+  },
+  {
+   "id": "P2-2",
+   "paper": 2,
+   "evidence": "F",
+   "statement": "The 664 generated order-30 cores are byte-identical to the list of Costas arrays of order 30 published with the enumeration reported by Qin and Li (2026). The two-point augmentation sweep over them, without core-first pruning, scores all 326,709,248 configurations: none is a Costas array of order 32, none has defect 1, and exactly 8 have defect 2. Independently of that enumeration: none of the eight order-31 Costas arrays of rung k=1 is a deletion minor of an order-32 Costas array (each has a parent among the 664; a direct unpruned sweep of their 8,192 one-dot augmentations finds none). Conditionally on that enumeration being complete: no order-32 Costas array has any Costas deletion minor of order 30.",
+   "basis": [
+    {
+     "type": "source",
+     "path": "rung/costas_rung.cpp",
+     "sha256_16": "0a6e8890c3ef17d6"
+    },
+    {
+     "type": "data",
+     "path": "catalogues/cat30_generated664.txt",
+     "sha256_16": "53f8e5e066db4235"
+    },
+    {
+     "type": "data",
+     "path": "catalogues/near_miss_order32.json",
+     "sha256_16": "4ef0ca36994c1086"
+    },
+    {
+     "type": "source",
+     "path": "tools/check_order30.py",
+     "sha256_16": "302f979bf658125d"
+    },
+    {
+     "type": "doc",
+     "path": "literature/literature_search_2022_2026.md"
+    }
+   ],
+   "recorded": "rerun",
+   "rerun": "python3 tools/check_order30.py",
+   "note": "Deterministic, about 20 seconds; run by the self-test. The comparison was made on 2026-12-23 with the files of version 2 of the deposit (doi:10.5281/zenodo.24750834) and is recorded as the SHA-256 of their list. EXTERNAL PREMISE for the conditional statement only: completeness of the Qin-Li enumeration, which was not rerun here and whose search is not proof-certified."
   },
   {
    "id": "P8-1",

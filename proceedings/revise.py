@@ -167,6 +167,28 @@ seg=seg[:k]+open(_os.path.join(HERE,'p7caps.tex')).read()+seg[k:]
 i=seg.index('\\end{paperrefs}')
 seg=seg[:i]+"\\bibitem{p7-sheridan2005} P.~Sheridan, D.~M.~Alexander and K.~S.~Nunn-Clark, \\emph{Fast Fourier transform in the spiral honeycomb image algebra}, Proceedings of the Third International Conference on Information Technology and Applications (ICITA'05), IEEE, 2005, \\href{https://doi.org/10.1109/ICITA.2005.143}{\\texttt{doi:10.1109/ICITA.2005.143}}.\n"+seg[i:]
 s=s[:a]+seg+s[b:]
+# ---------------- order-30 enumeration reported in December 2026 (Qin and Li)
+# Text-only substitutions; the citations are added by inserts.py. Each must match, or the build stops.
+def must(pid,old,new):
+    a,b=span(pid); n=len(re.findall(rx(old),s[a:b],flags=re.S))
+    if n!=1: raise SystemExit(f"REVISE FAILED [{pid}]: {n} matches for {old[:60]!r}")
+    sub(pid,old,new)
+must('p1',r"together with arrays found by exhaustive enumeration, which is complete through order 29~\cite{p1-drakakis27,p1-drakakis28,p1-drakakis29};",
+     r"together with arrays found by exhaustive enumeration, which is complete through order 29~\cite{p1-drakakis27,p1-drakakis28,p1-drakakis29} and was reported complete at order 30 in December 2026 (Section~\ref{p1-sec:recent});")
+must('p1',r"order 28, about 70 CPU-years; order 29, $366.55$ CPU-years.",
+     r"order 28, about 70 CPU-years; order 29, $366.55$ CPU-years; and, reported in 2026, order 30, about 1{,}450 core-years (Section~\ref{p1-sec:recent}).")
+for _pid in ('p2','p3'):
+    must(_pid,r"30 & 664 / 85 orbits & never enumerated & --- \\", r"30 & 664 / 85 orbits & 664 / 85 (reported 2026) & complete \\")
+must('p2',r"Order 30 has never been enumerated, but its algebraically derived arrays can be generated:",
+     r"When this work was done order 30 had not been enumerated, but its algebraically derived arrays can be generated:")
+must('p2',r"An exhaustive search of all $326{,}709{,}248$ two-point augmentations of these cores finds no Costas array.",
+     r"An exhaustive search of all $326{,}709{,}248$ two-point augmentations of these cores finds no Costas array. The generated set has since been found to equal the order-30 census reported in December 2026; if that census is complete, no order-32 Costas array has a Costas deletion minor of order 30.")
+must('p2',r"They are relative to the generated order-30 catalogue, since order 30 has never been enumerated: an order-30 Costas array outside the catalogue would not be covered.",
+     r"They are relative to the generated order-30 catalogue. That catalogue equals the list published with the order-30 enumeration reported in 2026 (Remark~\ref{p2-rem:order30census}), so they hold for every order-30 core if that enumeration, which was not rerun here, is complete; an order-30 Costas array outside the catalogue would not be covered.")
+must('p6',r"rung $k=2$ over all 664 \emph{generated} order-30 cores --- order 30 has never been enumerated, so this clause is catalogue-relative ---",
+     r"rung $k=2$ over all 664 \emph{generated} order-30 cores --- which are exactly the arrays of the order-30 enumeration reported in December 2026, so this clause is census-complete if that enumeration is ---")
+must('p8',r"been enumerated exhaustively up to order 29~\cite{p8-drakakis2011}.",
+     r"been enumerated exhaustively up to order 29~\cite{p8-drakakis2011}; an enumeration of order 30 was reported in December 2026 (Paper~1).")
 # ---------------- conclusions chapter
 s=s.replace("\\end{document}", open(_os.path.join(HERE,'conclusions.tex')).read()+"\n\\end{document}")
 open(p,'w').write(s); print("revisions applied")

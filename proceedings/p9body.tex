@@ -309,7 +309,21 @@ order 29 it would need about 1{,}650 core-years against the 2011 enumeration's 3
 of four to five remains, more if 2010 hardware was slower per core. Whether that factor lies in node rate or
 in a smaller tree is not known. For comparison, a 2026 preprint estimates by sampling that an
 unrestricted order-28 search with its software would take 43.7 CPU-years, and projects 7.97 GPU-years
-at order 30~\cite{dumitru2026localpatterns}. Reductions in the growth per order compound: the fewest-legal-rows order
+at order 30~\cite{dumitru2026localpatterns}.
+
+In December 2026 Qin and Li reported a complete enumeration of order 30~\cite{qinli2026order30}:
+$1.81\times10^{18}$ search nodes in $4.59\times10^{10}$ core-seconds, about 1{,}450 core-years, on
+processors with the ARM SVE vector extension. That is about $3.9\times10^{7}$ nodes per core-second,
+2.3 times the rate of the bit-parallel search measured here, on a tree 3.9 times smaller than the
+$7.1\times10^{18}$ nodes that the estimator of this paper gives for order 30 with a single symmetry;
+pruning by all eight symmetries gained a factor of 2.1 here. Their search is therefore about five times
+cheaper than the engineered search of this paper would be at order 30. Scaled by the growth of the tree
+from order 30 to order 32 estimated here, a factor of about 22, their method would need about
+$3\times10^{4}$ core-years at order 32. The scaling assumes that their tree grows as ours does, which
+has not been measured, and their search was not rerun here. The figure lies between the engineered search
+and the projection from the 2011 enumeration, and does not change the conclusion of this paper.
+
+Reductions in the growth per order compound: the fewest-legal-rows order
 lowers it from $4.84$ to about $4.65$, which over the orders up to 32 is worth about three times, if its
 per-node cost could be brought down to the baseline's. Paper~10 measures a related attempt: binary
 displacement consistency, which maintains the domains that order needs, reduced the forward-checking tree

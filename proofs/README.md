@@ -3,7 +3,7 @@
 | file | purpose |
 |---|---|
 | `INVENTORY.md` | the 35 formal claims of the consolidated report (Papers 1-7), by tier, with their Lean state |
-| `PROCEEDINGS_CLAIMS.md` | the 29 claims of Papers 2 and 8-10, with evidence class, basis files and whether the output is recorded; generated from `STATUS.json` |
+| `PROCEEDINGS_CLAIMS.md` | the 30 claims of Papers 2 and 8-10, with evidence class, basis files and whether the output is recorded; generated from `STATUS.json` |
 | `STATUS.json` | the machine-readable registry behind both, with withdrawn results and known gaps |
 | `lean/` | Lean 4.15.0 sources (no Mathlib); see `lean/README.md` |
 
