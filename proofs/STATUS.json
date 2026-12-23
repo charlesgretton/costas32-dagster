@@ -1015,7 +1015,7 @@
    "id": "P7-1",
    "paper": 7,
    "evidence": "D",
-   "statement": "Collapse of the residue hierarchy: if every residue mod n occurs at most twice in every ordinary difference row of a permutation of order n, then for every divisor m of n no residue mod m occurs in a row more often than there are admissible integers in its class. At order 32 the caps at levels 2, 4, 8, 16 follow from the caps at level 32.",
+   "statement": "Collapse of the residue hierarchy: if every residue mod n occurs at most twice in every ordinary difference row of a permutation of order n, then for every divisor m of n no residue mod m occurs in a row more often than there are admissible integers in its class; at order 32 the caps at levels 2, 4, 8, 16 follow from the caps at level 32. Redundancy of the toroidal counts: at every order the same condition implies the toroidal count conditions, separately for each orientation.",
    "basis": [
     {
      "type": "proof",
@@ -1024,17 +1024,17 @@
     {
      "type": "source",
      "path": "dyadic/residue_condition_study.py",
-     "sha256_16": "c0cf83dd8fb3b496"
+     "sha256_16": "d42b5cb43d498083"
     },
     {
      "type": "data",
      "path": "dyadic/residue_condition_study.json",
-     "sha256_16": "b9d91db8b9caafa5"
+     "sha256_16": "6986fbb779462a08"
     }
    ],
    "recorded": "yes",
    "rerun": "python3 dyadic/residue_condition_study.py",
-   "note": "Proved in Paper 7; not formalised. Confirmed on all 40,320 permutations of order 8, on a sample at order 16, and on N32 with its 496 single swaps."
+   "note": "Both proved in Paper 7; not formalised. Confirmed on all 40,320 permutations of order 8, on the single swaps of the Welch arrays of order 16, and on N32 with its 496 single swaps."
   },
   {
    "id": "P7-2",
@@ -1065,28 +1065,28 @@
    ],
    "recorded": "rerun",
    "rerun": "python3 tools/verify_residue_witness.py",
-   "note": "The verifier is independent of the search that found the witness and runs in the self-test. What is closed is the family of count conditions; a condition correlating the wrap bits of different pairs is not covered."
+   "note": "The verifier is independent of the search that found the witness and runs in the self-test. The search was stopped at its first solution, after about eight minutes on two cores: it establishes satisfiability and was not designed to estimate density. What is closed is the family of count conditions; a condition correlating the wrap bits of different pairs is not covered."
   },
   {
    "id": "P7-3",
    "paper": 7,
    "evidence": "F",
-   "statement": "Measurements of the residue condition (order 8: 5,530 of 39,876 non-Costas permutations satisfy it in both orientations, 648 of the 1,000 with defect 1; order 16: 668 of 15,360 single swaps of Welch arrays; order 32: none of 2,000 random permutations, and N32 fails it at lag 17) and of admissible windows over the complete catalogues of orders 11-13 and 28-30 (arrays with two or more windows: 2,036 / 2,460 / 2,588 / 680 / 16 / 480, of which Welch or one-gap form: 104 / 96 / 56 / 672 / 16 / 480). A Costas array of order 7 whose unit translate is Costas and which has no one-gap form.",
+   "statement": "Measurements of the residue condition (order 8: 5,530 of 39,876 non-Costas permutations satisfy it in both orientations, 648 of the 1,000 with defect 1; order 16: 668 of 15,360 single swaps of Welch arrays; order 32: none of 2,000 random permutations, and N32 fails it at lag 17) and of admissible windows over the complete catalogues of orders 11-13 and 28-30 (arrays with two or more windows: 2,036 / 2,460 / 2,588 / 680 / 16 / 480, of which Welch or one-gap form: 104 / 96 / 56 / 672 / 16 / 480). A Costas array of order 7 whose unit translate is Costas and which has no one-gap form; a Costas array of order 11 of the one-gap form with a single window.",
    "basis": [
     {
      "type": "source",
      "path": "dyadic/residue_condition_study.py",
-     "sha256_16": "c0cf83dd8fb3b496"
+     "sha256_16": "d42b5cb43d498083"
     },
     {
      "type": "data",
      "path": "dyadic/residue_condition_study.json",
-     "sha256_16": "b9d91db8b9caafa5"
+     "sha256_16": "6986fbb779462a08"
     }
    ],
    "recorded": "yes",
    "rerun": "python3 dyadic/residue_condition_study.py",
-   "note": "Deterministic, about a minute. 'One-gap form' is a test of a formula satisfied by the two order-29 arrays of Rickard's construction, not of the construction. The order-30 row uses the census reported by Qin and Li."
+   "note": "Deterministic, about a minute. 'One-gap form' is a test of a formula satisfied by the two order-29 arrays in Table 2 of Rickard's paper, not of his construction. The window table records an association and establishes nothing about its cause. The order-30 row uses the census reported by Qin and Li."
   },
   {
    "id": "P8-1",

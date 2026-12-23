@@ -30,7 +30,7 @@ The first release organised around the virtual proceedings.
   exclusion extends to every order-30 array if their census is complete. Papers 1, 2, 3, 6, 8, 9, the
   front matter and the conclusions are revised; the next enumeration target is order 31.
 - Paper 7 gains a section: the residue hierarchy collapses to its finest level (theorem), a second order-32
-  witness satisfies the caps in both orientations together with the toroidal count conditions, the wrap
+  witness satisfies the caps in both orientations, the toroidal count conditions follow from them, the wrap
   bits are identified as the missing information, and admissible windows are tabulated and retired.
 - `costas_rung` refuses an empty or unparsable catalogue; `rung/wp_p5.cpp` is marked superseded.
 

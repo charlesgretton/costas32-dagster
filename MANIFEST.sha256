@@ -1,13 +1,13 @@
 # costas32 manifest
 # version: costas32-2.0  (proceedings 101pp, ten papers; report 54pp; symmetric report rev 16; order-32 transpose-symmetric direct search complete)
-# generated: 2026-12-23T10:09:20Z
+# generated: 2026-12-23T10:25:40Z
 # compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 # python:   Python 3.13.18
 # platform: Linux 6.18.44-fc-v5705 x86_64
 fbe30541bc4aedd21de5bb08b56eed18786a522329825981715499fec4a00721  ./.github/workflows/ci.yml
 bb137264a80dd60b1b6745cc2fa12419715457e4dd86e18ee9d8a9d797b70f10  ./.gitignore
 1f322be5b5dcd3d42e990afd1cc30de6ffe32037dfc1df04907da9203e1e3516  ./ASSUMPTIONS.md
-cdc111df501ba5e439ec460ce27e65d2bde0309db55aad4e8dea426971072eed  ./CHANGELOG.md
+194c5d4e48ffc634224b3304a87211c51a864f255b674750ace54a85f61289b5  ./CHANGELOG.md
 4f98a70d2867c05c1c64b1cc56a1adc7f5fb5522ec3b9ce4d257db75c3cc42ff  ./CITATION.cff
 cc0d114527435a624298db57fdec0f11212d43a536a090ea2ab294b45bedbece  ./DEPENDENCIES.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
@@ -16,7 +16,7 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSES/Apa
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSES/CC-BY-4.0.txt
 b89714e6ec3d12d19b13b9fb391b66c265941a8bc723870a6fe49ccbbc51a29f  ./LICENSING.md
 d67c68ab42f70fbe2a1693a9fe383715acd25c2465884d407e427caa9b931323  ./Makefile
-0c98230730f104642402ae15c129569eb99e025c9159319cfd7d97bcd118a5d2  ./NEGATIVE_RESULTS.md
+2de3cb2c62d9f9478ce04e45ae2449462d19186891b29fcebd415fba2efe0500  ./NEGATIVE_RESULTS.md
 63fd04ea5b13932a2df980633953cb2e2bf326baea9d1f1fe9ba9d8fe89b13ca  ./NOTICE
 154b4c53c754f5a803303e18d72938adbc53817e4b4a8228afe829291c580513  ./README.md
 2ab28b83430b97ed2955c6a9a7dc6ff7882280976d4714cf4602a8c9f72cb303  ./REUSE.toml
@@ -55,8 +55,8 @@ ccdd53eff1dc6edf65e1c56cc12864b12d92d2ece9d17b4779d3228a89d2b1a3  ./dyadic/costa
 091710fb3f0cf8870312a8a808d0c7e203a36374421e05a963f6bd81c95fab04  ./dyadic/m2_clique_search.py
 bddcd00bcb3ee48a73c5430eb0bc4096b4f302ee2a21fd888f3b651e9892e991  ./dyadic/m2_milp.py
 5206e274028fd2565fafc02a7cf5e994d7292262843a3f85c8ecf317f3b8162f  ./dyadic/m2_small.py
-b9d91db8b9caafa5f70a2924931b36a886abdf1f38bd7b29f051a08d3fd91858  ./dyadic/residue_condition_study.json
-c0cf83dd8fb3b496345aae857206cce9cf8438958be36b606c90f8a925e56bbf  ./dyadic/residue_condition_study.py
+6986fbb779462a08e2638fd6bb94374a7505535869ae68344dc9f3285169130e  ./dyadic/residue_condition_study.json
+d42b5cb43d498083b4e69d9ccea6c0b9a1701fe2b9b7fa0883fb2b091374cd9f  ./dyadic/residue_condition_study.py
 da7471f621f83dcd9278cbd29a3446484db8ff2c5c5d11e5818f353fe7df88eb  ./dyadic/verify_dyadic_caps.py
 43c6c136569be38452a48d876810bffdc69d847628a3db656044f961755f3dfe  ./dyadic/weak_costas_search.c
 fe16de86f2b47b27f3de64e0c552054d6f6f9a9389ea67bd35b1699011a43358  ./dyadic/weak_costas_search_log.txt
@@ -159,26 +159,26 @@ c6f8d2a481996e9e7d7cf4400184a5e5d908bb2e6e926c43d96af2da2b2a3c57  ./proceedings/
 0d96a1bdbec499c921f6d8fd7f3a2c9809e5933ee77eb84a6f30bf09e68ae8d5  ./proceedings/assemble.py
 0a2a29222ff746271af0209f1d33339a997974fc3e57aacfb20a129fde304c33  ./proceedings/build.py
 8485edf71d99e65b24f4d29442c5a71b8e2ec35ff214fee4ca9e1a2b95c959fb  ./proceedings/conclusions.tex
-239e95d33911352fbddebd9623d26a631fc427ddee8e0385ab29bca6b9100a98  ./proceedings/costas32_proceedings.pdf
-0c95c333b8514e9d2ae15e54ec069384e4e4cd83dd8dff0232892712e0e57b82  ./proceedings/costas32_proceedings.tex
+a1b1f4a11c8334c4536c449a7c164d13a98be3683eb173bebb04c3d4faa841df  ./proceedings/costas32_proceedings.pdf
+3097acccb18f8143aadbd74789ff6c391ad0c00a0f389337d89ddd1873308f97  ./proceedings/costas32_proceedings.tex
 9852d70b3acddfb3088e7e966afe162f46403f7c8faaf983b5d9075b7a3e3e27  ./proceedings/fixrefs.py
-9fab95c1c534db9b8b6a4be061f96e69a4cdaa8cd319fb3eb5797a6a7599bec3  ./proceedings/front.json
+fbb95d76e36aef30cc8b3e19369bbb15fa3a8706962d27ed90f738b6b0e316b9  ./proceedings/front.json
 6ca43251f69fa4bac0d8588089efd66139ca6e216652e062c5712677a7df6577  ./proceedings/frontmatter.tex
 8c33a24f23473403827e261e4150a91781b40e45f6c7eaa9d050b61e289e3ea8  ./proceedings/inserts.py
 739c9f4765c8d9ac565ae18551f36dfedd56ec6f013dcab00fe10bebdf7d03c4  ./proceedings/p10body.tex
 a2fd5580d4e13db1ec8cf634c1a70676c09cbc2e1eb0d485b78c01c6d4dd12cc  ./proceedings/p7caps.tex
-84c1aa12d871623b634bc352f991f3f481b3f62a83a520b23f3bcd1c2b86c7ca  ./proceedings/p7residue.tex
+e21917886a19986e08252cfe87c04bbf6605ff4b4f7f092e74632628ca3bc621  ./proceedings/p7residue.tex
 ca6c0d06ccb5e9bc5073592bbbd2f026e4d9ed32c88cc040e29b4c8a15ea47e9  ./proceedings/p9body.tex
 e53d40316b8becfdfda7017cfa1383645063106424d66f6c8745841719e2800d  ./proceedings/p9eng.tex
 60d0bd9662d57762248625c108ed0a0d1d6c3f46b3e5e65cd2085bd225a8c7e5  ./proceedings/preamble.tex
 01689c30bd7f31e8b688ab25228024cd043e750e18ad42a4d92292e707d12fd2  ./proceedings/prelim_short.tex
 e1b944174c95eb665d7b90b2fc0c8919ff9a02de75f750da3049ed096204e5d3  ./proceedings/projblock.py
-db5d277342e94e0e885329f21c8916b7c7a5528ead3438bc13fd455c3bd0f70d  ./proceedings/revise.py
+b4128294214f0e6d39de520c0850e4d75594f4e6c1c12bd1308a9942d9b367e8  ./proceedings/revise.py
 e76af6be2a6b9f461e6c7b29660a6af888b36dedca90729a652d590a34a5555c  ./proceedings/shared_notation.tex
 cfac885a3ca5186c6a5b015146f5a0d6ef0eb8392e9167c8280178a314618adf  ./proofs/INVENTORY.md
-1c9c8e09232ed72f9e68f9a3427e90bea9c76bf6920ed0c44dece48aa8dbd432  ./proofs/PROCEEDINGS_CLAIMS.md
+691e9ae4f5f7c1ccb51fff4baf337d6e16d7fe67cb11bd32b8fb40341cc3eaa0  ./proofs/PROCEEDINGS_CLAIMS.md
 fbca474b9898c292777f861e144ae712ecbe340e1299b1bd08ef37af5c42b224  ./proofs/README.md
-8932822dc3d52a6dd0f826237f93e67b55e7aa6c6736d256b9af7a5abed0ec9e  ./proofs/STATUS.json
+d5b13b0ed71423df6a4e36e7b52b303c8c0faa8d638c064fe8b7d32e64b59b6e  ./proofs/STATUS.json
 bd44207ffde712c35870d847b7810637bae0984cbbc37d4f4daf5e00b8427892  ./proofs/lean/Costas32/CompletionModel.lean
 426026c1b117e86a6c67bccfd33b67e2e80b5be7ceb82dddf4767a141b0074b2  ./proofs/lean/Costas32/ConcreteTm.lean
 12034ab47d9a47832d7d8d51456d38a9cc5e4b0e9de2f6047ef9709c9035a49d  ./proofs/lean/Costas32/Core.lean

@@ -33,6 +33,7 @@
    }
   },
   "caps_at_all_divisors_equal_residue_condition": true,
+  "residue_condition_implies_toroidal_counts": true,
   "positional_condition_equals_costas": true
  },
  "order16_single_swaps_of_welch": {
@@ -75,7 +76,8 @@
     "both": 556
    }
   },
-  "collapse_holds": true
+  "collapse_holds": true,
+  "residue_condition_implies_toroidal_counts": true
  },
  "order32": {
   "N32": {
@@ -304,5 +306,30 @@
    "one_gap_form": false
   }
  ],
+ "one_gap_form_with_a_single_window": {
+  "order": 11,
+  "array": [
+   0,
+   10,
+   5,
+   8,
+   4,
+   2,
+   1,
+   6,
+   3,
+   7,
+   9
+  ],
+  "costas": true,
+  "one_gap_form": true,
+  "formula": {
+   "c": 0,
+   "k": 10,
+   "g": 6,
+   "holds": true
+  },
+  "windows": 1
+ },
  "seconds": 35
 }

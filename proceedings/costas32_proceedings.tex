@@ -2115,13 +2115,15 @@ Costas arrays decays exponentially}, IEEE Trans.\ Inform.\ Theory \textbf{69}
 \paperabstract{We study Costas defects through their 2-adic structure. For a permutation $p$ of order 32,
 consider the 240 diagonal second differences $p_{r+2\ell}-2p_{r+\ell}+p_r$. We prove that at least
 112 of them are even for every permutation, with equality exactly when exactly eight even positions
-carry even values. This is the only unconditional universal bound the investigation produced. We also show that the zero-survivor case of the associated mod-4 minimisation is impossible, by reducing it to four complete graphs and exhausting signed cliques, although the minimum itself remains unknown, and we explain why neither result bears on existence. Finally, an explicit witness shows that unlabelled dyadic residue counts cannot characterise the Costas property at order 32, which closes the corresponding Fourier route, including the M10 transform.}
+carry even values. This is the only unconditional universal bound the investigation produced. We also show that the zero-survivor case of the associated mod-4 minimisation is impossible, by reducing it to four complete graphs and exhausting signed cliques, although the minimum itself remains unknown, and we explain why neither result bears on existence. We prove that the hierarchy of residue-cap inequalities collapses to its finest level, and that the associated toroidal count conditions follow from that level. An explicit non-Costas permutation of order 32 satisfies all these conditions simultaneously in both orientations, excluding this family of inequalities as a route to nonexistence. An earlier witness, in one orientation, already closes the corresponding Fourier route, including the M10 transform.}
 
 \section{Introduction}\label{p7-sec:paperintro}
 For background on Costas arrays see~\cite{p7-golombtaylor}. Costas defects can be counted modulo powers of two, which organises them into a filtration
 and suggests lower bounds that no Costas array could meet. This paper develops the filtration at
-order 32, proves the one unconditional bound it yields, settles the associated mod-4 minimisation,
-and explains precisely why these bounds do not reach the existence question.
+order 32, proves the one unconditional bound it yields, rules out the value zero for the associated mod-4
+minimisation while leaving its exact minimum open, and explains precisely why these bounds do not reach
+the existence question. It then shows that the residue-cap inequalities, at every level and in both
+orientations, are satisfiable at order 32, so that they cannot exclude a Costas array either.
 
 \paragraph{Dependencies.} This paper does not depend on the others.
 
@@ -2481,8 +2483,8 @@ summaries generally, as candidate order-32 obstructions.
 Proposition~\ref{p7-prop:caps} leaves two questions open. Its caps are imposed at five levels: are the
 lower levels independent of the finest one? And its classes are built from the lags of the array as
 given: what if the same caps are also imposed on the transpose, and on the toroidal multiplicities that
-a modulus equal to the order suggests? This section answers both. The lower levels add nothing, and a
-second witness satisfies everything in both orientations.
+a modulus equal to the order suggests? This section answers both. The lower levels add nothing, the
+toroidal counts add nothing either, and a second witness satisfies everything in both orientations.
 
 Fix an order $n$ and a permutation $h$ of $\{0,\dots,n-1\}$. For a lag $a\in\{1,\dots,n-1\}$ the
 \emph{row} of $h$ at lag $a$ is the list of the $n-a$ integers $h_{x+a}-h_x$, $0\le x<n-a$; each lies in
@@ -2523,14 +2525,32 @@ Costas array has every residue at most twice. Hence, for a Costas array,
 \mu_a(b)\le4,\qquad \sum_b\max(0,\mu_a(b)-2)\;\le\;a\;\le\;\sum_b\min(2,\mu_a(b))
 \]
 for every lag $a$, and likewise for the inverse. Call these the \emph{toroidal count conditions}. The
-number of pairs $(a,b)$ with $\mu_a(b)=0$ is the deficiency studied by Jedwab and
-Wodlinger~\cite{p7-jedwab2014}.
+number of pairs $(a,b)$ with $a\ne0$, $b\ne0$ and $\mu_a(b)=0$ is the deficiency studied by Jedwab and
+Wodlinger~\cite{p7-jedwab2014}; the restriction to nonzero $b$ matters, since $\mu_a(0)=0$ for every
+permutation.
+
+\begin{corollary}[The toroidal counts are redundant]
+\label{p7-cor:toroidal}
+At every order, a permutation that satisfies the residue condition satisfies the toroidal count
+conditions. The same holds for the inverse, separately.
+\end{corollary}
+\begin{proof}
+Fix a lag $a$. Of the $n$ cyclic pairs $x\mapsto x+a$, the $n-a$ with $x<n-a$ are the entries of the row
+at lag $a$. Each of the other $a$ pairs wraps around the last column; reversing it gives an entry of the
+row at lag $n-a$ with the opposite difference. Hence
+\[
+\mu_a(b)=u_b+v_b,\qquad u_b=c_n(a,b),\quad v_b=c_n(n-a,-b),\qquad \sum_b v_b=a.
+\]
+The residue condition gives $u_b\le2$ and $v_b\le2$. So $\mu_a(b)\le4$, and
+$\max(0,\mu_a(b)-2)\le v_b\le\min(2,\mu_a(b))$ for every $b$; summing over $b$ gives both inequalities.
+\end{proof}
 
 \begin{proposition}[A witness in both orientations]
 \label{p7-prop:both}
 There is an order-32 permutation $w$, not a Costas array, such that $w$ and $w^{-1}$ both satisfy the
-residue condition, and hence every cap at every divisor of 32 and every cap of
-Proposition~\ref{p7-prop:caps}, and both satisfy the toroidal count conditions. Its defect is 61. The
+residue condition, and hence every cap at every divisor of 32, every cap of
+Proposition~\ref{p7-prop:caps} and, by Corollary~\ref{p7-cor:toroidal}, the toroidal count conditions.
+Its defect is 61. The
 witness $h^\ast$ of Proposition~\ref{p7-prop:caps} does not have this property: $h^\ast$ satisfies the
 residue condition, but the rows of its inverse exceed the bound by 9 in total.
 \end{proposition}
@@ -2544,7 +2564,8 @@ w=(&17,19,30,14,31,29,23,13,27,4,2,25,28,21,22,3,\\
 \]
 Every statement is a finite check from the definitions, performed by the released script
 \texttt{verify\_residue\_witness.py}, which shares no code with the search that found $w$. The caps at
-divisors follow from Theorem~\ref{p7-thm:collapse} and are also checked directly.
+divisors and the toroidal counts follow from Theorem~\ref{p7-thm:collapse} and
+Corollary~\ref{p7-cor:toroidal}, and are also checked directly.
 \end{proof}
 
 \begin{corollary}
@@ -2577,26 +2598,34 @@ covered by Corollary~\ref{p7-cor:both}; with all of them it is the original prob
 \paragraph{How much the residue condition excludes.} The condition is not weak. Among the $39{,}876$
 permutations of order 8 that are not Costas arrays, $5{,}530$ satisfy it in both orientations, including
 648 of the $1{,}000$ with a single repeated displacement. Among the $15{,}360$ single transpositions of
-the 128 Welch arrays of order 16, none of which is a Costas array, 668 satisfy it. None of $2{,}000$
-random permutations of order 32 does. The near miss $N_{32}$ of Paper~2 fails it: at lag 17 its row
-contains $-5$ twice and also $27\equiv-5$. Local search finds satisfying permutations within seconds at
-orders 16, 20 and 24, and took several minutes to find $w$ at order 32. The condition is therefore
-restrictive at order 32, but it is not an obstruction.
+the 128 Welch arrays of order 16, none of which is a Costas array, 668 satisfy it. The near miss
+$N_{32}$ of Paper~2 fails it: at lag 17 its row contains $-5$ twice and also $27\equiv-5$. As sampling
+evidence at order 32, none of $2{,}000$ uniformly random permutations satisfies it.
+
+The witness comes from a separate experiment. Local search finds satisfying permutations within seconds
+at orders 16, 20 and 24. At order 32 the search was stopped at its first satisfying permutation, after
+approximately eight minutes on two cores. This establishes satisfiability. The experiment was not
+designed to estimate the density of satisfying permutations. The condition is restrictive at order 32,
+but it is not an obstruction.
 
 \paragraph{Admissible windows.} The toroidal reading suggests a different object: for a Costas array
 $h$ of order $n$, the set of toroidal translates of $h$ that, read in the ordinary square, are again
 Costas arrays. Call these the admissible windows of $h$; the identity is always one. Single periodicity
-of the Welch construction gives $n$ windows along one coordinate~\cite{p7-golombtaylor}, and Rickard's
-one-gap construction from a Welch array gives arrays of prime order with a second window one step
-away~\cite{p7-rickard2004}. Table~\ref{p7-tab:windows} counts windows over complete catalogues. At orders
-28 to 30 the count separates the construction families: every array with more than one window is a
-Welch array or has the one-gap form, except eight arrays of order 28 with two windows. At orders 11 to
-13 this fails. Most arrays with several windows are of neither form, so a second window does not force
-either structure. The same holds for the sharper hypothesis that the translate by one row is a Costas
-array: $(0,2,5,1,6,4,3)$ is a Costas array of order 7, its translate $(1,3,6,2,0,5,4)$ is one too, and
-no symmetry image of it has the one-gap form. The agreement at orders 28 to 30 reflects the absence of
-sporadic arrays there, not a structural law, and the window count gives no constraint on an array with a
-single window, which is the generic case at every order examined.
+of the Welch construction gives $n$ windows along one coordinate~\cite{p7-golombtaylor}. Rickard's
+one-gap procedure starts from a Welch array, opens an empty row and tests the augmented permutation for
+the Costas property~\cite{p7-rickard2004}; the two order-29 representatives in his Table~2 each admit a
+second window one row translation away. Table~\ref{p7-tab:windows} counts windows over complete
+catalogues. At orders 28 to 30, every array with more than one window is a Welch array or has the
+one-gap form of the caption, except eight arrays of order 28 with two windows. At orders 11 to 13 this
+fails: most arrays with several windows are of neither form, so a second window does not force either
+structure. Nor does the form force a second window. The Costas array $(0,10,5,8,4,2,1,6,3,7,9)$ of
+order 11 satisfies the formula with $c=0$, $k=10$, $g=6$ and has a single window among its 121
+translates, and 24 of the 40 order-29 arrays of that form have a single window. The sharper hypothesis
+that a Costas translate by one row forces the form fails as well: $(0,2,5,1,6,4,3)$ is a Costas array of
+order 7, its translate $(1,3,6,2,0,5,4)$ is one too, and no symmetry image of it has the one-gap form.
+The table records an association at orders 28 to 30 and establishes nothing about its cause. The window
+count gives no constraint on an array with a single window, and such arrays are a majority of the census
+at orders 11, 12, 13 and 29.
 
 \begin{table}[H]
 \centering
@@ -2620,8 +2649,8 @@ census reported in December 2026 (Paper~2).}
 \label{p7-tab:windows}
 \end{table}
 
-\noindent This closes the labelled residue caps, in both orientations and with the toroidal counts, as
-candidate order-32 obstructions, and retires the window count as a route to one.
+\noindent This closes the residue caps, in both orientations and with the toroidal counts that follow
+from them, as candidate order-32 obstructions, and retires the window count as a route to one.
 
 \section{Status of the claims}\label{p7-sec:status}
 The parity floor is proved, and was checked identically against 400 random permutations, with
@@ -2641,14 +2670,17 @@ $m_2\ge1$ (no zero-survivor assignment) & computational, exhaustive \\
 $m_2\le16$ & a witness \\
 the exact value of $m_2$ & open \\
 dyadic caps do not characterise Costas & certificate, checked from the definitions \\
+collapse of the residue hierarchy to its finest level & proved \\
+toroidal count conditions follow from the residue condition & proved \\
+all residue caps hold in both orientations for a non-Costas permutation of order 32 & explicit witness, checked independently of the search \\
 \bottomrule
 \end{tabular}
 \end{center} The residue-cap witness was found by local search; the proposition rests only on the released check of it.
 \begin{paperrefs}
 \bibitem{p7-golombtaylor} S.~W.~Golomb and H.~Taylor, \emph{Constructions and
 properties of Costas arrays}, Proc.\ IEEE \textbf{72} (1984).
-\bibitem{p7-jedwab2014} J.~Jedwab and J.~Wodlinger, \emph{The deficiency of Costas arrays}, IEEE Transactions on Information Theory \textbf{60} (2014), 7947--7954.
-\bibitem{p7-rickard2004} S.~Rickard, \emph{Searching for Costas arrays using periodicity properties}, IMA International Conference on Mathematics in Signal Processing, Cirencester, 2004.
+\bibitem{p7-jedwab2014} J.~Jedwab and J.~Wodlinger, \emph{The deficiency of Costas arrays}, IEEE Transactions on Information Theory \textbf{60} (2014), 7947--7954, \url{https://doi.org/10.1109/TIT.2014.2360517}.
+\bibitem{p7-rickard2004} S.~Rickard, \emph{Searching for Costas arrays using periodicity properties}, IMA International Conference on Mathematics in Signal Processing, Cirencester, December 2004; the two order-29 arrays are in its Table~2.
 \bibitem{p7-sheridan2005} P.~Sheridan, D.~M.~Alexander and K.~S.~Nunn-Clark, \emph{Fast Fourier transform in the spiral honeycomb image algebra}, Proceedings of the Third International Conference on Information Technology and Applications (ICITA'05), IEEE, 2005, \href{https://doi.org/10.1109/ICITA.2005.143}{\texttt{doi:10.1109/ICITA.2005.143}}.
 \end{paperrefs}
 

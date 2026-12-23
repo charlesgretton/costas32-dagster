@@ -165,8 +165,8 @@ a,b=span('p7'); seg=s[a:b]
 k=seg.index('\\section{Status of the claims}')
 seg=seg[:k]+open(_os.path.join(HERE,'p7caps.tex')).read()+open(_os.path.join(HERE,'p7residue.tex')).read()+seg[k:]
 i=seg.index('\\end{paperrefs}')
-_p7new=["\\bibitem{p7-jedwab2014} J.~Jedwab and J.~Wodlinger, \\emph{The deficiency of Costas arrays}, IEEE Transactions on Information Theory \\textbf{60} (2014), 7947--7954.\n",
-        "\\bibitem{p7-rickard2004} S.~Rickard, \\emph{Searching for Costas arrays using periodicity properties}, IMA International Conference on Mathematics in Signal Processing, Cirencester, 2004.\n"]
+_p7new=["\\bibitem{p7-jedwab2014} J.~Jedwab and J.~Wodlinger, \\emph{The deficiency of Costas arrays}, IEEE Transactions on Information Theory \\textbf{60} (2014), 7947--7954, \\url{https://doi.org/10.1109/TIT.2014.2360517}.\n",
+        "\\bibitem{p7-rickard2004} S.~Rickard, \\emph{Searching for Costas arrays using periodicity properties}, IMA International Conference on Mathematics in Signal Processing, Cirencester, December 2004; the two order-29 arrays are in its Table~2.\n"]
 if '\\bibitem{p7-golombtaylor}' not in seg:
     _p7new.append("\\bibitem{p7-golombtaylor} S.~W.~Golomb and H.~Taylor, \\emph{Constructions and properties of Costas arrays}, Proc.\\ IEEE \\textbf{72} (1984).\n")
 seg=seg[:i]+''.join(_p7new)+seg[i:]

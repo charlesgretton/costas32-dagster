@@ -141,12 +141,16 @@ def main():
     out = {}; t0 = time.time()
 
     # 1. order 8, every permutation: the hierarchy collapses, and the positional condition is Costas
-    caps8 = divisor_caps(8); collapse = True; positional = True; perms8 = list(itertools.permutations(range(8)))
+    caps8 = divisor_caps(8); collapse = True; positional = True; redundant = True; perms8 = list(itertools.permutations(range(8)))
     for p in perms8:
-        if caps_ok(p, caps8) != residue_ok(p): collapse = False
+        r = residue_ok(p)
+        if caps_ok(p, caps8) != r: collapse = False
+        if r and not torus_counts_ok(p): redundant = False          # Paper 7: the toroidal counts follow
         if torus_positional_ok(p) != costas(p): positional = False
     out['order8_all_permutations'] = dict(table=tally(perms8, caps8, 4), caps_at_all_divisors_equal_residue_condition=collapse,
+                                          residue_condition_implies_toroidal_counts=redundant,
                                           positional_condition_equals_costas=positional)
+    print('order 8: residue condition implies the toroidal counts on all 40320 permutations:', redundant)
     print('order 8: caps at every divisor == residue condition on all 40320 permutations:', collapse)
     print('order 8: positional toroidal condition == Costas on all 40320 permutations:', positional)
     for k, v in out['order8_all_permutations']['table'].items(): print('   ', k, v)
@@ -159,7 +163,8 @@ def main():
             for j in range(i + 1, 16):
                 q = list(w); q[i], q[j] = q[j], q[i]; swaps.append(tuple(q))
     out['order16_single_swaps_of_welch'] = dict(welch_arrays=len(W16), table=tally(swaps, caps16, 7),
-        collapse_holds=all(caps_ok(q, caps16) == residue_ok(q) for q in swaps[::7]))
+        collapse_holds=all(caps_ok(q, caps16) == residue_ok(q) for q in swaps[::7]),
+        residue_condition_implies_toroidal_counts=all(torus_counts_ok(q) for q in swaps if residue_ok(q)))
     print('order 16: %d Welch arrays, %d single swaps' % (len(W16), len(swaps)))
     for k, v in out['order16_single_swaps_of_welch']['table'].items(): print('   ', k, v)
 
@@ -214,6 +219,12 @@ def main():
         cex.append(dict(order=n, array=list(P), costas=costas(P), unit_vertical_translate=list(P1), translate_costas=costas(P1), one_gap_form=one_gap_form(P)))
         print('counterexample', cex[-1])
     out['unit_translation_counterexamples'] = cex
+
+    # 7. the one-gap form does not force a second window either
+    Q = (0,10,5,8,4,2,1,6,3,7,9)
+    out['one_gap_form_with_a_single_window'] = dict(order=11, array=list(Q), costas=costas(Q), one_gap_form=one_gap_form(Q),
+        formula=dict(c=0, k=10, g=6, holds=all((Q[i] - Q[0]) % 11 == 10 * pow(6, i - 1, 11) % 11 for i in range(1, 11))), windows=len(windows(Q)))
+    print('one-gap form with a single window', out['one_gap_form_with_a_single_window'])
     out['seconds'] = round(time.time() - t0)
     json.dump(out, open(out_path, 'w'), indent=1); print('wrote', out_path)
 
