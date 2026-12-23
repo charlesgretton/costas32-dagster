@@ -84,6 +84,9 @@ expect "K0 plus one dot"          "3360 states min delta_m 2 states with delta_m
 echo "N32 has defect 2 (one parallelogram); minimum defect 6 over 496 swaps, 122,760 pairs of distinct swaps,"
 echo "9,920 three-cycles and 10,912 block relocations; defect 2 recurs only at the full reversal and the identity"
 
+echo "== near-miss data file, from first principles"
+python3 "$R/tools/verify_near_miss.py" | tail -3
+
 echo "== transpose-symmetric search: split-and-merge equals the unsplit search (orders ${CAMPAIGN_ORDERS:=16 18 20})"
 BIN="$B/symmetric/campaign32/inv32" ORDERS="$CAMPAIGN_ORDERS" bash "$R/symmetric/campaign32/selftest.sh"
 

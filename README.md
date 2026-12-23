@@ -260,6 +260,14 @@ reflection orbits, each with an explicit one-line collision certificate
 (`symmetric/z1/results/f2_mll0_residual_certificates.txt`), so the exclusion does not rest on a
 terminal zero count.
 
+## Three short documents
+
+- `NEGATIVE_RESULTS.md`: every approach that was tried and did not work, what was measured, and where.
+- `ASSUMPTIONS.md`: the external premises, what is not certified, what is extrapolated, and what is missing
+  from the released record.
+- `catalogues/near_miss_order32.json`: the near miss N32, its order-31 parent C31 and the array as first
+  published by Rosić, as data. `python3 tools/verify_near_miss.py` checks all three from first principles.
+
 ## Where results come from
 
 `symmetric/CLAIMS.md` is the inventory: every claim, its evidence class

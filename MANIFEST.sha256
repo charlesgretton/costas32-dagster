@@ -1,10 +1,11 @@
 # costas32 manifest
 # version: costas32-2.0  (proceedings 101pp, ten papers; report 54pp; symmetric report rev 16; order-32 transpose-symmetric direct search complete)
-# generated: 2026-12-23T02:28:31Z
+# generated: 2026-12-23T02:28:44Z
 # compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 # python:   Python 3.13.18
 # platform: Linux 6.18.44-fc-v5705 x86_64
 bb137264a80dd60b1b6745cc2fa12419715457e4dd86e18ee9d8a9d797b70f10  ./.gitignore
+62316a74a6b51d9e1ba93aefcbc4b621c8772cb28eefb51d9a8b3d26262dd7c8  ./ASSUMPTIONS.md
 4ee938eeb4802d32d48f23d3e4d966fc08c9909bfd8834f7b5d20e76aa10b2fd  ./CHANGELOG.md
 cc0d114527435a624298db57fdec0f11212d43a536a090ea2ab294b45bedbece  ./DEPENDENCIES.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
@@ -13,8 +14,9 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSES/Apa
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSES/CC-BY-4.0.txt
 b89714e6ec3d12d19b13b9fb391b66c265941a8bc723870a6fe49ccbbc51a29f  ./LICENSING.md
 11581f14dcbb5268918510ab2de4c87d2e2e6c08867e047301934db0b2d37e41  ./Makefile
+b6a7823e977fcb824bbe69f3e9895719ce05a1a75acf7c58db0668e017e41968  ./NEGATIVE_RESULTS.md
 63fd04ea5b13932a2df980633953cb2e2bf326baea9d1f1fe9ba9d8fe89b13ca  ./NOTICE
-7e2b216f53aca48dd7730b7b08d1387e1038277f1a340181dad990e55d98181c  ./README.md
+b0ef65c9a5082fc98f33e4366a28a4cd715f8a0a3a18b31ddf763176681a1b27  ./README.md
 4c1727be6cf3da316cbf43dfbdd407a2a1402e1f7f27838e41e61c2e265ee80d  ./REUSE.toml
 4c01b03f677ff73ffe8cd02a650fe2b75b8126cda3395a4ebfd3b6442c4af8f6  ./VERSION
 66a783c101ce120343dabf5b28523070c8b6a539692fd885b2dc1c3a2383576a  ./abc/README.md
@@ -31,6 +33,7 @@ e5764872de5e5385ef4d8301aa91a914ffd75418ca7418df26874920659c147e  ./catalogues/c
 dc70402cedc8d912da5691a23b5911cdc84065259a5b2bc6c80c17565daac6aa  ./catalogues/cat29_census.txt
 66c2c2ad17674ccc6eb4864a1a7d236ae0f81c9295f1310227ebfc47cbba9fb7  ./catalogues/cat29_ec_representatives.txt
 bd74607bde8341d05782a832b78b13cddf038bd49b719e1dfad6527a2517af42  ./catalogues/missing_orbit_representative.txt
+4ef0ca36994c10861fea95785d2db68fe995b57b89cbed4f5ce9be1acd8e8f14  ./catalogues/near_miss_order32.json
 9c417e9aa7a9197ee69f62ffd1a973939f96d2efcfd30c0edf2f97ecfabae476  ./discovery/README.md
 1db4222c8d7d5ed64676ebbf497af2bc39d09abb7b62580aba5cf7161758ad40  ./discovery/landscape.c
 62f296383a8c99f02645de30bed0e3fea7b7c73e09fc6aa7fd8cf74b2d101caa  ./discovery/landscape_N32.txt
@@ -396,9 +399,10 @@ c9655ed6d8113efac72de1a8ed2d977e9ad16858a4a1a4019b8b5cb97f773a02  ./symmetric/z2
 d1f2748f5c9f59324053bacefa13fdbca57d89274b963ffb1e6ad361a726dd62  ./symmetric/z2/sat/z2_typeX.py
 784872016b4b68cb96b3da052427f1fc420a68365e589e911575a2ec827a4439  ./tools/check_compile.py
 2954815a43c2ef32f66869279055cfc07543e73487899b91ed98c39bc9394ffd  ./tools/check_manifest_coverage.py
-99959453120bbb29a8863e64b1f0c0034a9011d76c85fac01e0e95ad93c13237  ./tools/check_status.py
+081b289c1c7d1f2b89eb2b0f80312e59dd97453c17674f5cce403b683504d777  ./tools/check_status.py
 cb48a01d9ba00136582371ada62693feb851c5c76a62f8660a952f81af685c08  ./tools/gen_proceedings_claims.py
 6af2aba70b937c611764089ee0d00fe3a199bac393866beae5f6f0df9f3c5cd5  ./tools/make_manifest.sh
 e7c37687a873d2fce232c8e175b281cad6197e5cdc5a09bd82995920e5b03f2e  ./tools/manifest_files.py
-103b316d4ac266009f9f23c5c24c3e5e67c891963353c024cfaaacadd020fac4  ./tools/selftest_papers9_10.sh
+0efcd9788faa684f91e0664211508d13b011b0b0cb3db6dedf07901970b0efd6  ./tools/selftest_papers9_10.sh
 16231d1572332c28787f446fc7bf18d81cfec52cd01185fac7638b7ddac76bf8  ./tools/test_gates.sh
+517435f9b26db4dcdd753e13e5f34756b4f6d4d86bb0c0553eba624b584bb686  ./tools/verify_near_miss.py

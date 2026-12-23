@@ -1,0 +1,24 @@
+{
+ "description": "The order-32 near miss of Paper 2 and its order-31 parent. Rows are zero-based: entry i is the row of the dot in column i. Not Costas arrays, except c31.",
+ "c31": {
+  "order": 31,
+  "costas": true,
+  "note": "Order-31 Costas array found at rung k=1 from the algebraic order-30 cores; a dihedral image of the array W0 of Beard's database.",
+  "rows": [30,2,8,1,14,12,7,4,20,0,18,9,13,21,10,11,26,25,6,28,24,3,15,5,19,22,27,29,16,23,17]
+ },
+ "n32_project": {
+  "order": 32,
+  "costas": false,
+  "repeated_displacements": 2,
+  "note": "Written N32' in Paper 2 and N32 in the code: c31 with one dot adjoined at the corner (column 0, row 31). The two repeats form one parallelogram on columns 0, 1, 17, 18.",
+  "rows": [31,30,2,8,1,14,12,7,4,20,0,18,9,13,21,10,11,26,25,6,28,24,3,15,5,19,22,27,29,16,23,17]
+ },
+ "n32_rosic": {
+  "order": 32,
+  "costas": false,
+  "repeated_displacements": 2,
+  "note": "The array as publicly documented by V. Rosic on 19 August 2026, before this project's release; no priority is claimed here. A dihedral image of n32_project.",
+  "source": "https://gist.github.com/vukrosic/afa4096cd8b16fe17dbf413f63422b72",
+  "rows": [0,1,28,20,27,17,18,21,30,26,14,9,25,11,31,29,23,5,13,6,16,15,12,3,7,19,24,8,22,2,4,10]
+ }
+}
