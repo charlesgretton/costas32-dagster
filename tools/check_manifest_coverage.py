@@ -11,13 +11,10 @@ m=set()
 for l in open(os.path.join(R,'MANIFEST.sha256')):
     if l.startswith('#'): continue
     p=l.split(None,1)
-    if len(p)==2: m.add(p[1].strip().lstrip('*').lstrip('./'))
-tree=set()
-for r,ds,fs in os.walk(R):
-    ds[:]=[d for d in ds if d not in EXCL]
-    for f in fs:
-        rel=os.path.relpath(os.path.join(r,f),R)
-        if rel not in SELF and not any(e in rel.split(os.sep) for e in EXCL): tree.add(rel)
+    if len(p)==2: q=p[1].strip().lstrip('*'); m.add(q[2:] if q.startswith('./') else q)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import manifest_files
+tree=set(manifest_files.files())
 extra=sorted(tree-m); gone=sorted(m-tree)
 if extra or gone:
     print("MANIFEST COVERAGE FAIL")
