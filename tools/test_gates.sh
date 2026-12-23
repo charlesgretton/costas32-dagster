@@ -98,6 +98,28 @@ for spec in "mining/threshold.py 12 6 1 1 1 $T/thr_out.jsonl" "mining/controls.p
   else cat "$T/out"; die "$script failed for another reason"; fi
 done
 
+echo "== registry gate cannot be skipped"
+python3 tools/check_status.py >"$T/out" 2>&1 || { cat "$T/out"; die "registry check fails on the unmodified tree"; }
+ok "unmodified registry passes"
+mutate(){ python3 - "$R/proofs/STATUS.json" "$T/status_$1.json" "$2" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1])); exec(sys.argv[3]); json.dump(d,open(sys.argv[2],'w'),indent=1)
+PY
+}
+gate_rejects(){   # name, mutation, text the failure must mention
+  mutate "$1" "$2"
+  must_fail "registry with $1" env COSTAS_STATUS_JSON="$T/status_$1.json" python3 tools/check_status.py
+  grep -q "$3" "$T/out" || { cat "$T/out"; die "registry with $1: failed, but not for the expected reason ($3)"; }
+  ok "registry with $1 is rejected"
+}
+gate_rejects "the proceedings_claims key deleted" "del d['proceedings_claims']"            "proceedings_claims is missing or empty"
+gate_rejects "proceedings_claims set to an empty list" "d['proceedings_claims']=[]"        "proceedings_claims is missing or empty"
+gate_rejects "one claim removed and the summary adjusted" "d['proceedings_claims'].pop(); d['summary']['proceedings_claims']['total']-=1" "fewer than"
+gate_rejects "a basis file renamed away" "d['proceedings_claims'][0]['basis'][0]['path']+='.gone'" "missing basis"
+gate_rejects "a pinned hash altered" "d['proceedings_claims'][0]['basis'][0]['sha256_16']='0'*16" "hash drift"
+gate_rejects "a claim statement edited without regenerating the table" "d['proceedings_claims'][3]['statement']+=' (edited)'" "PROCEEDINGS_CLAIMS.md does not match"
+gate_rejects "an unrecorded output not flagged as a gap" "[c for c in d['proceedings_claims'] if c['recorded']=='no'][0]['note']='fine'" "must be flagged as a GAP"
+
 # -- further gate tests are appended below by later changes --
 
 echo "GATE TESTS PASS ($pass checks)"

@@ -67,10 +67,22 @@ echo "abc A, B, C: solution counts equal the validation record at orders 8-11"
 
 echo "== landscape around N32"
 out=$("$B/discovery/landscape")
+# 1. the whole output must equal the recorded run (every count and minimum of every neighbourhood)
+diff <(echo "$out") "$R/discovery/landscape_N32.txt" >/dev/null || { diff <(echo "$out") "$R/discovery/landscape_N32.txt" | head; fail "discovery/landscape: output differs from discovery/landscape_N32.txt"; }
+# 2. each bound of claim P2-1, asserted on its own so that a wrong recorded file cannot hide a change
 grep -q "^seed N32: delta_m = 2$" <<<"$out" || fail "discovery/landscape: seed defect is not 2"
 [ "$(grep -c "collision pair" <<<"$out")" = 4 ] || fail "discovery/landscape: expected the four pairs of one parallelogram"
-grep -q "^one swap .* min delta_m 6 " <<<"$out" || fail "discovery/landscape: one-swap minimum is not 6"
-echo "N32 has defect 2 (one parallelogram); every single swap gives defect >= 6"
+line(){ grep "^$1 " <<<"$out" | sed "s/^$1 *//" | tr -s ' '; }      # "<states> states min delta_m <m> states with delta_m 0/1/2: a / b / c"
+expect(){ local got; got=$(line "$1"); [ "$got" = "$2" ] || fail "discovery/landscape: '$1' gives '$got', expected '$2'"; }
+expect "one swap"                 "496 states min delta_m 6 states with delta_m 0/1/2: 0 / 0 / 0"
+expect "two swaps"                "122760 states min delta_m 6 states with delta_m 0/1/2: 0 / 0 / 0"
+expect "three-cycles"             "9920 states min delta_m 6 states with delta_m 0/1/2: 0 / 0 / 0"
+expect "block relocations"        "10912 states min delta_m 6 states with delta_m 0/1/2: 0 / 0 / 0"
+expect "block reversals"          "496 states min delta_m 2 states with delta_m 0/1/2: 0 / 0 / 1"
+expect "kernel K0 rearrangements" "24 states min delta_m 2 states with delta_m 0/1/2: 0 / 0 / 1"
+expect "K0 plus one dot"          "3360 states min delta_m 2 states with delta_m 0/1/2: 0 / 0 / 28"
+echo "N32 has defect 2 (one parallelogram); minimum defect 6 over 496 swaps, 122,760 pairs of distinct swaps,"
+echo "9,920 three-cycles and 10,912 block relocations; defect 2 recurs only at the full reversal and the identity"
 
 echo "== transpose-symmetric search: split-and-merge equals the unsplit search (orders ${CAMPAIGN_ORDERS:=16 18 20})"
 BIN="$B/symmetric/campaign32/inv32" ORDERS="$CAMPAIGN_ORDERS" bash "$R/symmetric/campaign32/selftest.sh"
