@@ -93,14 +93,18 @@ PROC = proceedings/costas32_proceedings.tex
 proceedings-tex:
 	cd proceedings && python3 build.py && python3 assemble.py && python3 fixrefs.py && python3 revise.py
 
-# regenerate the LaTeX and require it to equal the committed file (no LaTeX installation needed)
+# Regenerate the LaTeX into proceedings/_build and require it to equal the tracked file (no LaTeX
+# installation needed). The check never writes to the tracked file: only proceedings-tex does.
 proceedings-check:
-	@mkdir -p proceedings/_build && cp $(PROC) proceedings/_build/committed.tex
-	@$(MAKE) --no-print-directory proceedings-tex >/dev/null
-	@cmp -s $(PROC) proceedings/_build/committed.tex \
-	  && echo "PROCEEDINGS CHECK PASS: generated LaTeX equals the committed file" \
-	  || { echo "PROCEEDINGS CHECK FAIL: generated LaTeX differs from the committed file"; \
-	       diff proceedings/_build/committed.tex $(PROC) | head -20; exit 1; }
+	@mkdir -p proceedings/_build && rm -f proceedings/_build/check.tex
+	@cd proceedings && export COSTAS_PROC_OUT="$$PWD/_build/check.tex" \
+	  && python3 build.py >/dev/null && python3 assemble.py >/dev/null \
+	  && python3 fixrefs.py >/dev/null && python3 revise.py >/dev/null
+	@test -s proceedings/_build/check.tex || { echo "PROCEEDINGS CHECK FAIL: nothing was generated"; exit 1; }
+	@cmp -s proceedings/_build/check.tex $(PROC) \
+	  && echo "PROCEEDINGS CHECK PASS: generated LaTeX equals the tracked file" \
+	  || { echo "PROCEEDINGS CHECK FAIL: generated LaTeX differs from the tracked file (which was not modified)"; \
+	       diff $(PROC) proceedings/_build/check.tex | head -20; exit 1; }
 
 # full rebuild of the PDF (needs pdflatex)
 proceedings: proceedings-tex
