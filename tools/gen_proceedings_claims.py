@@ -18,7 +18,8 @@ def render():
          "Evidence classes: **D** deductive; **F** finite computation with a complete terminal status; **F+** the same,",
          "by two independent implementations; **M** measurement; **S** sampled or estimated, with stated error.", "",
          "The last column says whether the output behind the number is in the repository. *Not recorded* means the",
-         "script is released but the paper's figure cannot be compared with a recorded run.", "",
+         "script is released but the paper's figure cannot be compared with a recorded run. Material missing from",
+         "the repository may be requested from the corresponding author (see the top-level README).", "",
          "| id | paper | class | claim | basis | output |", "|---|---|---|---|---|---|"]
     for c in C:
         b = "; ".join("`%s`" % e['path'] for e in c['basis'])

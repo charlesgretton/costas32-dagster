@@ -51,8 +51,8 @@ trusting the process that produced them.
 
 The author calls a release of this kind a \emph{virtual proceedings}: a self-contained manuscript
 published together with the code package that produced its results --- the volume and its source,
-the software needed to rerun every experiment, and the derived evidence behind every reported
-number --- as one open repository rather than through a conventional venue. The name reflects both
+the software needed to rerun its experiments, and the derived evidence behind its reported
+numbers --- as one open repository rather than through a conventional venue. The name reflects both
 how such work is now produced, largely in dialogue with AI tools under the author's direction, and
 how it is meant to be used: read, rerun and audited by others.
 
@@ -107,10 +107,14 @@ should be read with that in mind.
 Some papers point to the project's consolidated report for material outside their scope, such as
 structural approaches that were tried and refuted.
 
-\paragraph{Data and code availability.} The consolidated report, all software, Lean sources,
-catalogues, logs and result ledgers referred to in this volume are released together as one software
-archive (release \texttt{costas32-2.0}), whose manifest records the hash of every file. A persistent
-identifier for the archive is to be assigned on deposit.
+\paragraph{Data and code availability.} The consolidated report, the software, Lean sources and
+catalogues, and the logs and result ledgers that could be included, are released together as one
+software archive (release \texttt{costas32-2.0}), whose manifest records the hash of every file. The
+archive does not hold every output referred to in this volume: it was not feasible to include all of
+the raw logs, per-task result files and complete ledgers of the long runs. The
+archive's claims registry records, for each result of Papers~2 and~8--10, whether the output behind
+it is included. Anything referred to here and missing from the archive may be requested from the
+corresponding author. A persistent identifier for the archive is to be assigned on deposit.
 
 \paragraph{Dependencies and standing.} The table records, for each paper, the kind of result, what it
 depends on, and what it takes from outside the project.
@@ -135,9 +139,9 @@ depends on, and what it takes from outside the project.
 \end{tabular}
 \end{center}
 
-What remains open is the residual problem, stated more fully in the closing chapter: order-32 arrays that are not algebraic, not periodic,
+What remains open is the residual problem, stated more fully in the closing chapter: order-32 arrays that are not algebraic, not circular,
 not geometrically symmetric, contain no Costas deletion minor of order 28 or 29, and are not
-augmentations of algebraic order-30 cores. No structural classification in this volume controls
+augmentations of the generated algebraic order-30 cores; singly periodic arrays are not excluded. No structural classification in this volume controls
 that class, and exhaustive enumeration of all order-32 permutations remains far out of reach.
 
 

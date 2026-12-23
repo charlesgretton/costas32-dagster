@@ -56,3 +56,7 @@ record rather than in the mathematics, it is also listed under `known_gaps` in `
     are not in the repository (P8-3, P8-1).
 19. Five figures in Papers 9 and 10 have no recorded output file (P9-6, P10-4, P10-9, P10-14, P10-15).
 20. Paper 10 gives 483 completable prefixes where the recorded data hold 487 (P10-1).
+
+Material referred to in the proceedings and missing from the repository may be requested from the
+corresponding author, Charles Gretton (charles.gretton@anu.edu.au). It was not feasible to release
+everything: some raw logs, per-task result files and complete ledgers are not included.
