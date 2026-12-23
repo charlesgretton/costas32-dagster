@@ -72,6 +72,9 @@ grep -q "^seed N32: delta_m = 2$" <<<"$out" || fail "discovery/landscape: seed d
 grep -q "^one swap .* min delta_m 6 " <<<"$out" || fail "discovery/landscape: one-swap minimum is not 6"
 echo "N32 has defect 2 (one parallelogram); every single swap gives defect >= 6"
 
+echo "== near-miss data file, from first principles"
+python3 "$R/tools/verify_near_miss.py" | tail -3
+
 echo "== transpose-symmetric search: split-and-merge equals the unsplit search (orders ${CAMPAIGN_ORDERS:=16 18 20})"
 BIN="$B/symmetric/campaign32/inv32" ORDERS="$CAMPAIGN_ORDERS" bash "$R/symmetric/campaign32/selftest.sh"
 
