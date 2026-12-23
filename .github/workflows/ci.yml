@@ -1,0 +1,62 @@
+# Release gate, run on every push and pull request.
+# Everything here needs only a compiler and Python: no LaTeX, no Lean, no SAT solvers, no cluster.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # verify-repack reads the original archives from history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the tools of the consolidated report
+        run: make -j2
+      - name: Self-test (seven checks; Papers 1-7)
+        run: make selftest
+      - name: Self-test (Papers 2, 8, 9, 10)
+        run: make selftest-papers9-10
+      - name: Proceedings LaTeX is reproducible from its sources
+        run: make proceedings-check
+      - name: Registry, manifest and compile checks
+        run: make release-check
+      - name: Analysis packages, so that no gate test is skipped
+        run: pip install -r requirements.txt
+      - name: The gates fail closed (each gate is made to fail)
+        run: COSTAS_REQUIRE_FULL=1 make test-gates
+      - name: Repacked archives equal the originals, less Python caches
+        run: make verify-repack
+      - name: Working tree is unchanged by the checks
+        run: git status --porcelain && test -z "$(git status --porcelain)"
+
+  licensing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install reuse
+      - name: REUSE compliance
+        run: reuse lint
+
+  no-site-details:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: No hard-coded personal or temporary paths; cluster scripts carry placeholders
+        # exits 1 on a finding and 2 if the scan itself could not run; both fail the job
+        run: tools/check_no_site_details.sh

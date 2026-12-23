@@ -14,6 +14,14 @@ The first release organised around the virtual proceedings.
 - Licensing: code under Apache 2.0, text and data under CC BY 4.0; REUSE 3.3 compliant.
 - Cluster job scripts carry placeholders in place of site-specific settings.
 - README rewritten; manifest generated from the tracked file list.
+- The proceedings build runs from any checkout (`make proceedings`, `make proceedings-check`).
+- Second self-test covering the tools behind Papers 2, 8, 9 and 10; dependency list.
+- Claims registry for Papers 2 and 8-10 (`proofs/PROCEEDINGS_CLAIMS.md`), with known gaps listed.
+- Near-miss arrays as verified data; `NEGATIVE_RESULTS.md`; `ASSUMPTIONS.md`.
+- A README in every directory; independent archives repacked without compiled caches.
+- Continuous integration, `CITATION.cff`, PDF metadata.
+- After review: the gates fail closed and are tested by making them fail (`make test-gates`); the mining
+  scripts reject an incomplete enumeration; repacked archives are verified member by member.
 
 ## costas32-1.3
 

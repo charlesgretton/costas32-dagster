@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  If you use this work, please cite the virtual proceedings. Errata are welcome:
+  see the Errata section of the README.
+title: "Costas Arrays of Order 32: Virtual Proceedings of an Investigation, with code and data"
+type: software
+version: "2.0"
+authors:
+  - family-names: Gretton
+    given-names: Charles
+    email: charles.gretton@anu.edu.au
+    affiliation: Australian National University
+repository-code: "https://github.com/charlesgretton/costas32-dagster"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - Costas arrays
+  - combinatorial search
+  - exhaustive enumeration
+  - SAT
+  - reproducible research
+abstract: >-
+  Ten self-contained papers on the open question of whether a Costas array of order 32
+  exists, released with software, catalogues, available outputs and a registry
+  documenting gaps in the evidence. The investigation does not resolve existence; it
+  excludes several structured classes of arrays and measures why other approaches fail.
+preferred-citation:
+  type: report
+  title: "Costas Arrays of Order 32: Virtual Proceedings of an Investigation"
+  authors:
+    - family-names: Gretton
+      given-names: Charles
+      affiliation: Australian National University
+  year: 2026
+  institution:
+    name: Australian National University
+  url: "https://github.com/charlesgretton/costas32-dagster"
+  notes: "Released with code and data under CC BY 4.0 (text) and Apache 2.0 (code)."

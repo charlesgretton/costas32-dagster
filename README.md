@@ -1,10 +1,11 @@
 # Costas arrays of order 32 — virtual proceedings and code
 
 Orders 32 and 33 are the smallest for which the existence of a Costas array is
-unknown. This repository is the complete record of a systematic investigation of
-order 32: a volume of ten self-contained papers, every tool that produced a
-result in it, the catalogues those tools consume, and the raw output of the long
-runs.
+unknown. This repository is the record of a systematic investigation of
+order 32: a volume of ten self-contained papers, the tools that produced its
+results, the catalogues those tools consume, and the recorded outputs that are
+available. The record is not complete: `ASSUMPTIONS.md` and the registry in
+`proofs/` list the outputs that are missing.
 
 **Start with `proceedings/costas32_proceedings.pdf` (101 pages).** It supersedes
 the consolidated report (`report/costas32_report.pdf`, 54 pages) and the
@@ -45,6 +46,8 @@ computational: they rest on released, tested and in places independently
 re-implemented software, not on formal certification, except where a paper says
 so. And the novelty of strands other than Paper 8 has not been checked against
 the literature as thoroughly as Paper 8's was; read it with that in mind.
+
+![checks](https://github.com/charlesgretton/costas32-dagster/actions/workflows/ci.yml/badge.svg)
 
 ## Version
 
@@ -453,6 +456,11 @@ not proof-certifying, and the unconditioned m_2 programme is closed as an
 order-32 route. `propagation/tm_propagator.cpp` is the earlier F3 suite,
 superseded by `f3_complete.cpp` but kept because the two bugs it contained are
 documented findings.
+
+## Citing
+
+`CITATION.cff` gives the citation in machine-readable form (GitHub shows it under "Cite this repository").
+Cite the virtual proceedings; a DOI will be added there when the archive is deposited.
 
 ## Licence
 
