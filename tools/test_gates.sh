@@ -120,6 +120,32 @@ gate_rejects "a pinned hash altered" "d['proceedings_claims'][0]['basis'][0]['sh
 gate_rejects "a claim statement edited without regenerating the table" "d['proceedings_claims'][3]['statement']+=' (edited)'" "PROCEEDINGS_CLAIMS.md does not match"
 gate_rejects "an unrecorded output not flagged as a gap" "[c for c in d['proceedings_claims'] if c['recorded']=='no'][0]['note']='fine'" "must be flagged as a GAP"
 
+echo "== site-detail scan: clean, finding and scan error are three different outcomes"
+SCAN="$R/tools/check_no_site_details.sh"
+expect_rc(){ local want=$1 what=$2; shift 2; "$@" >"$T/out" 2>&1; local got=$?
+  [ "$got" = "$want" ] || { cat "$T/out"; die "$what: exit status $got, expected $want"; }; ok "$what: exit $want"; }
+newrepo(){ rm -rf "$T/repo"; mkdir -p "$T/repo"; git -C "$T/repo" init -q; printf 'clean text\n' > "$T/repo/a.txt"
+  printf '#PBS -P YOUR_PROJECT\n' > "$T/repo/job.pbs"; git -C "$T/repo" add -A; }
+HOMEPATH="/ho""me/someuser/data"            # assembled here so that this file holds no such path itself
+expect_rc 0 "the repository itself" "$SCAN"
+newrepo; expect_rc 0 "a clean tree" "$SCAN" "$T/repo"
+newrepo; printf 'see %s\n' "$HOMEPATH" > "$T/repo/b.txt"; git -C "$T/repo" add -A
+expect_rc 1 "an injected personal path" "$SCAN" "$T/repo"
+grep -q "b.txt" "$T/out" || die "the injected path was not reported"
+newrepo; printf '#PBS -P abc123\n' > "$T/repo/other.pbs"; git -C "$T/repo" add -A
+expect_rc 1 "a job script without the placeholder" "$SCAN" "$T/repo"
+grep -q "other.pbs" "$T/out" || die "the job script was not reported"
+mkdir -p "$T/notgit"; printf 'x\n' > "$T/notgit/a.txt"
+expect_rc 2 "a directory that is not a git checkout" "$SCAN" "$T/notgit"
+rm -rf "$T/empty"; mkdir -p "$T/empty"; git -C "$T/empty" init -q
+expect_rc 2 "a checkout with no tracked files" "$SCAN" "$T/empty"
+# a scan that errors: a git whose grep subcommand fails with status 2
+REALGIT=$(command -v git); mkdir -p "$T/bin"
+printf '#!/bin/bash\nfor a in "$@"; do [ "$a" = grep ] && { echo "fatal: simulated failure" >&2; exit 2; }; done\nexec "%s" "$@"\n' "$REALGIT" > "$T/bin/git"; chmod +x "$T/bin/git"
+newrepo; expect_rc 2 "a scan whose git grep fails" env PATH="$T/bin:$PATH" "$SCAN" "$T/repo"
+newrepo; printf 'see %s\n' "$HOMEPATH" > "$T/repo/b.txt"; git -C "$T/repo" add -A
+expect_rc 2 "a failing scan over a dirty tree (never reported clean)" env PATH="$T/bin:$PATH" "$SCAN" "$T/repo"
+
 # -- further gate tests are appended below by later changes --
 
 echo "GATE TESTS PASS ($pass checks)"

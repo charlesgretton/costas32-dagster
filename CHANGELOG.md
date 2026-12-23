@@ -20,6 +20,8 @@ The first release organised around the virtual proceedings.
 - Near-miss arrays as verified data; `NEGATIVE_RESULTS.md`; `ASSUMPTIONS.md`.
 - A README in every directory; independent archives repacked without compiled caches.
 - Continuous integration, `CITATION.cff`, PDF metadata.
+- After review: the gates fail closed and are tested by making them fail (`make test-gates`); the mining
+  scripts reject an incomplete enumeration; repacked archives are verified member by member.
 
 ## costas32-1.3
 

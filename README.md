@@ -1,10 +1,11 @@
 # Costas arrays of order 32 — virtual proceedings and code
 
 Orders 32 and 33 are the smallest for which the existence of a Costas array is
-unknown. This repository is the complete record of a systematic investigation of
-order 32: a volume of ten self-contained papers, every tool that produced a
-result in it, the catalogues those tools consume, and the raw output of the long
-runs.
+unknown. This repository is the record of a systematic investigation of
+order 32: a volume of ten self-contained papers, the tools that produced its
+results, the catalogues those tools consume, and the recorded outputs that are
+available. The record is not complete: `ASSUMPTIONS.md` and the registry in
+`proofs/` list the outputs that are missing.
 
 **Start with `proceedings/costas32_proceedings.pdf` (101 pages).** It supersedes
 the consolidated report (`report/costas32_report.pdf`, 54 pages) and the

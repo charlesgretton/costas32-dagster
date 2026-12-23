@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # verify-repack reads the original archives from history
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,6 +31,12 @@ jobs:
         run: make proceedings-check
       - name: Registry, manifest and compile checks
         run: make release-check
+      - name: Analysis packages, so that no gate test is skipped
+        run: pip install -r requirements.txt
+      - name: The gates fail closed (each gate is made to fail)
+        run: COSTAS_REQUIRE_FULL=1 make test-gates
+      - name: Repacked archives equal the originals, less Python caches
+        run: make verify-repack
       - name: Working tree is unchanged by the checks
         run: git status --porcelain && test -z "$(git status --porcelain)"
 
@@ -49,11 +57,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: No hard-coded personal or temporary paths in tracked text
-        run: |
-          if git grep -I -n -E '/home/[a-z][a-z0-9_]*/|/tmp/proc|/tmp/texbuild|/mnt/user-data' -- . ':!.github' ':!mining/independent/README.md'; then
-            echo "hard-coded path found"; exit 1; fi
-      - name: Cluster scripts carry placeholders, not accounts
-        run: |
-          bad=$(grep -L -E 'YOUR_PROJECT' $(git ls-files '*.pbs') || true)
-          if [ -n "$bad" ]; then echo "PBS scripts without the YOUR_PROJECT placeholder:"; echo "$bad"; exit 1; fi
+      - name: No hard-coded personal or temporary paths; cluster scripts carry placeholders
+        # exits 1 on a finding and 2 if the scan itself could not run; both fail the job
+        run: tools/check_no_site_details.sh
