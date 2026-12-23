@@ -1,9 +1,9 @@
 # costas32 manifest
 # version: costas32-2.0  (proceedings 101pp, ten papers; report 54pp; symmetric report rev 16; order-32 transpose-symmetric direct search complete)
-# generated: 2026-12-23T00:57:19Z
+# generated: 2026-12-23T02:23:41Z
 # compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 # python:   Python 3.13.18
-# platform: Linux 6.18.44-fc-v4990 x86_64
+# platform: Linux 6.18.44-fc-v5705 x86_64
 bb137264a80dd60b1b6745cc2fa12419715457e4dd86e18ee9d8a9d797b70f10  ./.gitignore
 4ee938eeb4802d32d48f23d3e4d966fc08c9909bfd8834f7b5d20e76aa10b2fd  ./CHANGELOG.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
@@ -11,9 +11,9 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSES/Apache-2.0.txt
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSES/CC-BY-4.0.txt
 b89714e6ec3d12d19b13b9fb391b66c265941a8bc723870a6fe49ccbbc51a29f  ./LICENSING.md
-2ff9a8d6f31bd978a8c4736169f2cb3185b6d9dab903a5c30347f072b2155681  ./Makefile
+f2ca51c59dfe7f3b8a232a55c2550e4c70116e4447d647ff3eb379ce27a1fe95  ./Makefile
 63fd04ea5b13932a2df980633953cb2e2bf326baea9d1f1fe9ba9d8fe89b13ca  ./NOTICE
-ffbecfd58789c3e759e2755e060ecf1d926d21d8189e12e9d9aa8ec459d6abb1  ./README.md
+db1db93c3bfb8967f3ffe9e37a6c6059e041273015d8fb6cee4240e049bf1032  ./README.md
 4c1727be6cf3da316cbf43dfbdd407a2a1402e1f7f27838e41e61c2e265ee80d  ./REUSE.toml
 4c01b03f677ff73ffe8cd02a650fe2b75b8126cda3395a4ebfd3b6442c4af8f6  ./VERSION
 66a783c101ce120343dabf5b28523070c8b6a539692fd885b2dc1c3a2383576a  ./abc/README.md
@@ -385,4 +385,6 @@ d1f2748f5c9f59324053bacefa13fdbca57d89274b963ffb1e6ad361a726dd62  ./symmetric/z2
 784872016b4b68cb96b3da052427f1fc420a68365e589e911575a2ec827a4439  ./tools/check_compile.py
 2954815a43c2ef32f66869279055cfc07543e73487899b91ed98c39bc9394ffd  ./tools/check_manifest_coverage.py
 cc9adbcb136d4ec395d89184c76ca99ccf1512401fa9ae55754d5030f64d52d0  ./tools/check_status.py
+6af2aba70b937c611764089ee0d00fe3a199bac393866beae5f6f0df9f3c5cd5  ./tools/make_manifest.sh
 e7c37687a873d2fce232c8e175b281cad6197e5cdc5a09bd82995920e5b03f2e  ./tools/manifest_files.py
+49b318b33253bc468b75b8ffb6ebdae78a33a213a599ad3a7afbb67159f69b99  ./tools/test_gates.sh
