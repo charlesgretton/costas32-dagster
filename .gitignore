@@ -1,0 +1,34 @@
+# build outputs (make all)
+/solver/costas_fast
+/solver/costas_dump
+/rung/costas_rung
+/rung/one_dot
+/propagation/ra_closure
+/propagation/f3_complete
+/propagation/tm_propagator
+/propagation/gen_benchmark12
+/propagation/verify_split
+/propagation/f3prime_solver
+/algebraic/gf32_expanded
+/build/
+*.o
+# Python
+__pycache__/
+*.pyc
+# LaTeX
+*.aux
+*.toc
+*.out
+*.synctex.gz
+/proceedings/*.log
+/report/*.log
+/paper/*.log
+/symmetric/*.log
+/proceedings/_build/
+# Lean
+.lake/
+# editors, OS
+.DS_Store
+*~
+.vscode/
+.idea/

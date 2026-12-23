@@ -47,7 +47,7 @@ the literature as thoroughly as Paper 8's was; read it with that in mind.
 
 ## Version
 
-See `VERSION`. `make manifest` regenerates `MANIFEST.sha256`, which every
+See `VERSION` and `CHANGELOG.md`. `make manifest` regenerates `MANIFEST.sha256`, which every
 released archive should carry.
 
 ## Quick start

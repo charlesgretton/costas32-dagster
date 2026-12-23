@@ -31,7 +31,9 @@ clean:
 
 .PHONY: all selftest clean
 
-# reproducibility manifest: checksums of every tracked artefact plus toolchain
+# reproducibility manifest: checksums of every tracked artefact plus toolchain.
+# The file list comes from tools/manifest_files.py: the tracked files in a git checkout, every
+# file in the tree in an unpacked archive (run `make clean` first).
 manifest:
 	@echo "# costas32 manifest"                       >  MANIFEST.sha256
 	@echo "# version: $$(cat VERSION)"                >> MANIFEST.sha256
@@ -39,9 +41,7 @@ manifest:
 	@echo "# compiler: $$($(CXX) --version | head -1)"   >> MANIFEST.sha256
 	@echo "# python:   $$(python3 --version)"            >> MANIFEST.sha256
 	@echo "# platform: $$(uname -srm)"                   >> MANIFEST.sha256
-	@find . -type f ! -name MANIFEST.sha256 ! -path './.git/*' \
-	      ! -name '*.o' ! -name '*.pyc' -print0 \
-	  | sort -z | xargs -0 sha256sum                  >> MANIFEST.sha256
+	@python3 tools/manifest_files.py | xargs -0 sha256sum >> MANIFEST.sha256
 	@echo "wrote MANIFEST.sha256 ($$(grep -c '^[0-9a-f]' MANIFEST.sha256) files)"
 
 # refuse to proceed if any expected artefact is missing
