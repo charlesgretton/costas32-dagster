@@ -163,7 +163,13 @@ a,b=span('p8'); s=s[:a]+_pb.apply(s[a:b],'p8-')+s[b:]
 # ---------------- Paper 7: dyadic residue caps and M10 (closed direction)
 a,b=span('p7'); seg=s[a:b]
 k=seg.index('\\section{Status of the claims}')
-seg=seg[:k]+open(_os.path.join(HERE,'p7caps.tex')).read()+seg[k:]
+seg=seg[:k]+open(_os.path.join(HERE,'p7caps.tex')).read()+open(_os.path.join(HERE,'p7residue.tex')).read()+seg[k:]
+i=seg.index('\\end{paperrefs}')
+_p7new=["\\bibitem{p7-jedwab2014} J.~Jedwab and J.~Wodlinger, \\emph{The deficiency of Costas arrays}, IEEE Transactions on Information Theory \\textbf{60} (2014), 7947--7954.\n",
+        "\\bibitem{p7-rickard2004} S.~Rickard, \\emph{Searching for Costas arrays using periodicity properties}, IMA International Conference on Mathematics in Signal Processing, Cirencester, 2004.\n"]
+if '\\bibitem{p7-golombtaylor}' not in seg:
+    _p7new.append("\\bibitem{p7-golombtaylor} S.~W.~Golomb and H.~Taylor, \\emph{Constructions and properties of Costas arrays}, Proc.\\ IEEE \\textbf{72} (1984).\n")
+seg=seg[:i]+''.join(_p7new)+seg[i:]
 i=seg.index('\\end{paperrefs}')
 seg=seg[:i]+"\\bibitem{p7-sheridan2005} P.~Sheridan, D.~M.~Alexander and K.~S.~Nunn-Clark, \\emph{Fast Fourier transform in the spiral honeycomb image algebra}, Proceedings of the Third International Conference on Information Technology and Applications (ICITA'05), IEEE, 2005, \\href{https://doi.org/10.1109/ICITA.2005.143}{\\texttt{doi:10.1109/ICITA.2005.143}}.\n"+seg[i:]
 s=s[:a]+seg+s[b:]

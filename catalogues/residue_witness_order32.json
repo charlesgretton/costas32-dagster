@@ -1,0 +1,11 @@
+{
+ "description": "Order-32 permutations that are NOT Costas arrays and satisfy the residue caps of Paper 7. Zero-based rows by column. Checked by tools/verify_residue_witness.py.",
+ "paper7_one_orientation": {
+  "note": "The witness h* of Paper 7's proposition on dyadic residue caps: every cap at every level 2..32 on the classes (lag mod 2^r, row difference mod 2^r). It satisfies the residue condition for the array but not for its transpose.",
+  "rows": [5,19,25,28,29,8,0,26,14,3,31,1,23,30,2,20,16,13,18,9,15,10,22,27,12,21,7,4,6,17,11,24]
+ },
+ "both_orientations": {
+  "note": "Satisfies the residue condition (each residue mod 32 at most twice in every ordinary difference row) for the array AND its transpose, hence every labelled cap at every divisor of 32 in both orientations, and the toroidal count conditions. Found by dyadic/weak_costas_search.c (arguments 32 2 40 20000000; restart 4).",
+  "rows": [17,19,30,14,31,29,23,13,27,4,2,25,28,21,22,3,10,16,20,0,26,5,24,8,11,7,15,6,12,1,9,18]
+ }
+}

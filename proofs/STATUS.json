@@ -900,16 +900,17 @@
   "registry_objects_total": 51,
   "derived_from_lists": true,
   "proceedings_claims": {
-   "total": 30,
+   "total": 33,
    "by_evidence": {
-    "F": 9,
+    "F": 11,
+    "D": 1,
     "F+": 1,
     "S": 13,
     "M": 7
    },
    "by_recorded": {
-    "yes": 19,
-    "rerun": 3,
+    "yes": 21,
+    "rerun": 4,
     "summary": 1,
     "partial": 2,
     "no": 5
@@ -1009,6 +1010,83 @@
    "recorded": "rerun",
    "rerun": "python3 tools/check_order30.py",
    "note": "Deterministic, about 20 seconds; run by the self-test. The comparison was made on 2026-12-23 with the files of version 2 of the deposit (doi:10.5281/zenodo.24750834) and is recorded as the SHA-256 of their list. EXTERNAL PREMISE for the conditional statement only: completeness of the Qin-Li enumeration, which was not rerun here and whose search is not proof-certified."
+  },
+  {
+   "id": "P7-1",
+   "paper": 7,
+   "evidence": "D",
+   "statement": "Collapse of the residue hierarchy: if every residue mod n occurs at most twice in every ordinary difference row of a permutation of order n, then for every divisor m of n no residue mod m occurs in a row more often than there are admissible integers in its class. At order 32 the caps at levels 2, 4, 8, 16 follow from the caps at level 32.",
+   "basis": [
+    {
+     "type": "proof",
+     "path": "proceedings/p7residue.tex"
+    },
+    {
+     "type": "source",
+     "path": "dyadic/residue_condition_study.py",
+     "sha256_16": "c0cf83dd8fb3b496"
+    },
+    {
+     "type": "data",
+     "path": "dyadic/residue_condition_study.json",
+     "sha256_16": "b9d91db8b9caafa5"
+    }
+   ],
+   "recorded": "yes",
+   "rerun": "python3 dyadic/residue_condition_study.py",
+   "note": "Proved in Paper 7; not formalised. Confirmed on all 40,320 permutations of order 8, on a sample at order 16, and on N32 with its 496 single swaps."
+  },
+  {
+   "id": "P7-2",
+   "paper": 7,
+   "evidence": "F",
+   "statement": "There is an order-32 permutation, not a Costas array (defect 61), that satisfies the residue condition for the array and for its transpose, hence every labelled cap at every divisor of 32 and every pooled dyadic cap of Paper 7 in both orientations, and the toroidal count conditions. Paper 7's earlier witness (defect 55) satisfies the caps for the array only; its transpose exceeds them by 9.",
+   "basis": [
+    {
+     "type": "data",
+     "path": "catalogues/residue_witness_order32.json",
+     "sha256_16": "5236c67c1014a4af"
+    },
+    {
+     "type": "source",
+     "path": "tools/verify_residue_witness.py",
+     "sha256_16": "98e679662a680edf"
+    },
+    {
+     "type": "source",
+     "path": "dyadic/weak_costas_search.c",
+     "sha256_16": "43c6c136569be384"
+    },
+    {
+     "type": "data",
+     "path": "dyadic/weak_costas_search_log.txt",
+     "sha256_16": "fe16de86f2b47b27"
+    }
+   ],
+   "recorded": "rerun",
+   "rerun": "python3 tools/verify_residue_witness.py",
+   "note": "The verifier is independent of the search that found the witness and runs in the self-test. What is closed is the family of count conditions; a condition correlating the wrap bits of different pairs is not covered."
+  },
+  {
+   "id": "P7-3",
+   "paper": 7,
+   "evidence": "F",
+   "statement": "Measurements of the residue condition (order 8: 5,530 of 39,876 non-Costas permutations satisfy it in both orientations, 648 of the 1,000 with defect 1; order 16: 668 of 15,360 single swaps of Welch arrays; order 32: none of 2,000 random permutations, and N32 fails it at lag 17) and of admissible windows over the complete catalogues of orders 11-13 and 28-30 (arrays with two or more windows: 2,036 / 2,460 / 2,588 / 680 / 16 / 480, of which Welch or one-gap form: 104 / 96 / 56 / 672 / 16 / 480). A Costas array of order 7 whose unit translate is Costas and which has no one-gap form.",
+   "basis": [
+    {
+     "type": "source",
+     "path": "dyadic/residue_condition_study.py",
+     "sha256_16": "c0cf83dd8fb3b496"
+    },
+    {
+     "type": "data",
+     "path": "dyadic/residue_condition_study.json",
+     "sha256_16": "b9d91db8b9caafa5"
+    }
+   ],
+   "recorded": "yes",
+   "rerun": "python3 dyadic/residue_condition_study.py",
+   "note": "Deterministic, about a minute. 'One-gap form' is a test of a formula satisfied by the two order-29 arrays of Rickard's construction, not of the construction. The order-30 row uses the census reported by Qin and Li."
   },
   {
    "id": "P8-1",

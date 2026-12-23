@@ -121,7 +121,7 @@ proceedings: proceedings-tex
 # Built out of tree into build/, so the source directories stay clean.
 CC      ?= gcc
 CFLAGS  ?= -O3 -march=native
-C_SRCS   = $(wildcard estimate/*.c ordering/*.c abc/*.c learnt/*.c discovery/*.c)
+C_SRCS   = $(wildcard estimate/*.c ordering/*.c abc/*.c learnt/*.c discovery/*.c dyadic/*.c)
 C_BINS   = $(patsubst %.c,build/%,$(C_SRCS)) build/symmetric/campaign32/inv32
 
 build/%: %.c

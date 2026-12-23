@@ -2475,6 +2475,154 @@ rotating the whole address are $N_{32}$'s own dihedral images.}
 \noindent Together with Proposition~\ref{p7-prop:caps}, this closes M10, and unlabelled dyadic Fourier
 summaries generally, as candidate order-32 obstructions.
 
+\section{The residue hierarchy collapses, and a witness in both orientations}
+\label{p7-sec:residue}
+
+Proposition~\ref{p7-prop:caps} leaves two questions open. Its caps are imposed at five levels: are the
+lower levels independent of the finest one? And its classes are built from the lags of the array as
+given: what if the same caps are also imposed on the transpose, and on the toroidal multiplicities that
+a modulus equal to the order suggests? This section answers both. The lower levels add nothing, and a
+second witness satisfies everything in both orientations.
+
+Fix an order $n$ and a permutation $h$ of $\{0,\dots,n-1\}$. For a lag $a\in\{1,\dots,n-1\}$ the
+\emph{row} of $h$ at lag $a$ is the list of the $n-a$ integers $h_{x+a}-h_x$, $0\le x<n-a$; each lies in
+the admissible range $1\le|e|\le n-1$. For a modulus $m$ write $c_m(a,r)$ for the number of entries of
+that row congruent to $r$ modulo $m$, and $C_m(r)$ for the number of admissible integers congruent to
+$r$. A Costas array has $c_m(a,r)\le C_m(r)$ for every $m$, $a$ and $r$, since the entries of a row are
+distinct.
+
+\begin{definition}
+\label{p7-def:residue}
+$h$ satisfies the \emph{residue condition} if $c_n(a,s)\le2$ for every lag $a$ and every residue $s$
+modulo $n$.
+\end{definition}
+
+\begin{theorem}[Collapse of the residue hierarchy]
+\label{p7-thm:collapse}
+If $h$ satisfies the residue condition, then $c_m(a,r)\le C_m(r)$ for every divisor $m$ of $n$, every
+lag $a$ and every residue $r$. Conversely the caps at $m=n$ are the residue condition. In particular, at
+order 32 the caps at levels $2,4,8,16$ are implied by the caps at level $32$, both for the rows used
+here and for the pooled classes of Proposition~\ref{p7-prop:caps}.
+\end{theorem}
+\begin{proof}
+A nonzero residue $s$ modulo $n$ has exactly two admissible representatives, $s$ and $s-n$, and the
+residue $0$ has none, because $0<|e|<n$. So $C_n(s)=2$ for $s\ne0$, no row has an entry congruent to
+$0$, and the caps at $m=n$ say exactly that $c_n(a,s)\le2$. Now let $m$ divide $n$. The class of $r$
+modulo $m$ is the disjoint union of $n/m$ classes modulo $n$; let $k$ be the number of these that are
+nonzero. Then $C_m(r)=2k$, and $c_m(a,r)$ is the sum of $c_n(a,s)$ over those $k$ classes, which is at
+most $2k$. A pooled class of Proposition~\ref{p7-prop:caps} at level $2^r$ is a disjoint union, over the
+lags in a residue class, of such classes, and both its occupancy and its capacity add over that union.
+\end{proof}
+
+The condition can be imposed on $h$ and on its inverse, whose rows are the column differences at each
+row lag; a Costas array satisfies both. The modulus $n$ also suggests a toroidal reading. For a lag $a$
+let $\mu_a(b)$ be the number of $x\in\mathbb{Z}_n$ with $h_{x+a}-h_x\equiv b\pmod n$, indices taken
+modulo $n$. Exactly $a$ of these $n$ pairs wrap around the last column, and on each side of that split a
+Costas array has every residue at most twice. Hence, for a Costas array,
+\[
+\mu_a(b)\le4,\qquad \sum_b\max(0,\mu_a(b)-2)\;\le\;a\;\le\;\sum_b\min(2,\mu_a(b))
+\]
+for every lag $a$, and likewise for the inverse. Call these the \emph{toroidal count conditions}. The
+number of pairs $(a,b)$ with $\mu_a(b)=0$ is the deficiency studied by Jedwab and
+Wodlinger~\cite{p7-jedwab2014}.
+
+\begin{proposition}[A witness in both orientations]
+\label{p7-prop:both}
+There is an order-32 permutation $w$, not a Costas array, such that $w$ and $w^{-1}$ both satisfy the
+residue condition, and hence every cap at every divisor of 32 and every cap of
+Proposition~\ref{p7-prop:caps}, and both satisfy the toroidal count conditions. Its defect is 61. The
+witness $h^\ast$ of Proposition~\ref{p7-prop:caps} does not have this property: $h^\ast$ satisfies the
+residue condition, but the rows of its inverse exceed the bound by 9 in total.
+\end{proposition}
+\begin{proof}
+The witness is
+\[
+\begin{aligned}
+w=(&17,19,30,14,31,29,23,13,27,4,2,25,28,21,22,3,\\
+   &10,16,20,0,26,5,24,8,11,7,15,6,12,1,9,18).
+\end{aligned}
+\]
+Every statement is a finite check from the definitions, performed by the released script
+\texttt{verify\_residue\_witness.py}, which shares no code with the search that found $w$. The caps at
+divisors follow from Theorem~\ref{p7-thm:collapse} and are also checked directly.
+\end{proof}
+
+\begin{corollary}
+\label{p7-cor:both}
+No contradiction can be derived at order 32 from the residue caps at any level, imposed on the array
+and on its transpose, together with the toroidal count conditions: $w$ satisfies all of them.
+\end{corollary}
+
+What these conditions leave out is the position of each pair relative to the boundary of the square. For
+a lag $a$ and $x\in\mathbb{Z}_n$ put $y=x+a \bmod n$, $b=h_y-h_x \bmod n$, and record two bits: whether
+the pair wraps in columns ($y<x$) and whether it wraps in rows ($h_y<h_x$).
+
+\begin{proposition}[The wrap bits are the missing information]
+\label{p7-prop:wrap}
+$h$ is a Costas array if and only if the quadruples $(a,b,[y<x],[h_y<h_x])$ are distinct as $(a,x)$
+ranges over $\{1,\dots,n-1\}\times\mathbb{Z}_n$.
+\end{proposition}
+\begin{proof}
+The quadruple determines, and is determined by, the integer displacement from column $x$ to column $y$,
+namely $(a-n[y<x],\;b-n[h_y<h_x])$. Each unordered pair of dots occurs twice, at lags $a$ and $n-a$,
+with opposite displacements. Two quadruples coincide exactly when two ordered pairs have the same
+integer displacement, that is, when two distinct pairs of dots do.
+\end{proof}
+
+So a count of residues, at any level and in either orientation, is the Costas condition with the two
+wrap bits forgotten, and Proposition~\ref{p7-prop:both} shows that what remains is satisfiable at order
+32. The statement is about counts. A condition that correlates the wrap bits of different pairs is not
+covered by Corollary~\ref{p7-cor:both}; with all of them it is the original problem.
+
+\paragraph{How much the residue condition excludes.} The condition is not weak. Among the $39{,}876$
+permutations of order 8 that are not Costas arrays, $5{,}530$ satisfy it in both orientations, including
+648 of the $1{,}000$ with a single repeated displacement. Among the $15{,}360$ single transpositions of
+the 128 Welch arrays of order 16, none of which is a Costas array, 668 satisfy it. None of $2{,}000$
+random permutations of order 32 does. The near miss $N_{32}$ of Paper~2 fails it: at lag 17 its row
+contains $-5$ twice and also $27\equiv-5$. Local search finds satisfying permutations within seconds at
+orders 16, 20 and 24, and took several minutes to find $w$ at order 32. The condition is therefore
+restrictive at order 32, but it is not an obstruction.
+
+\paragraph{Admissible windows.} The toroidal reading suggests a different object: for a Costas array
+$h$ of order $n$, the set of toroidal translates of $h$ that, read in the ordinary square, are again
+Costas arrays. Call these the admissible windows of $h$; the identity is always one. Single periodicity
+of the Welch construction gives $n$ windows along one coordinate~\cite{p7-golombtaylor}, and Rickard's
+one-gap construction from a Welch array gives arrays of prime order with a second window one step
+away~\cite{p7-rickard2004}. Table~\ref{p7-tab:windows} counts windows over complete catalogues. At orders
+28 to 30 the count separates the construction families: every array with more than one window is a
+Welch array or has the one-gap form, except eight arrays of order 28 with two windows. At orders 11 to
+13 this fails. Most arrays with several windows are of neither form, so a second window does not force
+either structure. The same holds for the sharper hypothesis that the translate by one row is a Costas
+array: $(0,2,5,1,6,4,3)$ is a Costas array of order 7, its translate $(1,3,6,2,0,5,4)$ is one too, and
+no symmetry image of it has the one-gap form. The agreement at orders 28 to 30 reflects the absence of
+sporadic arrays there, not a structural law, and the window count gives no constraint on an array with a
+single window, which is the generic case at every order examined.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+order & arrays & with two or more windows & of those, Welch or one-gap form \\
+\midrule
+11 & 4{,}368 & 2{,}036 & 104 \\
+12 & 7{,}852 & 2{,}460 & 96 \\
+13 & 12{,}828 & 2{,}588 & 56 \\
+28 & 712 & 680 & 672 \\
+29 & 164 & 16 & 16 \\
+30 & 664 & 480 & 480 \\
+\bottomrule
+\end{tabular}
+\caption{Admissible windows over complete catalogues. ``One-gap form'' means that some symmetry image
+has $q_0=c$ and $q_i=c+kg^{i-1} \pmod p$ for $i\ge1$; this is a test of that formula, which the two
+order-29 arrays of Rickard's construction satisfy, and not of the construction itself. Order 30 uses the
+census reported in December 2026 (Paper~2).}
+\label{p7-tab:windows}
+\end{table}
+
+\noindent This closes the labelled residue caps, in both orientations and with the toroidal counts, as
+candidate order-32 obstructions, and retires the window count as a route to one.
+
 \section{Status of the claims}\label{p7-sec:status}
 The parity floor is proved, and was checked identically against 400 random permutations, with
 the floor attained. The mod-4 result rests on an exhaustive computation over signed cliques, which is
@@ -2499,6 +2647,8 @@ dyadic caps do not characterise Costas & certificate, checked from the definitio
 \begin{paperrefs}
 \bibitem{p7-golombtaylor} S.~W.~Golomb and H.~Taylor, \emph{Constructions and
 properties of Costas arrays}, Proc.\ IEEE \textbf{72} (1984).
+\bibitem{p7-jedwab2014} J.~Jedwab and J.~Wodlinger, \emph{The deficiency of Costas arrays}, IEEE Transactions on Information Theory \textbf{60} (2014), 7947--7954.
+\bibitem{p7-rickard2004} S.~Rickard, \emph{Searching for Costas arrays using periodicity properties}, IMA International Conference on Mathematics in Signal Processing, Cirencester, 2004.
 \bibitem{p7-sheridan2005} P.~Sheridan, D.~M.~Alexander and K.~S.~Nunn-Clark, \emph{Fast Fourier transform in the spiral honeycomb image algebra}, Proceedings of the Third International Conference on Information Technology and Applications (ICITA'05), IEEE, 2005, \href{https://doi.org/10.1109/ICITA.2005.143}{\texttt{doi:10.1109/ICITA.2005.143}}.
 \end{paperrefs}
 

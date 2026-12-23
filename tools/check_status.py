@@ -81,7 +81,7 @@ for md in DOCS:
 
 # proceedings claims (Papers 2, 8-10). This gate is unconditional: a missing or empty list is a failure,
 # not a reason to skip, and every check below runs whatever the list contains.
-MIN_PROCEEDINGS_CLAIMS=30   # claims registered so far; the list may grow, never silently shrink
+MIN_PROCEEDINGS_CLAIMS=33   # claims registered so far; the list may grow, never silently shrink
 pc=d.get('proceedings_claims')
 if not isinstance(pc,list) or not pc:
     bad.append("proceedings_claims is missing or empty"); pc=[]

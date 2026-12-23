@@ -87,6 +87,9 @@ echo "9,920 three-cycles and 10,912 block relocations; defect 2 recurs only at t
 echo "== order-30 catalogue: generated set, reported census, two-point sweep"
 python3 "$R/tools/check_order30.py" "$R/rung/costas_rung"
 
+echo "== order-32 residue-cap witnesses (Paper 7), from first principles"
+python3 "$R/tools/verify_residue_witness.py"
+
 echo "== near-miss data file, from first principles"
 python3 "$R/tools/verify_near_miss.py" | tail -3
 
