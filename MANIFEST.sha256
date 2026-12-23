@@ -1,9 +1,9 @@
 # costas32 manifest
 # version: costas32-1.3  (report 54pp; M_LL=0 closed, all 7 Z=1 labels closed, frontier is Z>=2)
-# generated: 2026-11-12T23:56:49Z
-# compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-# python:   Python 3.12.3
-# platform: Linux 6.18.44-fc-v378 x86_64
+# generated: 2026-12-23T02:23:01Z
+# compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+# python:   Python 3.13.18
+# platform: Linux 6.18.44-fc-v5705 x86_64
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 1a8b323592a05399634aaa00da51cef8e0b46e172bd5282e37cd3f8bbf48c713  ./LICENSE-CC-BY-4.0.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSES/Apache-2.0.txt
@@ -11,7 +11,7 @@ d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSES/CC-
 b89714e6ec3d12d19b13b9fb391b66c265941a8bc723870a6fe49ccbbc51a29f  ./LICENSING.md
 b171d8cd64a9de9aacb786f8102ac100be82e665a7e2f496418cfcb66983848e  ./Makefile
 63fd04ea5b13932a2df980633953cb2e2bf326baea9d1f1fe9ba9d8fe89b13ca  ./NOTICE
-da20e8990b1886729a17d86d5539f6c3706cc75950c5f873549b27b4d1f78b2b  ./README.md
+600bff8dee3d90cdc9b82c85413ddf57dce5b27e01c281294b09202c0054e2ac  ./README.md
 b6fc956b92c8bd734cd556b8435a2e4eaa4ec594c8a72bf2e3915bcd9f450efd  ./REUSE.toml
 4cfa567d8f63c6dcc63904c859c222721c9c05256a0f8e5b3821ad1e63fb3934  ./VERSION
 66a783c101ce120343dabf5b28523070c8b6a539692fd885b2dc1c3a2383576a  ./abc/README.md
@@ -130,8 +130,8 @@ a6976d518b510c4165a3cf00487618f4458ac845f9802f49779cdd40a9d2b772  ./paper/README
 45ece07a9d26a1602c206a34eeb04c22b441f2b8793e3e01060de96d4d3b9c47  ./proceedings/assemble.py
 bba27406208ad25f3ff0c924ca5c73bc376b977c641c11d8ffdf5b4c9db66f8c  ./proceedings/build.py
 650bfb307968d4945be94d36c1ed4996c8158f86c5d5b6ad2db967fe7bddc17e  ./proceedings/conclusions.tex
-a80a4c41665e57ee3a676db975737a5ef977d068266320ada00a57c80aaa9131  ./proceedings/costas32_proceedings.pdf
-fe714b0544a1b9eadc5f4759c394237487b510ab4b988bedc4b5f5133cef00d5  ./proceedings/costas32_proceedings.tex
+c59aa1010cad4ac233e692f38cc91b265cb5d0c1ae4a0f5338d6b4e412c6c989  ./proceedings/costas32_proceedings.pdf
+081d746b9814f98d14f87d12eb05b64ffebdd4abccc60e56696862ba75b55ae9  ./proceedings/costas32_proceedings.tex
 f5ad99c8c263b6a61a3357a216737f909c21b1aa2af2ca8b510ebd3ac42ecd99  ./proceedings/fixrefs.py
 9fab95c1c534db9b8b6a4be061f96e69a4cdaa8cd319fb3eb5797a6a7599bec3  ./proceedings/front.json
 6819d166808893205767eded3a74eaba6aa036da2b0f7b2ab4db4f5253a35ba1  ./proceedings/frontmatter.tex

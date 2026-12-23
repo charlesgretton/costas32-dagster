@@ -1,22 +1,50 @@
-# Costas arrays of order 32 — investigation repository
+# Costas arrays of order 32 — virtual proceedings and code
 
 Orders 32 and 33 are the smallest for which the existence of a Costas array is
-unknown. This repository holds the complete software and data record of a
-systematic investigation: the consolidated report, every tool that produced a
+unknown. This repository is the complete record of a systematic investigation of
+order 32: a volume of ten self-contained papers, every tool that produced a
 result in it, the catalogues those tools consume, and the raw output of the long
 runs.
 
-Start with `report/costas32_report.pdf` (44 pages). Everything here is referenced
-from it.
+**Start with `proceedings/costas32_proceedings.pdf` (101 pages).** It supersedes
+the consolidated report (`report/costas32_report.pdf`, 54 pages) and the
+symmetric-campaign report (`symmetric/costas32_symmetric_report.pdf`, 37 pages),
+which are kept as the sources Papers 1–8 were assembled from.
 
-> The investigation does not resolve existence at order 32. It proves two
-> census-complete deletion-minor exclusions, classifies the generated
-> augmentation channel from order 30, reconstructs and independently verifies the
-> order-29 census, and introduces a sound telescoping-sum propagator that passes a
-> prospective complete-population benchmark with substantial marginal coverage at
-> low additional measured work. The remaining existence problem consists of arrays
-> outside the tested construction and deletion-minor channels, and no current
-> structural classification controls that residual class.
+> The investigation does not resolve existence at order 32. It excludes circular
+> arrays, transpose-symmetric arrays, arrays with an order-28 or order-29 Costas
+> deletion minor, and two-point augmentations of the generated order-30 cores.
+> Single periodicity remains open. The exclusion of two-point augmentations is
+> relative to the generated catalogue, because order 30 has never been
+> enumerated; the transpose-symmetric exclusion re-determines a result known
+> since 1993. Nothing here controls the arrays outside these classes, and
+> exhaustive enumeration of all order-32 permutations remains far out of reach.
+
+**About the name.** *Dagster* is the distributed SAT solver used for the hard
+regions of the transpose-symmetric SAT campaign (Paper 8; `sat/`,
+`symmetric/sym32_sat/`). It is one tool among several here, not the subject of
+the repository.
+
+## The ten papers
+
+| | result | standing | code and data |
+|---|---|---|---|
+| 1 | No known construction reaches order 32; no circular Costas array of order 32 exists. | Mostly from the literature; single periodicity open pending the Golomb–Taylor conjecture. | `algebraic/`, `literature/` |
+| 2 | No order-32 array is a two-point augmentation of the 664 generated algebraic order-30 cores; the closest miss, N32, has a complete genealogy. | Computational; relative to the generated order-30 catalogue. N32 was publicly documented by Rosić (19 Aug 2026); no priority is claimed. His DRAT-checked exclusion of Costas arrays within Hamming distance 12 of it is reported, not rechecked here. | `rung/`, `discovery/` |
+| 3 | No order-32 array contains an order-29 or an order-28 Costas deletion minor. | Computational; quantifies over complete published censuses. | `rung/`, `catalogues/` |
+| 4 | The order-29 census, reconstructed and independently verified. | Partly kernel-checked in Lean; completeness rests on the published enumeration. | `catalogues/`, `proofs/` |
+| 5 | A telescoping-sum propagation rule, proved sound. | Passes a frozen benchmark; slows exact search in practice. | `propagation/` |
+| 6 | A first-moment model forecasting about 1e-4 sporadic classes at order 32. | Conditional forecast; an equally good fit diverges. | `report/` |
+| 7 | At least 112 of the 240 diagonal second differences of any order-32 permutation are even. | Proved; does not bear on existence. | `dyadic/` |
+| 8 | No transpose-symmetric Costas array of order 32 exists. | **Known since 1993**, confirmed in 2009; determined independently here twice, by SAT and by exhaustive direct search. | `symmetric/`, `sat/` |
+| 9 | An exhaustive order-32 search would take about 1.5e6 core-years as first written, about 1.9e5 once engineered. | Measured, with validated estimators; the faster 2011 method would need an estimated 1e4 core-years. | `estimate/`, `ordering/`, `gpu_experiment/` |
+| 10 | Late dead prefixes are refuted by a pair-marginal linear relaxation; nothing tested refutes earlier prefixes more cheaply than search. | Sampled and independently replicated; caps any rule acting at the transition at about nine-fold at order 32. | `mining/`, `abc/`, `learnt/`, `algebra/` |
+
+Two cautions from the volume's preface apply throughout. Most results are
+computational: they rest on released, tested and in places independently
+re-implemented software, not on formal certification, except where a paper says
+so. And the novelty of strands other than Paper 8 has not been checked against
+the literature as thoroughly as Paper 8's was; read it with that in mind.
 
 ## Version
 
@@ -29,6 +57,11 @@ released archive should carry.
 make            # builds all C++ tools
 make selftest   # seven independent checks; all must pass before trusting anything
 ```
+
+The sections from here to "Catalogues" document the consolidated report
+(Papers 1–7) in detail. Papers 8–10 are documented in `symmetric/README.md`,
+`symmetric/campaign32/README.md`, `estimate/README.md`, `ordering/README.md`,
+`abc/README.md` and `discovery/README.md`.
 
 `make selftest` runs: the rung engine reproducing the published k=1 and k=2
 results; both coordinate screens recovering degree 1 for Welch and Golomb
@@ -182,7 +215,16 @@ implements the intended object. The two F3 bugs are the cautionary case — both
 were internally consistent and would have passed a naive certificate; a
 positive-arm test caught them, not a proof.
 
-## Transpose-symmetric order-32 campaign
+## Transpose-symmetric order 32 (Paper 8)
+
+**Result: no transpose-symmetric Costas array of order 32 exists.** This has been
+known since 1993 and was confirmed in 2009; the project learned that only after
+its own campaign. It is determined here independently, twice:
+
+| route | work | record |
+|---|---|---|
+| SAT (regional encoding, Kissat, Dagster) | about 490 times the direct search's cost | `symmetric/sym32_sat/` |
+| exhaustive direct search over involutions | 21,727 tasks, 135,486,910,196 nodes, **0 arrays**, 17.3 core-hours | `symmetric/campaign32/results_181675851/summary.json` |
 
 Fixed points of a transpose-symmetric Costas array form a Golomb ruler, so
 f <= 8 at order 32, and OGR(8)=34 > 31 gives f in {0,2,4,6}. Rotational and
@@ -191,8 +233,12 @@ case and an involution search is exhaustive for the symmetric question.
 
 Baselines (three independent implementations agree on entered nodes):
 n=16: 160,797 nodes / 40 arrays; n=20: 4,710,666 / 8; n=24: 142,822,399 / **0**.
-Growth ~5.5 per two orders projects ~1.4e11 nodes at order 32, about 1-2 core-days
-(corrected from an earlier ~6e14, which applied the ratio per order).
+The projection made from these before the run was about 1.4e11 nodes at order 32;
+the run entered 1.35e11.
+
+The structural programme below (M_LL, Z labels) predates the direct search and is
+now subsumed by it. It is kept because its certificates are explicit and do not
+rest on a terminal zero count.
 
 **Corollary: no transpose-symmetric order-32 Costas array has M_LL = 0.**
 f=0 and f=6 die structurally; f=2 by centre-fibre classification with two
@@ -225,28 +271,42 @@ Anything under a `scratch/` directory is provenance and is the basis of nothing.
 
 | area | state |
 |---|---|
-| augmentation ladder k=1..4 | census-complete; no order-29 or order-28 deletion minor |
-| order-29 Lean certificate | 23/23 seeds kernel-checked; orbit modules need >4 GB |
-| GPU experiment | pre-hardware validation complete; 6-cell matrix ready |
-| transpose-symmetric: M_LL = 0 | **closed entirely** |
-| transpose-symmetric: Z = 1 | **all 7 labels closed**; hence every remaining symmetric candidate needs Z >= 2 |
-| unrestricted order 32 | open, untouched by the above |
+| existence at order 32 | **open** |
+| augmentation ladder k=1..4 | complete; no order-29 or order-28 deletion minor (k=2 is catalogue-relative) |
+| order-29 Lean certificate | 23/23 seeds kernel-checked; orbit modules need >4 GB; aggregate build not completed |
+| transpose-symmetric order 32 | **closed**: none exists (known since 1993; re-determined by SAT and by direct search) |
+| cost of unrestricted search | measured: about 1.9e5 core-years engineered; not recommended |
+| short obstructions (Paper 10) | no tested propagation, relaxation, split or classification changes the feasibility class |
+| discovery by local repair around N32 | closed: golf-course landscape, no gradient |
+| GPU experiment | pre-hardware validation complete; 6-cell matrix ready, not run |
 
 ## Layout
 
 ```
-report/         the consolidated report, LaTeX source and PDF
+proceedings/    the ten-paper volume: PDF, assembled LaTeX, build scripts
+report/         the consolidated report (source of Papers 1-7)
+paper/          an unfinished short submission draft (see its README)
+literature/     2022-2026 literature review and verified references
 catalogues/     verified Costas array catalogues
 solver/         exact depth-first search
-rung/           augmentation ladder: engine, fail-closed merger, raw results
-propagation/    RA closure, L3, the T_m propagator, benchmark generator, regression
+rung/           augmentation ladder: engine, fail-closed merger, raw results   (Papers 2, 3)
+propagation/    RA closure, L3, the T_m propagator, benchmark, regression      (Paper 5)
 screening/      polynomial coordinate classification
-algebraic/      finite-field construction families
-dyadic/         2-adic defect filtration
-symmetric/      transpose-symmetric search, f=2 branch closure, certificates
-proofs/         proof inventory, Lean status tracker, statement drafts
+algebraic/      finite-field construction families                             (Paper 1)
+dyadic/         2-adic defect filtration                                       (Paper 7)
 structure/      matroid and distinct-difference-configuration tests
-sat/            CNF/DAG generation for distributed SAT
+symmetric/      transpose-symmetric work: SAT campaign, direct search, z1 cells (Paper 8)
+sat/            CNF/DAG generation for distributed SAT (Dagster)               (Paper 8)
+estimate/       tree-size estimators, cluster probe and its results            (Paper 9)
+ordering/       bit-parallel and symmetry-pruned searches, column orders       (Paper 9)
+gpu_experiment/ GPU feasibility experiment: validated, not run on hardware     (Paper 9)
+mining/         obstruction mining, LP-2 relaxation, controls, independent replications (Paper 10)
+abc/            A/B/C wall-time test of binary displacement arc consistency    (Paper 10)
+learnt/         learnt-clause reuse pilot                                      (Paper 10)
+algebra/        moment cuts                                                    (Paper 10)
+discovery/      landscape around the near miss N32                             (Paper 2)
+proofs/         proof inventory, Lean sources, status tracker
+tools/          registry, compile and manifest checks used by the release gate
 ```
 
 ## Catalogues
@@ -333,26 +393,32 @@ configuration re-scores from scratch.
 
 **Not resolved.** Existence at order 32 is open.
 
-**Live work, in order.**
+**What would move the question, in order.**
 
-1. *Publication.* The census-complete rungs, the order-29 reconstruction, the F3
-   result with its soundness lemma, and the coordinate classification are
-   coherent and finished.
-2. *F3'.* Integrate L3+T_m into the depth-first solver and measure full-search
-   **tree reduction** at orders with complete ground truth. Detection coverage on
-   static prefixes is not runtime improvement in a search.
-3. *Order-30 enumeration.* Now a hypothesis test, not data collection: the
-   extinction model predicts only W1(31) and G2(32) derivatives and zero sporadic
-   classes. One sporadic array there refutes the model and reopens 32. Roughly
-   550 modern core-years at the measured 5.24x growth ratio — a cloud or
-   volunteer-computing problem, not a mathematical one. The acceptance test is
-   non-negotiable and cheap: reproduce orders 27, 28 and 29 exactly first.
-4. *The asymptotic theorem.* A proof that f(n) = log n! - log C(n) satisfies
+1. *Order-30 enumeration.* The one feasible advance of the enumeration frontier,
+   and a hypothesis test rather than data collection: the extinction model
+   (Paper 6) predicts only W1(31) and G2(32) derivatives and zero sporadic
+   classes. One sporadic array there refutes the model and reopens 32. The cost
+   depends on the method, and the two figures should not be confused. Scaled from
+   the 2011 order-29 enumeration at the measured 5.24x growth ratio it is roughly
+   550 modern core-years. With the straightforward search in this repository
+   (`estimate/`: order-30 tree 7.10e18 nodes) it is several thousand core-years
+   even after the engineering of Paper 9, because the 2011 method was at least 36
+   times more efficient than that search. The acceptance test is non-negotiable
+   and cheap: reproduce orders 27, 28 and 29 exactly first.
+2. *The asymptotic theorem.* A proof that f(n) = log n! - log C(n) satisfies
    f(n) - log(n!/8) -> +infinity, with f(n) >= c n^2 or f(n) >= (1+eps) n log n
    as sufficient forms. Monotonicity and convexity are informative intermediates
    but neither implies extinction. This is the missing ingredient in every
-   probabilistic statement in the extinction-model section, and unlike the existence question it is
+   probabilistic statement in Paper 6, and unlike the existence question it is
    uniform in n.
+3. *Certification.* Replay of Rosić's DRAT proof package for the Hamming
+   neighbourhood of N32; the Lean aggregate build for the order-29 census; Farkas certificates
+   for the LP-2 refutations of Paper 10.
+
+An unrestricted order-32 campaign is **not** recommended (Paper 9): about 1.9e5
+core-years with the engineered search, and nothing in Paper 10 reduces it by more
+than a small constant factor.
 
 **A caution carried through the report.** A successful non-existence argument
 must distinguish order 32 from 31 and 36, where arrays exist. That is a research
