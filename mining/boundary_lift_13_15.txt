@@ -1,0 +1,7 @@
+catalogues: order 12: 7,852, order 13: 12,828, order 14: 17,252, order 15: 19,612
+order 13: arrays with a dot at (0,0): 509; corner-admissible order-12 arrays: 509  -> bijection count holds
+   8,676 corner triples; infeasible 384 (4.4%); lifted prediction agrees on 8,676/8,676 (100% precision and coverage); explained by plain lower-order infeasibility alone: 0/384
+order 14: arrays with a dot at (0,0): 734; corner-admissible order-13 arrays: 734  -> bijection count holds
+   12,132 corner triples; infeasible 301 (2.5%); lifted prediction agrees on 12,132/12,132 (100% precision and coverage); explained by plain lower-order infeasibility alone: 0/301
+order 15: arrays with a dot at (0,0): 616; corner-admissible order-14 arrays: 616  -> bijection count holds
+   16,513 corner triples; infeasible 914 (5.5%); lifted prediction agrees on 16,513/16,513 (100% precision and coverage); explained by plain lower-order infeasibility alone: 0/914

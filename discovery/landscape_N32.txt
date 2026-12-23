@@ -1,0 +1,13 @@
+seed N32: delta_m = 2
+   collision pair (0,1): displacement (1,-1)
+   collision pair (0,17): displacement (17,-5)
+   collision pair (1,18): displacement (17,-5)
+   collision pair (17,18): displacement (1,-1)
+kernel K0 has 4 dots
+one swap                          496 states   min delta_m 6   states with delta_m 0/1/2: 0 / 0 / 0
+two swaps                      122760 states   min delta_m 6   states with delta_m 0/1/2: 0 / 0 / 0
+three-cycles                     9920 states   min delta_m 6   states with delta_m 0/1/2: 0 / 0 / 0
+block reversals                   496 states   min delta_m 2   states with delta_m 0/1/2: 0 / 0 / 1
+block relocations               10912 states   min delta_m 6   states with delta_m 0/1/2: 0 / 0 / 0
+kernel K0 rearrangements           24 states   min delta_m 2   states with delta_m 0/1/2: 0 / 0 / 1
+K0 plus one dot                  3360 states   min delta_m 2   states with delta_m 0/1/2: 0 / 0 / 28

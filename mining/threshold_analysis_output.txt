@@ -1,0 +1,30 @@
+2447 prefixes: 1960 dead, 487 completable; completable cut by LP-2: 0; by LP-1: 0; LP-0 detections among dead: 0
+
+  n   k    k/n  dead   LP-1  LP-2 raw  LP-2 uniform  LP-2 node-wt  95% upper miss (if 100%)
+ 12   5  0.417   150     0%        0%            0%            0%                          
+ 12   6  0.500   150     5%       28%           25%           14%                          
+ 12   7  0.583   150    53%      100%          100%          100%                      2.0%
+ 12   8  0.667   150    94%      100%          100%          100%                      2.0%
+ 13   6  0.462   120     1%        3%            2%            1%                          
+ 13   7  0.538   120    14%       74%           72%           60%                          
+ 13   8  0.615   120    75%      100%          100%          100%                      2.5%
+ 13   9  0.692   120   100%      100%          100%          100%                      2.5%
+ 14   7  0.500   100     2%       15%           14%            6%                          
+ 14   8  0.571   100    41%       98%           99%           96%                          
+ 14   9  0.643   100    93%      100%          100%          100%                      3.0%
+ 14  10  0.714   160    99%      100%          100%          100%                      1.9%
+ 15   8  0.533    60     8%       63%           68%           44%                          
+ 15   9  0.600    60    57%      100%          100%          100%                      5.0%
+ 15  10  0.667    60    98%      100%          100%          100%                      5.0%
+ 15  11  0.733    60   100%      100%          100%          100%                      5.0%
+ 16   8  0.500    60     2%       13%           11%            5%                          
+ 16   9  0.562    60    30%       93%           94%           83%                          
+ 16  10  0.625    60    83%      100%          100%          100%                      5.0%
+
+logistic fits of P(LP-2 infeasible | dead):
+   n=12: alpha50 = 0.503, alpha90 = 0.512   (in remaining columns: 6.0 and 5.9)
+   n=13: alpha50 = 0.520, alpha90 = 0.557   (in remaining columns: 6.2 and 5.8)
+   n=14: alpha50 = 0.522, alpha90 = 0.550   (in remaining columns: 6.7 and 6.3)
+   n=15: alpha50 = 0.532, alpha90 = 0.539   (in remaining columns: 7.0 and 6.9)
+   n=16: alpha50 = 0.526, alpha90 = 0.556   (in remaining columns: 7.6 and 7.1)
+pooled: fraction model alpha50 = 0.521, alpha90 = 0.553;  negative log-likelihood: fraction model 314.0, remaining-columns model 605.8  (lower is better)

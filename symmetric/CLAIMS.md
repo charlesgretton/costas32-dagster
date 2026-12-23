@@ -3,6 +3,12 @@
 Every row names the exact artefact that establishes it. Anything in `scratch/`
 is provenance only and is the basis of nothing.
 
+> **Superseded as a frontier, kept as a record.** This registry covers the structural programme (M_LL and Z
+> labels), which reached "every remaining candidate has Z >= 2". The order-32 transpose-symmetric case has
+> since been closed outright by an exhaustive direct search and by SAT: see claims P8-1 to P8-3 in
+> `../proofs/PROCEEDINGS_CLAIMS.md`. The result itself has been known since 1993. Measurement M2 below
+> projected about 1.4e11 nodes; the completed search entered 135,486,910,196.
+
 Evidence classes:
 - **D** deductive — a proof, checkable by reading
 - **F** finite computation — exhaustive search with a fail-closed terminal status

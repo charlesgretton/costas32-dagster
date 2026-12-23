@@ -1,0 +1,4 @@
+order 32: 20000 random permutations (0 Costas); non-Costas permutations satisfying EVERY lag-moment inequality: 19180/20000 (95.9%)
+   lags at which the others were cut: {1: 55, 2: 42, 3: 21, 4: 19, 5: 12, 6: 6, 7: 3, 8: 4}
+   N32 (defect 2): satisfies all lag-moment inequalities: True
+   Paper 7 witness h* (defect 55): satisfies all lag-moment inequalities: True

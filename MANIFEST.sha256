@@ -1,6 +1,6 @@
 # costas32 manifest
 # version: costas32-2.0  (proceedings 101pp, ten papers; report 54pp; symmetric report rev 16; order-32 transpose-symmetric direct search complete)
-# generated: 2026-12-23T02:26:15Z
+# generated: 2026-12-23T02:28:31Z
 # compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 # python:   Python 3.13.18
 # platform: Linux 6.18.44-fc-v5705 x86_64
@@ -12,15 +12,16 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSES/Apache-2.0.txt
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  ./LICENSES/CC-BY-4.0.txt
 b89714e6ec3d12d19b13b9fb391b66c265941a8bc723870a6fe49ccbbc51a29f  ./LICENSING.md
-720827f738d4a44a052d635a16fca4992b913bc4b0ffed05d0b7075b4447ed25  ./Makefile
+11581f14dcbb5268918510ab2de4c87d2e2e6c08867e047301934db0b2d37e41  ./Makefile
 63fd04ea5b13932a2df980633953cb2e2bf326baea9d1f1fe9ba9d8fe89b13ca  ./NOTICE
-b05624221807158b93bd44bcdc4cc2b5670a11bf26aa47b567227d4a53be1aac  ./README.md
+7e2b216f53aca48dd7730b7b08d1387e1038277f1a340181dad990e55d98181c  ./README.md
 4c1727be6cf3da316cbf43dfbdd407a2a1402e1f7f27838e41e61c2e265ee80d  ./REUSE.toml
 4c01b03f677ff73ffe8cd02a650fe2b75b8126cda3395a4ebfd3b6442c4af8f6  ./VERSION
 66a783c101ce120343dabf5b28523070c8b6a539692fd885b2dc1c3a2383576a  ./abc/README.md
 51cb3bf1eea6074c8cbfde066d45b21812a8ecae9746f1becbca4265608b4c99  ./abc/VALIDATION.txt
 9bccf63d90bbb568980b45c92683aba41a4351bb08326835d972ae9cc0afb4a6  ./abc/abc.c
 a52ea08fb97f41619c1031459338a43d729e34a208fd1743224d5f70d5037e44  ./algebra/moment_cuts.py
+c3aa7d3543e867d34bd037e8ca60c6de4e92fff24581d08b0266f7209c814303  ./algebra/moment_cuts_n32.txt
 ddd2b27748998cf8788a0130b25440acd4c1a619b518bf1e52c6c3bcddc39ab5  ./algebraic/gf32_expanded.cpp
 638ffda5db9b08ba1aeed594b4bd6e99d2572832cbae8518fe5866c88c241672  ./catalogues/cat11.txt
 dfd0283890df4bfb0898fa6d9bff6d28739e49bdf6cec86a2fce1ede783ce58a  ./catalogues/cat12.txt
@@ -30,8 +31,9 @@ e5764872de5e5385ef4d8301aa91a914ffd75418ca7418df26874920659c147e  ./catalogues/c
 dc70402cedc8d912da5691a23b5911cdc84065259a5b2bc6c80c17565daac6aa  ./catalogues/cat29_census.txt
 66c2c2ad17674ccc6eb4864a1a7d236ae0f81c9295f1310227ebfc47cbba9fb7  ./catalogues/cat29_ec_representatives.txt
 bd74607bde8341d05782a832b78b13cddf038bd49b719e1dfad6527a2517af42  ./catalogues/missing_orbit_representative.txt
-9853a995e572b854f942b6400933caa8e44376f12f3083d303b6987196620d4a  ./discovery/README.md
+9c417e9aa7a9197ee69f62ffd1a973939f96d2efcfd30c0edf2f97ecfabae476  ./discovery/README.md
 1db4222c8d7d5ed64676ebbf497af2bc39d09abb7b62580aba5cf7161758ad40  ./discovery/landscape.c
+62f296383a8c99f02645de30bed0e3fea7b7c73e09fc6aa7fd8cf74b2d101caa  ./discovery/landscape_N32.txt
 258b42563ae408e0ca00dd1635579964e1df44f5a29ccd57567a833d87a17d00  ./discovery/landscape_n.c
 410e497749959f78badee2d50a08f44dd17d96f01ddfc0fb1b4258534e9ce44d  ./dyadic/anneal.cpp
 a81019d119a5cbfebe8dc341cee4c46b4fa27a607021345ed2fbf73c8b4adf93  ./dyadic/anneal2.cpp
@@ -75,6 +77,7 @@ af4003ed06795d6ee4f41ab8e0dd6e9062cf503e1c8979f43067e7fe7dffddcf  ./learnt/pilot
 3cc34620e416ffee88dfc2c60d9ee07655e179c87802b6f8cb83407db2e9898a  ./literature/costas_references_2022_2026.bib
 1e83a048cd85b27addb25013cd1c3f9bae5a730dbcfbc976d34fb6b296fb4148  ./literature/literature_search_2022_2026.md
 5e66abc5c1d0a022347294c40b67bde5255b0a5a8e7d412073c528948426c1a2  ./mining/boundary_lift.py
+d0c9985d8d32a55a49f232bdfbaeafe0aa8b8fdf8525dd589cf0f49755acea18  ./mining/boundary_lift_13_15.txt
 d8491e6d78c1dc9e0ad044907116dcfa41be70b2d4657b0bc1ccc890ab81c32c  ./mining/controls.py
 adad621dc8a87b6624ceb8534b1d206748f51e6e2acef203d26effc0f0447088  ./mining/cores_n12_d5_s1.json
 5f1e730d15dcd4624fd0035c5c6e1d3bb4879b69692961b9ba1a11c8021f903f  ./mining/costas_bins.py
@@ -111,10 +114,12 @@ de7d6604d21bfd4f6c7ecb2212fd6ac0fb14d8fc0b3f8d20ad0ea744b81fff10  ./mining/thr.j
 947d3925ec92286695ce40bc4cf8c0ad6882a7579d956c614ad56bc6dc359cf2  ./mining/thr_bg.log
 bb4bf2f19455deb906cae7e9dbbd2715c13413c17fa7316493dcbdd01db1bb93  ./mining/threshold.py
 c0d292f07fde405d708ffde27051f6a1a6456cd7b0ccd702cf970ff3aa78d1f3  ./mining/threshold_analysis.py
+5e037dee8a4da4c1b6148a507f7b8363d9e7c1406f1b6b1c1a6d21d4f8d4a06d  ./mining/threshold_analysis_output.txt
 238225d84375b363972d3b097fea2feabf58110ad81f34373809ee9e28fe0d1c  ./mining/triple_features.py
 785b6fa15b9690963c6932b2fd88cb110c94ba62eac87462e0c55e53f11549b4  ./mining/triples.py
 2ebbd8e8358969d0ba65b7b30043d545b62e09269d5762ebd7760f45c7b69a36  ./ordering/README.md
 7986957913c378ad20587a6cf538a39158def3f9b2a6ca3e045091c368698871  ./ordering/binac.c
+93329c9c8330e6e027aa78b30e61a18a809c94e7bbd6d5452a4929909681a15c  ./ordering/binac_10_15.txt
 05ade9f68784f4cb0a92d4915349c48848a3075d96c150072fa4d4b98c2d3ae0  ./ordering/binac_depth.c
 e133450d72365d823bd106e8cbf71f4034d4b8d538674254cb1c2a4ae6e5e37b  ./ordering/fast.c
 34835cf55bb9f132c26c4170ad17e0bd1e16b55b63692a25db128d01a87f0695  ./ordering/fast_halflag.c
@@ -150,7 +155,8 @@ e1b944174c95eb665d7b90b2fc0c8919ff9a02de75f750da3049ed096204e5d3  ./proceedings/
 cfcc36d610fca925559285e5db4cd318b6f71bd0a4a5457c6ee31a6146616ad1  ./proceedings/revise.py
 e76af6be2a6b9f461e6c7b29660a6af888b36dedca90729a652d590a34a5555c  ./proceedings/shared_notation.tex
 cfac885a3ca5186c6a5b015146f5a0d6ef0eb8392e9167c8280178a314618adf  ./proofs/INVENTORY.md
-e1f181463caae90a130d5c8bf39e985dcdd02410982b3c1e6e5a9c84fc29842c  ./proofs/STATUS.json
+afca259bceb20f4d1a8d0ba8453b8073edf918de6e738c58001f01b08effd84b  ./proofs/PROCEEDINGS_CLAIMS.md
+717d2c1036e62291c768127858b9c85b9234b28034cec64ee4f1f3abd2d182f9  ./proofs/STATUS.json
 bd44207ffde712c35870d847b7810637bae0984cbbc37d4f4daf5e00b8427892  ./proofs/lean/Costas32/CompletionModel.lean
 426026c1b117e86a6c67bccfd33b67e2e80b5be7ceb82dddf4767a141b0074b2  ./proofs/lean/Costas32/ConcreteTm.lean
 12034ab47d9a47832d7d8d51456d38a9cc5e4b0e9de2f6047ef9709c9035a49d  ./proofs/lean/Costas32/Core.lean
@@ -205,7 +211,7 @@ def80adcd64fbbe1ff1bb9788c55e35bbaafd9708bc65d843241205904b37610  ./screening/co
 85c80ebbbadac77f675f0090f78197ca09208621486a06a2e12782ca873d34ec  ./solver/costas_dump.cpp
 172580e4084527ce2849bc2b3a078a150913aaf79bcfc5b00ed3c383b266c777  ./solver/costas_fast.cpp
 dcaeef0e9e489676f77c00cdc0b93e5d765e3b9fda48b61095760fe8ba86c23e  ./structure/matroid_test.py
-ef51c179702f4f23ea079a8b7183ed48f23b919b9b282ccdf13affdefa2b6674  ./symmetric/CLAIMS.md
+ec889ed596ec0fb9f793e6ed8b21538081fbd08b2c7b1990c0aa1c368ca9ffb5  ./symmetric/CLAIMS.md
 a774900a36eb0cdf4b1f29b2ebfc45e2151aeb7397987d6d53c17ddb19ca0fbf  ./symmetric/README.md
 ad0f1fc8666fe13a53ac203db120738e316a2673bd558de0893449c6960fed47  ./symmetric/campaign32/README.md
 9fc75a41202bf610ab48aaf0997688a41d2c182014cb33098e8638dfe279443d  ./symmetric/campaign32/inv32.cpp
@@ -294,6 +300,9 @@ e3f1ba229da5623350b3366bf55649faac332f0db92791ac98131b928c04385e  ./symmetric/sy
 88111a240fa7fb64e178f7a6e4d0d900a5481264ef1713e45f743cf3f89358f6  ./symmetric/sym32_sat/hpc/submit_class.sh
 2cfc229368681dfb0d0a7de9499d90c8c435d0187b4c4997fefee5272bb7c722  ./symmetric/sym32_sat/hpc/submit_f2.sh
 f4f5fd28011798524bd68905b308c4f591100c2a4d1b3c245d0bbde07cd19d36  ./symmetric/sym32_sat/hpc/tail_extend.pbs
+1407ca01d8b77299f51c2fdab7e04c64d72aed58d5c3a3ee82f676cdd2d27310  ./symmetric/sym32_sat/ledgers/README.md
+2f5eca221028e81c8bdee49dade83e3ec3c8134fd8950fe6fa3396c3f6cd6fba  ./symmetric/sym32_sat/ledgers/f2_campaign_all.csv
+e46c9914059fc043c3ad5aa2ad9b6da141a7b2e4f358fdd06489120271c41aa6  ./symmetric/sym32_sat/ledgers/sample_inventory.csv
 2071354c47922d1c5552455bc53723d345e6fdbec990cca52dde726e6b03bb43  ./symmetric/sym32_sat/pilot_driver.py
 83b10369ada4a30a51a0fc249e673b9afdd000d904292ba4cae19e849abed7b0  ./symmetric/sym32_sat/project.py
 5710dac9d83e5b277374b5683d28974e274450fef037b789737f4d110f5dd552  ./symmetric/sym32_sat/regions.csv
@@ -387,8 +396,9 @@ c9655ed6d8113efac72de1a8ed2d977e9ad16858a4a1a4019b8b5cb97f773a02  ./symmetric/z2
 d1f2748f5c9f59324053bacefa13fdbca57d89274b963ffb1e6ad361a726dd62  ./symmetric/z2/sat/z2_typeX.py
 784872016b4b68cb96b3da052427f1fc420a68365e589e911575a2ec827a4439  ./tools/check_compile.py
 2954815a43c2ef32f66869279055cfc07543e73487899b91ed98c39bc9394ffd  ./tools/check_manifest_coverage.py
-cc9adbcb136d4ec395d89184c76ca99ccf1512401fa9ae55754d5030f64d52d0  ./tools/check_status.py
+99959453120bbb29a8863e64b1f0c0034a9011d76c85fac01e0e95ad93c13237  ./tools/check_status.py
+cb48a01d9ba00136582371ada62693feb851c5c76a62f8660a952f81af685c08  ./tools/gen_proceedings_claims.py
 6af2aba70b937c611764089ee0d00fe3a199bac393866beae5f6f0df9f3c5cd5  ./tools/make_manifest.sh
 e7c37687a873d2fce232c8e175b281cad6197e5cdc5a09bd82995920e5b03f2e  ./tools/manifest_files.py
-ef597371d9df43af78c7c34db21744935320e00ddd7c0bad31f3592073ac60f0  ./tools/selftest_papers9_10.sh
-d04234bcc8606f54bf041a47979fbf8b4d10e9689b38d44c2cdcff0072abb563  ./tools/test_gates.sh
+103b316d4ac266009f9f23c5c24c3e5e67c891963353c024cfaaacadd020fac4  ./tools/selftest_papers9_10.sh
+16231d1572332c28787f446fc7bf18d81cfec52cd01185fac7638b7ddac76bf8  ./tools/test_gates.sh
