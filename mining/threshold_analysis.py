@@ -1,7 +1,7 @@
 import json, math, numpy as np
 from collections import defaultdict
 from scipy.optimize import minimize
-R=[json.loads(l) for l in open('thr.jsonl')]
+R=[json.loads(l) for l in open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'thr.jsonl'))]
 dead=[r for r in R if r['dead']]; alive=[r for r in R if not r['dead']]
 print(f"{len(R)} prefixes: {len(dead)} dead, {len(alive)} completable; completable cut by LP-2: {sum(r['LP2'] for r in alive)}; by LP-1: {sum(r['LP1'] for r in alive)}; LP-0 detections among dead: {sum(r['LP0'] for r in dead)}")
 cells=defaultdict(list)

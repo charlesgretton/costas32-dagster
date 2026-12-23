@@ -52,7 +52,7 @@ if nmd>=0 and nmd!=len(d['withdrawn']):
     bad.append(f"withdrawn: CLAIMS.md has {nmd}, STATUS.json has {len(d['withdrawn'])}")
 # documentation drift: backtick-delimited paths must resolve, either
 # repo-relative or relative to the markdown file's own directory
-DOCS=["README.md","symmetric/README.md","symmetric/CLAIMS.md",
+DOCS=["README.md","proofs/PROCEEDINGS_CLAIMS.md","symmetric/sym32_sat/ledgers/README.md","symmetric/README.md","symmetric/CLAIMS.md",
       "symmetric/scratch/README.md","symmetric/z1/retired/README.md",
       "symmetric/z1/closed_cells/HISTORICAL_NOTE.md"]
 checked=0
@@ -77,8 +77,35 @@ for md in DOCS:
         if os.path.exists(os.path.join(R,ref)) or os.path.exists(os.path.join(base,ref)): checked+=1
         else: bad.append(f"{md}: directory reference does not resolve: {ref}")
 
+# proceedings claims (Papers 2, 8-10): basis must resolve and hash-match; summary derived; markdown current
+pc=d.get('proceedings_claims',[])
+if pc:
+    sp=s.get('proceedings_claims',{})
+    if sp.get('total')!=len(pc) or sp.get('by_evidence')!=dict(collections.Counter(c['evidence'] for c in pc)) \
+       or sp.get('by_recorded')!=dict(collections.Counter(c['recorded'] for c in pc)):
+        bad.append("proceedings_claims summary not derived from list")
+    pid=[c['id'] for c in pc]
+    if len(set(pid))!=len(pid) or set(pid)&set(ids): bad.append("duplicate ids in proceedings_claims")
+    for c in pc:
+        if c['evidence'] not in ('D','F','F+','M','S'): bad.append(f"{c['id']}: unknown evidence class")
+        if c['recorded'] not in ('yes','rerun','summary','ledger','partial','no'): bad.append(f"{c['id']}: unknown recorded state")
+        if c['recorded']=='no' and 'GAP' not in c.get('note',''): bad.append(f"{c['id']}: unrecorded output must be flagged as a GAP in its note")
+        if c['evidence']=='F+' and len(c.get('implementations',[]))<2: bad.append(f"{c['id']}: labelled F+ with fewer than two implementation records")
+        if not c.get('basis'): bad.append(f"{c['id']}: no basis")
+        for e in c.get('basis',[]):
+            p=os.path.join(R,e['path'])
+            if not os.path.exists(p): bad.append(f"{c['id']}: missing basis {e['path']}"); continue
+            if 'sha256_16' in e and hashlib.sha256(open(p,'rb').read()).hexdigest()[:16]!=e['sha256_16']:
+                bad.append(f"{c['id']}: {e['path']} hash drift")
+    gaps={i for g in d['known_gaps'] for i in g.get('applies_to',[])}
+    for c in pc:
+        if 'GAP' in c.get('note','') and c['id'] not in gaps: bad.append(f"{c['id']}: GAP in note but not listed in known_gaps")
+    import subprocess
+    if subprocess.run([sys.executable,os.path.join(R,'tools','gen_proceedings_claims.py'),'--check'],capture_output=True).returncode:
+        bad.append("proofs/PROCEEDINGS_CLAIMS.md is stale: run tools/gen_proceedings_claims.py")
 if bad:
     print("STATUS CHECK FAIL"); [print("  -",b) for b in bad]; sys.exit(1)
 print(f"STATUS CHECK PASS: {len(rep)} report claims {dict(t1)}, "
       f"{len(sym)} symmetric {dict(t2)}, {len(d['withdrawn'])} withdrawn, "
-      f"{len(d['known_gaps'])} known gaps, {checked} doc paths resolved")
+      f"{len(d['known_gaps'])} known gaps, {checked} doc paths resolved; "
+      f"{len(pc)} proceedings claims {dict(collections.Counter(c['recorded'] for c in pc))}")

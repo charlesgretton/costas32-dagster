@@ -63,6 +63,7 @@ proof-status:
 print('report claims  :',s['report_claims']['total'],s['report_claims']['by_tier']);\
 print('symmetric      :',s['symmetric_claims']['total'],s['symmetric_claims']['by_evidence']);\
 print('registry total :',s['registry_objects_total']);\
+print('proceedings    :',s['proceedings_claims']['total'],s['proceedings_claims']['by_evidence'],'recorded:',s['proceedings_claims']['by_recorded']);\
 print('withdrawn      :',len(d['withdrawn']));\
 print('known gaps     :',len(d['known_gaps']))"
 
