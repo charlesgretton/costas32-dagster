@@ -32,6 +32,9 @@ The first release organised around the virtual proceedings.
 - Paper 7 gains a section: the residue hierarchy collapses to its finest level (theorem), a second order-32
   witness satisfies the caps in both orientations, the toroidal count conditions follow from them, the wrap
   bits are identified as the missing information, and admissible windows are tabulated and retired.
+- New directory `fractional/`: an exhaustive table, at orders 4 to 10, of prefixes with no integral
+  completion whose pair-marginal relaxation is feasible, and the smallest such prefix (order 6) with an
+  exact rational certificate and verifier. Work in progress, not yet part of the proceedings.
 - `costas_rung` refuses an empty or unparsable catalogue; `rung/wp_p5.cpp` is marked superseded.
 
 ## costas32-1.3

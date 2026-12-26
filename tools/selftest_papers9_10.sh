@@ -90,6 +90,9 @@ python3 "$R/tools/check_order30.py" "$R/rung/costas_rung"
 echo "== order-32 residue-cap witnesses (Paper 7), from first principles"
 python3 "$R/tools/verify_residue_witness.py"
 
+echo "== smallest integral/fractional separation, exact"
+python3 "$R/tools/verify_fractional_certificate.py"
+
 echo "== near-miss data file, from first principles"
 python3 "$R/tools/verify_near_miss.py" | tail -3
 

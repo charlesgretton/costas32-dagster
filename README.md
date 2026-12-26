@@ -341,6 +341,7 @@ abc/            A/B/C wall-time test of binary displacement arc consistency    (
 learnt/         learnt-clause reuse pilot                                      (Paper 10)
 algebra/        moment cuts                                                    (Paper 10)
 discovery/      landscape around the near miss N32                             (Paper 2)
+fractional/     integral versus fractional completion of prefixes; work in progress, not yet a paper
 proofs/         proof inventory, Lean sources, status tracker
 tools/          registry, compile and manifest checks used by the release gate
 ```

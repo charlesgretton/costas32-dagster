@@ -11,6 +11,7 @@
 | `verify_near_miss.py` | the self-test above | checks `catalogues/near_miss_order32.json` from first principles |
 | `check_order30.py` | the self-test above | the generated order-30 catalogue, its identity with the reported census, and the two-point sweep over it |
 | `verify_residue_witness.py` | the self-test above | standalone check of the order-32 residue-cap witnesses of Paper 7 |
+| `verify_fractional_certificate.py` | the self-test above | exact check that a prefix has no Costas completion while its pair-marginal relaxation is feasible |
 | `verify_repack.py` | `make verify-repack` | the repacked archives of `mining/independent/` equal the originals member by member, less Python caches |
 | `make_manifest.sh` | `make manifest` | builds the manifest in a temporary file and renames it into place only if every step succeeded |
 | `test_gates.sh` | `make test-gates` | makes each gate fail and requires it to fail closed |

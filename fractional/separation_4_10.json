@@ -1,0 +1,504 @@
+{
+ "definition": "prefix = collision-free placement of columns 0..k-1; E = integral completion exists; L2 = pair-marginal relaxation feasible",
+ "orders": {
+  "4": {
+   "costas_arrays": 12,
+   "by_depth": [
+    {
+     "depth": 1,
+     "prefixes": 4,
+     "completable": 4,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 2,
+     "prefixes": 12,
+     "completable": 12,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 3,
+     "prefixes": 20,
+     "completable": 12,
+     "dead": 8,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 8
+    },
+    {
+     "depth": 4,
+     "prefixes": 12,
+     "completable": 12,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    }
+   ]
+  },
+  "5": {
+   "costas_arrays": 40,
+   "by_depth": [
+    {
+     "depth": 1,
+     "prefixes": 5,
+     "completable": 5,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 2,
+     "prefixes": 20,
+     "completable": 18,
+     "dead": 2,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 2
+    },
+    {
+     "depth": 3,
+     "prefixes": 52,
+     "completable": 38,
+     "dead": 14,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 10
+    },
+    {
+     "depth": 4,
+     "prefixes": 72,
+     "completable": 40,
+     "dead": 32,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 12
+    },
+    {
+     "depth": 5,
+     "prefixes": 40,
+     "completable": 40,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    }
+   ]
+  },
+  "6": {
+   "costas_arrays": 116,
+   "by_depth": [
+    {
+     "depth": 1,
+     "prefixes": 6,
+     "completable": 6,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 2,
+     "prefixes": 30,
+     "completable": 28,
+     "dead": 2,
+     "dead_and_L2_feasible": 2,
+     "lps_solved": 2
+    },
+    {
+     "depth": 3,
+     "prefixes": 108,
+     "completable": 80,
+     "dead": 28,
+     "dead_and_L2_feasible": 4,
+     "lps_solved": 28
+    },
+    {
+     "depth": 4,
+     "prefixes": 244,
+     "completable": 112,
+     "dead": 132,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 86
+    },
+    {
+     "depth": 5,
+     "prefixes": 280,
+     "completable": 116,
+     "dead": 164,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 28
+    },
+    {
+     "depth": 6,
+     "prefixes": 116,
+     "completable": 116,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    }
+   ]
+  },
+  "7": {
+   "costas_arrays": 200,
+   "by_depth": [
+    {
+     "depth": 1,
+     "prefixes": 7,
+     "completable": 7,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 2,
+     "prefixes": 42,
+     "completable": 42,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 3,
+     "prefixes": 192,
+     "completable": 116,
+     "dead": 76,
+     "dead_and_L2_feasible": 72,
+     "lps_solved": 76
+    },
+    {
+     "depth": 4,
+     "prefixes": 612,
+     "completable": 170,
+     "dead": 442,
+     "dead_and_L2_feasible": 12,
+     "lps_solved": 432
+    },
+    {
+     "depth": 5,
+     "prefixes": 1172,
+     "completable": 190,
+     "dead": 982,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 184
+    },
+    {
+     "depth": 6,
+     "prefixes": 1032,
+     "completable": 200,
+     "dead": 832,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 50
+    },
+    {
+     "depth": 7,
+     "prefixes": 200,
+     "completable": 200,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    }
+   ]
+  },
+  "8": {
+   "costas_arrays": 444,
+   "by_depth": [
+    {
+     "depth": 1,
+     "prefixes": 8,
+     "completable": 8,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 2,
+     "prefixes": 56,
+     "completable": 56,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 3,
+     "prefixes": 312,
+     "completable": 214,
+     "dead": 98,
+     "dead_and_L2_feasible": 98,
+     "lps_solved": 98
+    },
+    {
+     "depth": 4,
+     "prefixes": 1292,
+     "completable": 350,
+     "dead": 942,
+     "dead_and_L2_feasible": 448,
+     "lps_solved": 942
+    },
+    {
+     "depth": 5,
+     "prefixes": 3520,
+     "completable": 420,
+     "dead": 3100,
+     "dead_and_L2_feasible": 16,
+     "lps_solved": 1860
+    },
+    {
+     "depth": 6,
+     "prefixes": 5432,
+     "completable": 438,
+     "dead": 4994,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 348
+    },
+    {
+     "depth": 7,
+     "prefixes": 3232,
+     "completable": 444,
+     "dead": 2788,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 68
+    },
+    {
+     "depth": 8,
+     "prefixes": 444,
+     "completable": 444,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    }
+   ]
+  },
+  "9": {
+   "costas_arrays": 760,
+   "by_depth": [
+    {
+     "depth": 1,
+     "prefixes": 9,
+     "completable": 9,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 2,
+     "prefixes": 72,
+     "completable": 72,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 3,
+     "prefixes": 472,
+     "completable": 354,
+     "dead": 118,
+     "dead_and_L2_feasible": 118,
+     "lps_solved": 118
+    },
+    {
+     "depth": 4,
+     "prefixes": 2404,
+     "completable": 608,
+     "dead": 1796,
+     "dead_and_L2_feasible": 1698,
+     "lps_solved": 1796
+    },
+    {
+     "depth": 5,
+     "prefixes": 8624,
+     "completable": 702,
+     "dead": 7922,
+     "dead_and_L2_feasible": 688,
+     "lps_solved": 7612
+    },
+    {
+     "depth": 6,
+     "prefixes": 19660,
+     "completable": 752,
+     "dead": 18908,
+     "dead_and_L2_feasible": 4,
+     "lps_solved": 2890
+    },
+    {
+     "depth": 7,
+     "prefixes": 22568,
+     "completable": 760,
+     "dead": 21808,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 436
+    },
+    {
+     "depth": 8,
+     "prefixes": 9860,
+     "completable": 760,
+     "dead": 9100,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 94
+    },
+    {
+     "depth": 9,
+     "prefixes": 760,
+     "completable": 760,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    }
+   ]
+  },
+  "10": {
+   "costas_arrays": 2160,
+   "by_depth": [
+    {
+     "depth": 1,
+     "prefixes": 10,
+     "completable": 10,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 2,
+     "prefixes": 90,
+     "completable": 90,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    },
+    {
+     "depth": 3,
+     "prefixes": 680,
+     "completable": 610,
+     "dead": 70,
+     "dead_and_L2_feasible": 70,
+     "lps_solved": 70
+    },
+    {
+     "depth": 4,
+     "prefixes": 4128,
+     "completable": 1532,
+     "dead": 2596,
+     "dead_and_L2_feasible": 2590,
+     "lps_solved": 2596
+    },
+    {
+     "depth": 5,
+     "prefixes": 18504,
+     "completable": 1932,
+     "dead": 16572,
+     "dead_and_L2_feasible": 10236,
+     "lps_solved": 16548
+    },
+    {
+     "depth": 6,
+     "prefixes": 56796,
+     "completable": 2084,
+     "dead": 54712,
+     "dead_and_L2_feasible": 472,
+     "lps_solved": 37774
+    },
+    {
+     "depth": 7,
+     "prefixes": 102008,
+     "completable": 2146,
+     "dead": 99862,
+     "dead_and_L2_feasible": 8,
+     "lps_solved": 3566
+    },
+    {
+     "depth": 8,
+     "prefixes": 90856,
+     "completable": 2156,
+     "dead": 88700,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 890
+    },
+    {
+     "depth": 9,
+     "prefixes": 28968,
+     "completable": 2160,
+     "dead": 26808,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 162
+    },
+    {
+     "depth": 10,
+     "prefixes": 2160,
+     "completable": 2160,
+     "dead": 0,
+     "dead_and_L2_feasible": 0,
+     "lps_solved": 0
+    }
+   ]
+  }
+ },
+ "first_exact_separation": {
+  "order": 6,
+  "depth": 2,
+  "prefix": [
+   1,
+   0
+  ],
+  "denominator_bound_used": 12,
+  "same_order_and_depth": 2,
+  "x": {
+   "0,1": "1",
+   "1,0": "1",
+   "2,3": "1/3",
+   "2,4": "1/3",
+   "2,5": "1/3",
+   "3,2": "1/3",
+   "3,3": "1/3",
+   "3,4": "1/3",
+   "4,2": "1/3",
+   "4,4": "1/3",
+   "4,5": "1/3",
+   "5,2": "1/3",
+   "5,3": "1/3",
+   "5,5": "1/3"
+  },
+  "y": {
+   "0,1,1,0": "1",
+   "0,2,1,3": "1/3",
+   "0,2,1,4": "1/3",
+   "0,2,1,5": "1/3",
+   "0,3,1,2": "1/3",
+   "0,3,1,3": "1/3",
+   "0,3,1,4": "1/3",
+   "0,4,1,2": "1/3",
+   "0,4,1,4": "1/3",
+   "0,4,1,5": "1/3",
+   "0,5,1,2": "1/3",
+   "0,5,1,3": "1/3",
+   "0,5,1,5": "1/3",
+   "1,2,0,3": "1/3",
+   "1,2,0,4": "1/3",
+   "1,2,0,5": "1/3",
+   "1,3,0,2": "1/3",
+   "1,3,0,3": "1/3",
+   "1,3,0,4": "1/3",
+   "1,4,0,2": "1/3",
+   "1,4,0,4": "1/3",
+   "1,4,0,5": "1/3",
+   "1,5,0,2": "1/3",
+   "1,5,0,3": "1/3",
+   "1,5,0,5": "1/3",
+   "2,3,3,4": "1/3",
+   "2,3,4,2": "1/3",
+   "2,3,5,3": "1/3",
+   "2,4,3,2": "1/3",
+   "2,4,4,5": "1/3",
+   "2,4,5,4": "1/3",
+   "2,5,3,2": "1/3",
+   "2,5,4,5": "1/3",
+   "2,5,5,3": "1/3",
+   "3,4,2,4": "1/3",
+   "3,4,3,5": "1/3",
+   "3,4,4,2": "1/3",
+   "3,5,2,3": "1/3",
+   "3,5,3,5": "1/3",
+   "3,5,4,2": "1/3",
+   "4,5,2,3": "1/3",
+   "4,5,4,5": "1/3",
+   "4,5,5,2": "1/3"
+  }
+ },
+ "note_order_10": "Order 10 was run separately (474 s). Its first rationalised point has denominators up to 738472 and is not recorded; the recorded certificate is the order-6 one."
+}
