@@ -54,7 +54,7 @@ if nmd>=0 and nmd!=len(d['withdrawn']):
     bad.append(f"withdrawn: CLAIMS.md has {nmd}, STATUS.json has {len(d['withdrawn'])}")
 # documentation drift: backtick-delimited paths must resolve, either
 # repo-relative or relative to the markdown file's own directory
-DOCS=["README.md","mining/independent/README.md","NEGATIVE_RESULTS.md","ASSUMPTIONS.md","proofs/PROCEEDINGS_CLAIMS.md","symmetric/sym32_sat/ledgers/README.md","symmetric/README.md","symmetric/CLAIMS.md",
+DOCS=["README.md","mining/independent/README.md","fractional/README.md","NEGATIVE_RESULTS.md","ASSUMPTIONS.md","proofs/PROCEEDINGS_CLAIMS.md","symmetric/sym32_sat/ledgers/README.md","symmetric/README.md","symmetric/CLAIMS.md",
       "symmetric/scratch/README.md","symmetric/z1/retired/README.md",
       "symmetric/z1/closed_cells/HISTORICAL_NOTE.md"]
 checked=0
